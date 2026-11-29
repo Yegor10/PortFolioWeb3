@@ -45,8 +45,17 @@ export const nl: Locale = {
     items: {
       penify: { description: 'Een Telegram-bot die getypte tekst omzet in foto’s van handgeschreven schriftpagina’s, lokaal getekend zonder externe AI-dienst.', highlights: ['Zes handschriften, zes pennen, drie niveaus van netheid', 'Vindt regels en marges op je eigen schriftfoto', 'Abonnementen met Telegram Stars en een beheerpaneel'], live: 'Open de bot' },
       'stream-clipper': { description: 'Een commandlinetool die lange streams in verticale clips knipt, met geanimeerde ondertitels per woord.', highlights: ['Transcripties in cache, een tweede run slaat herkenning over', 'Uitsnede in het midden of webcam en gameplay gesplitst', 'Eén mislukte clip stopt de run niet'] },
-      'kyiv-docs': { title: 'MyKyivBot-docs', description: 'Documentatie met meerdere pagina’s voor de stadsbot: veiligheid, stadsdiensten, vrije tijd en beheer.' },
       'first-portfolio': { title: 'Mijn eerste portfolio', description: 'Een eerdere persoonlijke site over webontwikkeling en Telegram-bots, met de hand gebouwd zonder framework.' },
+      'neon-odyssey': {
+        description: 'Landingspagina voor een fictief cyberartfestival, geanimeerd met zelfgeschreven CSS en Canvas 2D.',
+        highlights: ['Interactief deeltjesnetwerk, getekend met Canvas 2D', 'Programma voor twee dagen en gesimuleerde ticketverkoop', 'Geen animatiebibliotheken, houdt rekening met minder beweging'],
+      },
+      'kyiv-docs': {
+        title: 'MyKyivBot-docs',
+        description: 'Documentatie met meerdere pagina’s voor de stadsbot: veiligheid, stadsdiensten, vrije tijd en beheer.',
+        highlights: ['Vier gidsen: veiligheid, stadsdiensten, vrije tijd, beheer', 'Bronnen en beperkingen beschreven bij elke functie', 'Statische pagina’s zonder buildstap'],
+        live: 'Open de docs',
+      },
       mykyivbot: {
         description: 'Een stadsassistent voor Kyiv in Telegram. Luchtalarm, schema’s van stroomuitval, nieuws, weer, luchtkwaliteit, metroroutes en uitgaanstips in één chat.',
         highlights: [
@@ -102,9 +111,6 @@ export const nl: Locale = {
       },
       violette: {
         description: 'Ontwerp van een parfumwinkel met catalogusfilters, productpagina’s, winkelwagen en kortingscodes, gebouwd zonder framework.',
-      },
-      'neon-odyssey': {
-        description: 'Landingspagina voor een fictief cyberartfestival, geanimeerd met zelfgeschreven CSS en Canvas 2D.',
       },
     },
   },

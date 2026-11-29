@@ -44,6 +44,13 @@ export const en = {
     items: {
       penify: { highlights: ['Six handwriting fonts, six pens, three levels of neatness', 'Finds lines and margins on your own notebook photo', 'Telegram Stars subscriptions and an admin panel'], live: 'Open the bot' },
       'stream-clipper': { highlights: ['Transcripts cached, so a second run skips recognition', 'Center crop or split webcam and gameplay', 'One failed clip never stops the run'] },
+      'neon-odyssey': {
+        highlights: ['Interactive particle network drawn with Canvas 2D', 'Two-day schedule and a simulated ticket checkout', 'No animation libraries, reduced motion respected'],
+      },
+      'kyiv-docs': {
+        highlights: ['Four guides: safety, city services, leisure, operations', 'Data sources and limits described for every feature', 'Static pages without a build step'],
+        live: 'Open the docs',
+      },
       mykyivbot: {
         highlights: [
           'Separate handler module for each city service',

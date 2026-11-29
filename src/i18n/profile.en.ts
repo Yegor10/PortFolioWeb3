@@ -70,6 +70,16 @@ export const profileEn = {
     solution: 'Solution',
     result: 'Result',
     items: {
+      'neon-odyssey': {
+        problem: 'A festival site has to carry the mood of the event through motion and light, and still load fast.',
+        solution: 'Plain HTML, CSS and JavaScript. Canvas 2D draws the particle network, Intersection Observer reveals sections, and the ticket form validates input and simulates payment.',
+        result: 'A published landing page where every animation is written by hand.',
+      },
+      'kyiv-docs': {
+        problem: 'A bot with eleven menu functions needs a place where people can quickly find how each one works and where its data comes from.',
+        solution: 'Separate guides follow what the user wants to do, with shared styles and one script. Each guide states the sources, the updates and the limits.',
+        result: 'A published reference that can be linked straight from the bot.',
+      },
       mykyivbot: {
         problem: 'Important city information is scattered across channels, websites and apps. In a critical moment you have to look in several places.',
         solution: 'Modular aiogram handlers cover safety, infrastructure and leisure. Telethon reads Telegram channels, and external sources supply alerts, outages and weather.',

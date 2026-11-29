@@ -99,6 +99,35 @@
     "featured": true
   },
   {
+    "id": "neon-odyssey",
+    "title": "Neon Odyssey 2077",
+    "description": "Landing page for a fictional cyber-art festival, animated with hand-written CSS and Canvas 2D.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Canvas 2D"
+    ],
+    "liveUrl": "https://yegor10.github.io/WebMarket/",
+    "repoUrl": "https://github.com/Yegor10/WebMarket",
+    "image": "/images/projects/neon-odyssey.webp",
+    "featured": true
+  },
+  {
+    "id": "kyiv-docs",
+    "title": "MyKyivBot docs",
+    "description": "Multi-page documentation for the Kyiv city bot: safety, city services, leisure and operations.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://yegor10.github.io/docs_site/",
+    "repoUrl": "https://github.com/Yegor10/docs_site",
+    "image": "/images/projects/kyiv-docs.webp",
+    "featured": true
+  },
+  {
     "id": "lispeed",
     "title": "Lispeed",
     "description": "A Discord moderation bot built on disnake, with spam and caps filters, warnings, levels, invite tracking and an audit log.",
@@ -140,35 +169,6 @@
     "liveUrl": "https://yegor10.github.io/MarketPortfolio/",
     "repoUrl": "https://github.com/Yegor10/MarketPortfolio",
     "image": "/images/projects/violette.webp",
-    "featured": false
-  },
-  {
-    "id": "neon-odyssey",
-    "title": "Neon Odyssey 2077",
-    "description": "Landing page for a fictional cyber-art festival, animated with hand-written CSS and Canvas 2D.",
-    "tags": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Canvas 2D"
-    ],
-    "liveUrl": "https://yegor10.github.io/WebMarket/",
-    "repoUrl": "https://github.com/Yegor10/WebMarket",
-    "image": "/images/projects/neon-odyssey.webp",
-    "featured": false
-  },
-  {
-    "id": "kyiv-docs",
-    "title": "MyKyivBot docs",
-    "description": "Multi-page documentation for the Kyiv city bot: safety, city services, leisure and operations.",
-    "tags": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "liveUrl": "https://yegor10.github.io/docs_site/",
-    "repoUrl": "https://github.com/Yegor10/docs_site",
-    "image": "/images/projects/kyiv-docs.webp",
     "featured": false
   },
   {

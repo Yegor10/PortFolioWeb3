@@ -64,7 +64,7 @@ const style = `
   .tall { display: block; padding: 0; overflow: hidden; }
   .tall img { aspect-ratio: 16 / 6.2; display: block; border-radius: 0; }
   .tall > div { padding: 3mm 3.6mm 3.4mm; }
-  .three img { aspect-ratio: 16 / 7; }
+  .three img { aspect-ratio: 16 / 6.2; }
   .three h3 { white-space: nowrap; }
   .three { grid-template-columns: repeat(3, 1fr); }
   .card h3 { font-size: 11pt; font-weight: 700; }

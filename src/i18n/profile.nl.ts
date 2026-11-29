@@ -72,6 +72,16 @@ export const profileNl: Profile = {
     solution: 'Oplossing',
     result: 'Resultaat',
     items: {
+      'neon-odyssey': {
+        problem: 'Een festivalsite moet de sfeer overbrengen met beweging en licht, en toch snel laden.',
+        solution: 'Alleen HTML, CSS en JavaScript. Canvas 2D tekent het deeltjesnetwerk, Intersection Observer toont de secties en het ticketformulier valideert invoer en simuleert de betaling.',
+        result: 'Een gepubliceerde landingspagina waarin elke animatie met de hand is geschreven.',
+      },
+      'kyiv-docs': {
+        problem: 'Een bot met elf menufuncties heeft een plek nodig waar je snel vindt hoe elke functie werkt en waar de gegevens vandaan komen.',
+        solution: 'Aparte gidsen volgen wat de gebruiker wil doen, met gedeelde stijlen en één script. Elke gids noemt de bronnen, de updates en de beperkingen.',
+        result: 'Een gepubliceerde handleiding waar de bot rechtstreeks naar kan linken.',
+      },
       mykyivbot: {
         problem: 'Belangrijke stadsinformatie staat verspreid over kanalen, websites en apps. Op een kritiek moment moet je op meerdere plekken zoeken.',
         solution: 'Modulaire aiogram-handlers voor veiligheid, infrastructuur en vrije tijd. Telethon leest Telegram-kanalen en externe bronnen leveren alarmen, stroomuitval en weer.',
