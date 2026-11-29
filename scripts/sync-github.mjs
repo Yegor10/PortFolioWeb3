@@ -40,7 +40,7 @@ function liveUrlFor(repo) {
 }
 
 const known = curated
-  .filter((entry) => byName.has(entry.repo))
+  .filter((entry) => !entry.repo || byName.has(entry.repo))
   .map((entry) => {
     const repo = byName.get(entry.repo);
     return {
@@ -48,8 +48,8 @@ const known = curated
       title: entry.title,
       description: entry.description,
       tags: entry.tags,
-      liveUrl: entry.liveUrl ?? liveUrlFor(repo),
-      repoUrl: repo.html_url,
+      liveUrl: entry.liveUrl ?? (repo ? liveUrlFor(repo) : null),
+      repoUrl: repo?.html_url ?? null,
       image: `/images/projects/${entry.id}.webp`,
       featured: entry.featured,
     };

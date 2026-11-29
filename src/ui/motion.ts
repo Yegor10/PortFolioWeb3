@@ -61,6 +61,7 @@ export function setupMotion(reducedMotion: boolean): Motion {
     setupSceneTimeline(state);
     setupEntrances();
     void document.fonts.ready.then(() => ScrollTrigger.refresh());
+    document.querySelectorAll('.story').forEach((story) => story.addEventListener('toggle', () => ScrollTrigger.refresh()));
   }
 
   return {

@@ -1,5 +1,6 @@
 import { github, projects, type Project } from '../data/content.ts';
 import type { Locale } from '../i18n/en.ts';
+import { renderStory } from './profile.ts';
 import { asset, escape, externalLink, tagList } from './html.ts';
 
 function renderLinks(project: Project, text: Locale['projects']): string {
@@ -18,16 +19,18 @@ function renderShot(project: Project, text: Locale['projects']): string {
   return `<div class="shot"><img src="${asset(project.image)}" width="1280" height="720" loading="lazy" decoding="async" alt="${escape(project.title)} ${escape(text.preview)}"></div>`;
 }
 
-function renderFeatured(project: Project, text: Locale['projects']): string {
+function renderFeatured(project: Project, locale: Locale): string {
+  const text = locale.projects;
   const highlights = (text.items[project.id]?.highlights ?? []).map((item) => `<li>${escape(item)}</li>`).join('');
   return `
     <article class="project" data-glow>
       ${renderShot(project, text)}
       <div class="project-body">
-        <h3>${escape(project.title)}</h3>
+        <h3>${escape(text.items[project.id]?.title ?? project.title)}</h3>
         <p>${escape(text.items[project.id]?.description ?? project.description)}</p>
         <ul class="highlights">${highlights}</ul>
         ${tagList(project.tags)}
+        ${renderStory(locale, project.id)}
         ${renderLinks(project, text)}
       </div>
     </article>`;
@@ -38,15 +41,16 @@ function renderCompact(project: Project, text: Locale['projects']): string {
     <article class="compact" data-glow>
       ${renderShot(project, text)}
       <div class="project-body">
-        <h3>${escape(project.title)}</h3>
+        <h3>${escape(text.items[project.id]?.title ?? project.title)}</h3>
         <p>${escape(text.items[project.id]?.description ?? project.description)}</p>
         ${renderLinks(project, text)}
       </div>
     </article>`;
 }
 
-export function renderProjects({ projects: text }: Locale): string {
-  const featured = projects.filter((project) => project.featured).map((project) => renderFeatured(project, text)).join('');
+export function renderProjects(locale: Locale): string {
+  const text = locale.projects;
+  const featured = projects.filter((project) => project.featured).map((project) => renderFeatured(project, locale)).join('');
   const others = projects.filter((project) => !project.featured).map((project) => renderCompact(project, text)).join('');
   return `
     <section class="section" id="projects">

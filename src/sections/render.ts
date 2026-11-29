@@ -2,6 +2,7 @@ import type { Locale } from '../i18n/en.ts';
 import { renderContact } from './contact.ts';
 import { renderHero } from './hero.ts';
 import { escape } from './html.ts';
+import { renderAbout, renderClients, renderProcess, renderServices } from './profile.ts';
 import { renderProjects } from './projects.ts';
 import { renderStack } from './stack.ts';
 
@@ -26,22 +27,31 @@ export function renderHead({ meta, path, lang, otherLang, otherPath }: Locale): 
 
 export function renderPage(locale: Locale): string {
   const { nav, otherLang, switchHint, switchLabel } = locale;
+  const links = (['about', 'services', 'projects', 'stack', 'contact'] as const)
+    .map((id) => `<a href="#${id}">${escape(nav[id])}</a>`)
+    .join('');
   const otherHref = otherLang === 'en' ? '../' : './nl/';
   return `
     <a class="skip" href="#main">${escape(locale.skip)}</a>
     <header class="nav">
       <a class="nav-name" href="#top"><span class="nav-full">Yegor Khokhlov</span><span class="nav-short" aria-hidden="true">YK</span></a>
-      <nav aria-label="${escape(locale.menu)}">
-        <a href="#stack">${escape(nav.stack)}</a>
-        <a href="#projects">${escape(nav.projects)}</a>
-        <a href="#contact">${escape(nav.contact)}</a>
+      <div class="nav-end">
+        <nav class="nav-links" aria-label="${escape(locale.menu)}">${links}</nav>
+        <details class="menu">
+          <summary>${escape(locale.profile.menuLabel)}</summary>
+          <nav aria-label="${escape(locale.menu)}">${links}</nav>
+        </details>
         <a class="lang" href="${otherHref}" lang="${otherLang}" hreflang="${otherLang}" aria-label="${switchLabel}: ${escape(switchHint)}">${switchLabel}</a>
-      </nav>
+      </div>
     </header>
     <main id="main">
       ${renderHero(locale)}
-      ${renderStack(locale)}
+      ${renderAbout(locale)}
+      ${renderServices(locale)}
+      ${renderClients(locale)}
       ${renderProjects(locale)}
+      ${renderStack(locale)}
+      ${renderProcess(locale)}
       ${renderContact(locale)}
     </main>
     <div class="toast" role="status" aria-live="polite"></div>`;

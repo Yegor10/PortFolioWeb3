@@ -1,5 +1,6 @@
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 
@@ -11,6 +12,11 @@ const live = [
   { id: 'mykyivbot', url: `${pages}/docs_site/` },
   { id: 'glow-crm', url: `${pages}/glow-crm/`, dark: true },
   { id: 'barbershop', url: `${pages}/barbershop/en/` },
+  { id: 'tresonie', url: 'https://slagerijtresonie.vercel.app/' },
+  { id: 'klinket', url: 'https://klinket-demo.vercel.app/' },
+  { id: 'raaijmakers', url: 'https://raaijmakers-demo.vercel.app/' },
+  { id: 'kyiv-docs', url: `${pages}/docs_site/city-services.html` },
+  { id: 'first-portfolio', url: `${pages}/Portfolio/` },
   { id: 'violette', url: `${pages}/MarketPortfolio/` },
   { id: 'neon-odyssey', url: `${pages}/WebMarket/` },
 ];
@@ -40,6 +46,11 @@ const cards = [
     id: 'crm-new',
     body: `<div class="flow">${node('Telegram bot', 'aiogram 3')}${line}${node('API', 'FastAPI')}${line}${node('Dashboard', 'React')}
       <div class="wide">PostgreSQL 16 &nbsp; SQLAlchemy 2.0 &nbsp; Redis 7 &nbsp; Docker Compose</div></div>`,
+  },
+  {
+    id: 'stream-clipper',
+    body: `<div class="flow">${node('Video', 'file or URL')}${line}${node('Whisper', 'word timing')}${line}${node('LLM', 'best moments')}
+      <div class="wide">1080x1920 clips with word-by-word subtitles</div></div>`,
   },
   { id: 'default', body: `<div class="flow"><div class="wide">github.com/Yegor10</div></div>` },
 ];
@@ -96,5 +107,10 @@ await extension.route('http://studenthelper.local/**', async (route) => {
 await extension.goto('http://studenthelper.local/dashboard.html');
 await extension.waitForTimeout(1500);
 await save(extension, 'studenthelper');
+
+const notebook = fileURLToPath(new URL('../.assets-src/captures/penify.jpg', import.meta.url));
+if (existsSync(notebook)) {
+  await sharp(notebook).resize(1280, 720, { fit: 'cover', position: 'top' }).webp({ quality: 82 }).toFile(`${output}penify.webp`);
+}
 
 await browser.close();

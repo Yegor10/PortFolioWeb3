@@ -16,6 +16,40 @@
     "featured": true
   },
   {
+    "id": "barbershop",
+    "title": "Strop & Steel",
+    "description": "Barbershop demo with five-step online booking and a staff dashboard, in Dutch and English. The shop and its data are fictional.",
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zod",
+      "Three.js"
+    ],
+    "liveUrl": "https://yegor10.github.io/barbershop/en/",
+    "repoUrl": "https://github.com/Yegor10/barbershop",
+    "image": "/images/projects/barbershop.webp",
+    "featured": true
+  },
+  {
+    "id": "penify",
+    "title": "Penify",
+    "description": "A Telegram bot that turns typed text into photos of handwritten notebook pages, drawn locally without any external AI service.",
+    "tags": [
+      "Python",
+      "aiogram 3.x",
+      "PostgreSQL",
+      "OpenCV",
+      "Pillow",
+      "Docker"
+    ],
+    "liveUrl": "https://t.me/penifybot",
+    "repoUrl": null,
+    "image": "/images/projects/penify.webp",
+    "featured": true
+  },
+  {
     "id": "glow-crm",
     "title": "GlowCRM",
     "description": "Booking and admin CRM for a make-up studio that lives entirely inside Telegram. Clients book in three steps and the owner runs the studio from the same bot.",
@@ -79,20 +113,19 @@
     "featured": true
   },
   {
-    "id": "barbershop",
-    "title": "Strop & Steel",
-    "description": "Barbershop demo with five-step online booking and a staff dashboard, in Dutch and English. The shop and its data are fictional.",
+    "id": "stream-clipper",
+    "title": "Stream Clipper",
+    "description": "A command-line tool that cuts long streams into vertical clips with animated, word-by-word subtitles.",
     "tags": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Zod",
-      "Three.js"
+      "Python",
+      "faster-whisper",
+      "ffmpeg",
+      "yt-dlp",
+      "LLM APIs"
     ],
-    "liveUrl": "https://yegor10.github.io/barbershop/en/",
-    "repoUrl": "https://github.com/Yegor10/barbershop",
-    "image": "/images/projects/barbershop.webp",
+    "liveUrl": null,
+    "repoUrl": null,
+    "image": "/images/projects/stream-clipper.webp",
     "featured": true
   },
   {
@@ -122,6 +155,34 @@
     "liveUrl": "https://yegor10.github.io/WebMarket/",
     "repoUrl": "https://github.com/Yegor10/WebMarket",
     "image": "/images/projects/neon-odyssey.webp",
+    "featured": false
+  },
+  {
+    "id": "kyiv-docs",
+    "title": "MyKyivBot docs",
+    "description": "Multi-page documentation for the Kyiv city bot: safety, city services, leisure and operations.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://yegor10.github.io/docs_site/",
+    "repoUrl": "https://github.com/Yegor10/docs_site",
+    "image": "/images/projects/kyiv-docs.webp",
+    "featured": false
+  },
+  {
+    "id": "first-portfolio",
+    "title": "My first portfolio",
+    "description": "An earlier personal site for web development and Telegram bots, built by hand without a framework.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://yegor10.github.io/Portfolio/",
+    "repoUrl": "https://github.com/Yegor10/Portfolio",
+    "image": "/images/projects/first-portfolio.webp",
     "featured": false
   }
 ]

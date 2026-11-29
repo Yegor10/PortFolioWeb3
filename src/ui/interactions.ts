@@ -23,15 +23,14 @@ function attachMagnet(element: HTMLElement): void {
 }
 
 function trackSection(): void {
-  const links = new Map(
-    [...document.querySelectorAll<HTMLAnchorElement>('.nav nav a:not(.lang)')].map((link) => [link.hash.slice(1), link]),
-  );
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav nav a')];
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        const link = links.get(entry.target.id);
-        if (entry.isIntersecting) link?.setAttribute('aria-current', 'true');
-        else link?.removeAttribute('aria-current');
+        for (const link of links.filter((item) => item.hash === `#${entry.target.id}`)) {
+          if (entry.isIntersecting) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
       }
     },
     { rootMargin: '-50% 0px -50% 0px' },
@@ -39,8 +38,26 @@ function trackSection(): void {
   document.querySelectorAll('main > section').forEach((section) => observer.observe(section));
 }
 
+function setupMenu(): void {
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  if (!menu) return;
+  const close = (): void => {
+    menu.open = false;
+  };
+  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target instanceof Node && !menu.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    close();
+    menu.querySelector('summary')?.focus();
+  });
+}
+
 export function setupInteractions(reducedMotion: boolean): void {
   trackSection();
+  setupMenu();
   if (!matchMedia('(hover: hover)').matches) return;
   document.querySelectorAll<HTMLElement>('[data-glow]').forEach(trackGlow);
   if (!reducedMotion) document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach(attachMagnet);

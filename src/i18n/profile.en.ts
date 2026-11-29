@@ -1,0 +1,127 @@
+export const profileEn = {
+  menuLabel: 'Menu',
+  cv: { label: 'Download CV', file: './cv/CV_Yegor_Khokhlov_EN.pdf' },
+  facts: [
+    { value: '$700+', label: 'in completed client orders' },
+    { value: 'Winner', label: 'INFOMATRIX 2026, national tech competition' },
+    { value: '5 years', label: 'at IT STEP Academy, completed' },
+    { value: '4', label: 'languages, English fluent' },
+  ],
+  about: {
+    title: 'A 16-year-old developer who ships',
+    statement: 'I turn business ideas into fast, working products.',
+    paragraphs: [
+      'I’m Yegor, a full-stack web and Python developer from Ukraine, now living in Zeeland, the Netherlands. I build modern, mobile-first websites and the automation behind them.',
+      'On the web I work with Next.js, React, TypeScript and Tailwind CSS. In Python I build Telegram bots and small CRM systems.',
+      'I like features a business actually uses: online ordering, booking flows and admin panels. I work in English and build sites in Dutch for the local market.',
+    ],
+    educationTitle: 'Education and awards',
+    education: [
+      { name: 'INFOMATRIX 2026', detail: 'Winner of the national tech competition' },
+      { name: 'IT STEP Academy', detail: 'Completed, 5 years' },
+      { name: 'Secondary school', detail: 'Netherlands, current' },
+      { name: 'Independent development', detail: 'Web and Python, since 2024' },
+    ],
+    languagesTitle: 'Languages',
+    languages: [
+      { name: 'Ukrainian', detail: 'Native' },
+      { name: 'Russian', detail: 'Native' },
+      { name: 'English', detail: 'Fluent' },
+      { name: 'Dutch', detail: 'Beginner' },
+    ],
+    availabilityTitle: 'Availability',
+    availability: 'Open to freelance website and bot projects alongside school.',
+  },
+  services: {
+    title: 'What I can build for you',
+    items: [
+      {
+        name: 'Websites and web design',
+        text: 'Fast, mobile-first sites that let customers do something: order, book, reserve or ask.',
+        points: ['Online ordering with pickup times', 'Booking flows and staff dashboards', 'Landing pages, shops and documentation', 'Dutch, English and Ukrainian versions'],
+        tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+      },
+      {
+        name: 'Telegram bots and in-bot CRMs',
+        text: 'Your customers stay in the chat they already use, and you run the business from the same bot.',
+        points: ['Appointments without double bookings', 'Admin panels, statistics and broadcasts', 'Telegram Stars subscriptions', 'Chat and Discord bots'],
+        tags: ['Python', 'aiogram 3.x', 'SQLAlchemy', 'PostgreSQL'],
+      },
+      {
+        name: 'AI integrations and Python automation',
+        text: 'Scripts and integrations that take repetitive work off your hands.',
+        points: ['LLM and Gemini features in your product', 'Data collection and API integrations', 'Video and image processing', 'Chrome extensions and desktop tools'],
+        tags: ['Python', 'LLM APIs', 'ffmpeg', 'OpenCV', 'Google APIs'],
+      },
+    ],
+  },
+  clients: {
+    title: 'Websites for businesses in Zeeland',
+    lead: 'Demo sites in Dutch, deployed on Vercel. Open them and try the ordering and booking flows.',
+    open: 'Open demo',
+    items: {
+      tresonie: { text: 'Butcher shop with a five-step online order and pickup flow: products, then a day and time within opening hours.', kind: 'Online ordering' },
+      klinket: { text: 'Events and leisure venue on an organic farm: parties, meetings, activities, a month-by-month calendar and date requests.', kind: 'Venue and reservations' },
+      raaijmakers: { text: 'Distribution company with an ordering form that starts on the first screen: service, quantity and field postcode.', kind: 'Order requests' },
+    } as Record<string, { text: string; kind: string }>,
+  },
+  story: {
+    open: 'Read the case',
+    problem: 'Problem',
+    solution: 'Solution',
+    result: 'Result',
+    items: {
+      mykyivbot: {
+        problem: 'Important city information is scattered across channels, websites and apps. In a critical moment you have to look in several places.',
+        solution: 'Modular aiogram handlers cover safety, infrastructure and leisure. Telethon reads Telegram channels, and external sources supply alerts, outages and weather.',
+        result: 'One bot replaces several sources, in Ukrainian and English, with its own public documentation.',
+      },
+      barbershop: {
+        problem: 'A barbershop needs the whole customer journey: choose a service and a barber, see free times and book without calling.',
+        solution: 'A static Next.js export with typed models and Zod schemas. The booking layer simulates a server and rechecks each slot before saving it.',
+        result: 'A working demo of the full flow, from the first click to the appointment in the staff dashboard.',
+      },
+      penify: {
+        problem: 'Ordinary type on an image looks fake at once: straight lines, identical letters, and text that ignores the paper.',
+        solution: 'A local renderer built with Pillow, OpenCV and NumPy models the hand, the notebook and the camera. Computer vision finds pages, margins and the curve of every line in a user’s own photo.',
+        result: 'A complete product with Telegram Stars subscriptions, referrals, an admin panel and automated tests.',
+      },
+      'glow-crm': {
+        problem: 'Booking through private messages leads to double bookings, and the schedule has to be kept by hand.',
+        solution: 'Clients choose a service, a date and a free slot. The bot checks the slot again before saving, and admins manage orders, income, schedule and broadcasts.',
+        result: 'Clients and the owner work in one Telegram bot, without a separate website.',
+      },
+      'crm-new': {
+        problem: 'Small businesses lose requests when they arrive in chats and nobody is assigned to them.',
+        solution: 'A Telegram bot feeds a FastAPI backend with PostgreSQL and Redis. Managers follow each lead in a React dashboard.',
+        result: 'One pipeline from the first message to the final status.',
+      },
+      studenthelper: {
+        problem: 'Timetables, homework, lesson links and files live in different places, so deadlines get missed.',
+        solution: 'A Chrome extension and a CustomTkinter desktop app bring the week, homework diary and Google Classroom together. Gemini explanations are optional.',
+        result: 'Published code, documentation, automated tests and a Windows installer.',
+      },
+      lispeed: {
+        problem: 'Moderating a Discord community by hand takes constant attention.',
+        solution: 'Each feature is a separate disnake cog: spam, caps and word filters, warnings, levels, invites and audit logging.',
+        result: 'Moderation, server information and entertainment in one bot.',
+      },
+      'stream-clipper': {
+        problem: 'Finding the best moments in hours of video, cropping them and adding subtitles takes longer than the edit itself.',
+        solution: 'Five modules handle download, transcription, analysis, rendering and publishing. faster-whisper times every word and an LLM picks the moments.',
+        result: 'One command goes from a video or URL to finished clips for TikTok and YouTube Shorts.',
+      },
+    } as Record<string, { problem: string; solution: string; result: string }>,
+  },
+  process: {
+    title: 'How we work together',
+    steps: [
+      { name: 'Understand the task', text: 'I ask questions and write down exactly what has to work, and why.' },
+      { name: 'Design the solution', text: 'We agree on structure, data and integrations in plain language.' },
+      { name: 'Build and test', text: 'I write the code, handle the errors and test the key paths.' },
+      { name: 'Launch and hand over', text: 'I deploy the project, hand over documentation and stay in touch.' },
+    ],
+  },
+};
+
+export type Profile = typeof profileEn;

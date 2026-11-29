@@ -1,5 +1,5 @@
 import type { Locale } from '../i18n/en.ts';
-import { escape } from './html.ts';
+import { asset, escape } from './html.ts';
 
 const fallback = `
   <svg viewBox="0 0 258 300" fill="none" stroke="#ff5500" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
@@ -10,7 +10,7 @@ const fallback = `
     <circle cx="129" cy="10" r="7" fill="#ff8800" stroke="none"/>
   </svg>`;
 
-export function renderHero({ hero }: Locale): string {
+export function renderHero({ hero, profile }: Locale): string {
   return `
     <section class="hero" id="top">
       <div class="hero-copy">
@@ -20,6 +20,7 @@ export function renderHero({ hero }: Locale): string {
         <div class="actions">
           <a class="button button-primary" data-magnetic href="#projects">${escape(hero.view)}</a>
           <a class="button" data-magnetic href="#contact">${escape(hero.contact)}</a>
+          <a class="button" data-magnetic href="${asset(profile.cv.file)}" download>${escape(profile.cv.label)}</a>
         </div>
       </div>
       <div class="model" role="img" aria-label="${escape(hero.model)}">${fallback}</div>

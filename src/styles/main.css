@@ -149,7 +149,7 @@ h3 {
   color: var(--solar);
 }
 
-.nav nav .lang {
+.nav .lang {
   justify-content: center;
   min-width: 44px;
   border: 1px solid var(--line);
@@ -157,7 +157,7 @@ h3 {
   font: 500 0.875rem/1 var(--mono);
 }
 
-.nav nav .lang:hover {
+.nav .lang:hover {
   border-color: var(--neon);
   box-shadow: var(--halo);
 }
@@ -726,11 +726,6 @@ a.contact-value:hover {
 @media (max-width: 560px) {
   .section h2 {
     font-size: clamp(1.4rem, 7.4vw, 1.9rem);
-  }
-
-  .nav nav {
-    gap: clamp(8px, 3.4vw, 18px);
-    font-size: 0.9375rem;
   }
 
   .hero .button {

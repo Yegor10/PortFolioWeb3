@@ -1,3 +1,4 @@
+import { profileEn } from './profile.en.ts';
 import { metrics } from '../data/content.ts';
 
 export const en = {
@@ -8,16 +9,17 @@ export const en = {
   otherLang: 'nl',
   otherPath: '/nl/',
   meta: {
-    title: 'Yegor Khokhlov | Python and web developer',
-    description: 'Full-stack Python and web developer building Telegram and Discord bots, FastAPI backends, AI integrations and modern websites.',
+    title: 'Yegor Khokhlov | Web and Python developer',
+    description: 'Yegor Khokhlov, full-stack web and Python developer in Zeeland, the Netherlands. Next.js websites, Telegram bots with a CRM, and AI automation.',
     locale: 'en_GB',
   },
+  profile: profileEn,
   skip: 'Skip to content',
   menu: 'Main',
-  nav: { stack: 'Stack', projects: 'Projects', contact: 'Contact' },
+  nav: { about: 'About', services: 'Services', stack: 'Stack', projects: 'Projects', contact: 'Contact' },
   hero: {
-    role: 'Full-stack Python and web developer',
-    lead: 'I build Telegram and Discord bots, FastAPI backends, AI integrations and the websites that go with them.',
+    role: 'Full-stack web and Python developer',
+    lead: 'I turn business ideas into fast, working products: modern websites, Telegram bots with a built-in CRM, and AI automation.',
     view: 'View Projects',
     contact: 'Contact Me',
     model: '3D robot with glowing orange outlines',
@@ -40,6 +42,8 @@ export const en = {
     code: 'View code',
     preview: 'preview',
     items: {
+      penify: { highlights: ['Six handwriting fonts, six pens, three levels of neatness', 'Finds lines and margins on your own notebook photo', 'Telegram Stars subscriptions and an admin panel'], live: 'Open the bot' },
+      'stream-clipper': { highlights: ['Transcripts cached, so a second run skips recognition', 'Center crop or split webcam and gameplay', 'One failed clip never stops the run'] },
       mykyivbot: {
         highlights: [
           'Separate handler module for each city service',
@@ -103,6 +107,7 @@ export const en = {
 };
 
 export interface ProjectText {
+  title?: string;
   description?: string;
   highlights?: string[];
   live?: string;

@@ -1,6 +1,6 @@
 import { contacts, github, type Contact } from '../data/content.ts';
 import type { Locale } from '../i18n/en.ts';
-import { escape, externalLink } from './html.ts';
+import { asset, escape, externalLink } from './html.ts';
 
 const brands: Record<string, string> = { telegram: 'Telegram', whatsapp: 'WhatsApp' };
 
@@ -20,12 +20,13 @@ function renderCard({ id, value, href }: Contact, text: Locale['contact']): stri
     </article>`;
 }
 
-export function renderContact({ contact: text }: Locale): string {
+export function renderContact({ contact: text, profile }: Locale): string {
   return `
     <section class="section contact" id="contact">
       <h2>${escape(text.title)}</h2>
       <p class="contact-lead">${escape(text.lead)}</p>
       <div class="contact-grid" data-stagger>${contacts.map((contact) => renderCard(contact, text)).join('')}</div>
+      <a class="button contact-cv" href="${asset(profile.cv.file)}" download>${escape(profile.cv.label)}<span class="file">PDF</span></a>
       <footer class="footer">
         <span>Yegor Khokhlov</span>
         ${externalLink(github, 'GitHub', 'text-link')}

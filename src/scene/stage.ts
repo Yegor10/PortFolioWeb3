@@ -117,9 +117,9 @@ export function createStage({ canvas, slot, state, reducedMotion }: StageOptions
       MathUtils.lerp(y * perspective, 0, drift),
       MathUtils.lerp(-depth, -3.2, drift),
     );
-    core.group.scale.setScalar(MathUtils.lerp(scale * perspective * 1.12, 1.45, drift));
+    core.group.scale.setScalar(MathUtils.lerp(scale * perspective * 1.12, compact ? 0.8 : 1.45, drift));
     core.group.rotation.set(time * 0.06 + angle * 0.7, time * 0.1 + angle * 1.4, 0);
-    core.update({ time, explode, dissolve, pulse, brightness: MathUtils.lerp(0.6, 0.38, fade) });
+    core.update({ time, explode, dissolve, pulse, brightness: MathUtils.lerp(0.6, compact ? 0.2 : 0.27, fade) });
 
     embers.points.position.copy(core.group.position);
     embers.update(time, dissolve, pixelRatio, camera.aspect);

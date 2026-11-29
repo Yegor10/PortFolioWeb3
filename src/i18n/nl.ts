@@ -1,3 +1,4 @@
+import { profileNl } from './profile.nl.ts';
 import { metrics } from '../data/content.ts';
 import type { Locale } from './en.ts';
 
@@ -9,16 +10,17 @@ export const nl: Locale = {
   otherLang: 'en',
   otherPath: '/',
   meta: {
-    title: 'Yegor Khokhlov | Python- en webdeveloper',
-    description: 'Full-stack Python- en webdeveloper. Ik bouw Telegram- en Discord-bots, FastAPI-backends, AI-integraties en moderne websites.',
+    title: 'Yegor Khokhlov | Web- en Python-developer',
+    description: 'Yegor Khokhlov, full-stack web- en Python-developer in Zeeland. Websites met Next.js, Telegram-bots met CRM en automatisering met AI.',
     locale: 'nl_NL',
   },
+  profile: profileNl,
   skip: 'Naar de inhoud',
   menu: 'Hoofdmenu',
-  nav: { stack: 'Stack', projects: 'Projecten', contact: 'Contact' },
+  nav: { about: 'Over mij', services: 'Diensten', stack: 'Stack', projects: 'Projecten', contact: 'Contact' },
   hero: {
-    role: 'Full-stack Python- en webdeveloper',
-    lead: 'Ik bouw Telegram- en Discord-bots, FastAPI-backends, AI-integraties en de websites die daarbij horen.',
+    role: 'Full-stack web- en Python-developer',
+    lead: 'Ik maak van zakelijke ideeën snelle, werkende producten: moderne websites, Telegram-bots met CRM en automatisering met AI.',
     view: 'Bekijk projecten',
     contact: 'Contact',
     model: '3D-robot met gloeiende oranje contouren',
@@ -41,6 +43,10 @@ export const nl: Locale = {
     code: 'Bekijk code',
     preview: 'voorbeeld',
     items: {
+      penify: { description: 'Een Telegram-bot die getypte tekst omzet in foto’s van handgeschreven schriftpagina’s, lokaal getekend zonder externe AI-dienst.', highlights: ['Zes handschriften, zes pennen, drie niveaus van netheid', 'Vindt regels en marges op je eigen schriftfoto', 'Abonnementen met Telegram Stars en een beheerpaneel'], live: 'Open de bot' },
+      'stream-clipper': { description: 'Een commandlinetool die lange streams in verticale clips knipt, met geanimeerde ondertitels per woord.', highlights: ['Transcripties in cache, een tweede run slaat herkenning over', 'Uitsnede in het midden of webcam en gameplay gesplitst', 'Eén mislukte clip stopt de run niet'] },
+      'kyiv-docs': { title: 'MyKyivBot-docs', description: 'Documentatie met meerdere pagina’s voor de stadsbot: veiligheid, stadsdiensten, vrije tijd en beheer.' },
+      'first-portfolio': { title: 'Mijn eerste portfolio', description: 'Een eerdere persoonlijke site over webontwikkeling en Telegram-bots, met de hand gebouwd zonder framework.' },
       mykyivbot: {
         description: 'Een stadsassistent voor Kyiv in Telegram. Luchtalarm, schema’s van stroomuitval, nieuws, weer, luchtkwaliteit, metroroutes en uitgaanstips in één chat.',
         highlights: [

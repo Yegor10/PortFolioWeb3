@@ -1,0 +1,32 @@
+[
+  {
+    "id": "tresonie",
+    "title": "Slagerij Tresonie",
+    "description": "Butcher shop with online ordering and pickup.",
+    "tags": ["Next.js", "Tailwind CSS", "Vercel"],
+    "liveUrl": "https://slagerijtresonie.vercel.app/",
+    "repoUrl": null,
+    "image": "/images/projects/tresonie.webp",
+    "featured": true
+  },
+  {
+    "id": "klinket",
+    "title": "Het Klinket",
+    "description": "Events and leisure venue.",
+    "tags": ["Next.js", "Tailwind CSS", "Vercel"],
+    "liveUrl": "https://klinket-demo.vercel.app/",
+    "repoUrl": null,
+    "image": "/images/projects/klinket.webp",
+    "featured": true
+  },
+  {
+    "id": "raaijmakers",
+    "title": "Raaijmakers",
+    "description": "Distribution company with online order requests.",
+    "tags": ["Next.js", "Tailwind CSS", "Vercel"],
+    "liveUrl": "https://raaijmakers-demo.vercel.app/",
+    "repoUrl": null,
+    "image": "/images/projects/raaijmakers.webp",
+    "featured": true
+  }
+]
