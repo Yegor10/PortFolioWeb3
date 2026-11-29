@@ -7,7 +7,7 @@ export const profileNl: Profile = {
     { value: '$700+', label: 'aan afgeronde klantopdrachten' },
     { value: 'Winnaar', label: 'INFOMATRIX 2026, nationale techwedstrijd' },
     { value: '5 jaar', label: 'IT STEP Academy, afgerond' },
-    { value: '4', label: 'talen, vloeiend Engels' },
+    { value: '3', label: 'talen, vloeiend Engels' },
   ],
   about: {
     title: 'Een developer van 16 die oplevert',
@@ -27,7 +27,6 @@ export const profileNl: Profile = {
     languagesTitle: 'Talen',
     languages: [
       { name: 'Oekraïens', detail: 'Moedertaal' },
-      { name: 'Russisch', detail: 'Moedertaal' },
       { name: 'Engels', detail: 'Vloeiend' },
       { name: 'Nederlands', detail: 'Beginner' },
     ],

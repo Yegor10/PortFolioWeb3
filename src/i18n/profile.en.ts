@@ -5,7 +5,7 @@ export const profileEn = {
     { value: '$700+', label: 'in completed client orders' },
     { value: 'Winner', label: 'INFOMATRIX 2026, national tech competition' },
     { value: '5 years', label: 'at IT STEP Academy, completed' },
-    { value: '4', label: 'languages, English fluent' },
+    { value: '3', label: 'languages, English fluent' },
   ],
   about: {
     title: 'A 16-year-old developer who ships',
@@ -25,7 +25,6 @@ export const profileEn = {
     languagesTitle: 'Languages',
     languages: [
       { name: 'Ukrainian', detail: 'Native' },
-      { name: 'Russian', detail: 'Native' },
       { name: 'English', detail: 'Fluent' },
       { name: 'Dutch', detail: 'Beginner' },
     ],
