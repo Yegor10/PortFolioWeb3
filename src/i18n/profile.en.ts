@@ -1,6 +1,9 @@
 export const profileEn = {
   menuLabel: 'Menu',
-  cv: { label: 'Download CV', file: './cv/CV_Yegor_Khokhlov_EN.pdf' },
+  cv: [
+    { lang: 'en', label: 'CV in English', download: 'Download CV in English', file: './cv/CV_Yegor_Khokhlov_EN.pdf' },
+    { lang: 'nl', label: 'CV in Dutch', download: 'Download CV in Dutch', file: './cv/CV_Yegor_Khokhlov_NL.pdf' },
+  ],
   facts: [
     { value: '$700+', label: 'in completed client orders' },
     { value: 'Winner', label: 'INFOMATRIX 2026, national tech competition' },

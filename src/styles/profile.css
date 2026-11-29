@@ -29,12 +29,6 @@
   text-wrap: balance;
 }
 
-.file {
-  margin-left: 12px;
-  color: var(--solar);
-  font: 500 0.8125rem/1 var(--mono);
-}
-
 .about-grid,
 .client-grid {
   display: grid;
@@ -305,6 +299,17 @@
 }
 
 @media (max-width: 560px) {
+  .hero .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-copy .actions,
+  .about-copy .button,
+  .contact-cv .button {
+    width: 100%;
+  }
+
   .about-grid,
   .service,
   .steps {

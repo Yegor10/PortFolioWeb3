@@ -1,6 +1,6 @@
 import { clients } from '../data/content.ts';
 import type { Locale } from '../i18n/en.ts';
-import { asset, escape, externalLink, tagList } from './html.ts';
+import { asset, cvLinks, escape, externalLink, tagList } from './html.ts';
 
 interface Entry {
   name: string;
@@ -29,7 +29,7 @@ export function renderAbout(locale: Locale): string {
         <div class="about-copy">
           <p class="statement">${escape(about.statement)}</p>
           ${about.paragraphs.map((text) => `<p>${escape(text)}</p>`).join('')}
-          <a class="button" href="${asset(cv.file)}" download>${escape(cv.label)}<span class="file">PDF</span></a>
+          <div class="actions">${cvLinks(cv)}</div>
         </div>
       </div>
       <div class="about-grid" data-stagger>

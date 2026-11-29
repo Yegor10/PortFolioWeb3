@@ -16,8 +16,8 @@ const bare = (href) => href.replace(/^https:\/\//, '').replace(/\/$/, '');
 const contact = (id) => contacts.find((item) => item.id === id);
 
 const words = {
-  en: { role: 'Full-stack web and Python developer', place: 'Zeeland, the Netherlands', profile: 'Profile', results: 'Results', demos: 'Demo sites for local businesses', services: 'Services', skills: 'Skills', featured: 'Featured projects', more: 'Websites and other projects', site: 'Portfolio', live: 'Live', code: 'Code', page: 'Page' },
-  nl: { role: 'Full-stack web- en Python-developer', place: 'Zeeland, Nederland', profile: 'Profiel', results: 'Resultaten', demos: 'Demosites voor lokale bedrijven', services: 'Diensten', skills: 'Vaardigheden', featured: 'Uitgelichte projecten', more: 'Websites en andere projecten', site: 'Portfolio', live: 'Live', code: 'Code', page: 'Pagina' },
+  en: { role: 'Full-stack web and Python developer', place: 'Zeeland, the Netherlands', profile: 'Profile', results: 'Results', demos: 'Demo sites for local businesses', services: 'Services', skills: 'Skills', featured: 'Featured projects', more: 'Websites and other projects', site: 'Portfolio', live: 'Live', code: 'Code', page: 'Page', tools: 'Design and tools', toolList: ['Responsive design', 'Accessibility', 'UI/UX', 'Git & GitHub', 'Chrome extensions'] },
+  nl: { role: 'Full-stack web- en Python-developer', place: 'Zeeland, Nederland', profile: 'Profiel', results: 'Resultaten', demos: 'Demosites voor lokale bedrijven', services: 'Diensten', skills: 'Vaardigheden', featured: 'Uitgelichte projecten', more: 'Websites en andere projecten', site: 'Portfolio', live: 'Bekijk live', code: 'Broncode', page: 'Pagina', tools: 'Design en tools', toolList: ['Responsive design', 'Toegankelijkheid', 'UI/UX', 'Git & GitHub', 'Chrome-extensies'] },
 };
 
 const style = `
@@ -139,7 +139,7 @@ function renderCv(locale) {
           <section><h2>${escape(about.educationTitle)}</h2>${pairs(about.education, 'wide')}</section>
         </div>
         <div>
-          <section><h2>${word.skills}</h2>${skills}</section>
+          <section><h2>${word.skills}</h2>${skills}<div class="skill"><b>${word.tools}</b>${tagList(word.toolList)}</div></section>
           <section><h2>${escape(about.languagesTitle)}</h2>${pairs(about.languages)}</section>
           <section class="open">${escape(about.availability)}</section>
         </div>

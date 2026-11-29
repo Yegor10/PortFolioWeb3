@@ -2,7 +2,10 @@ import type { Profile } from './profile.en.ts';
 
 export const profileNl: Profile = {
   menuLabel: 'Menu',
-  cv: { label: 'Download cv', file: '../cv/CV_Yegor_Khokhlov_NL.pdf' },
+  cv: [
+    { lang: 'nl', label: 'Cv Nederlands', download: 'Download cv in het Nederlands', file: '../cv/CV_Yegor_Khokhlov_NL.pdf' },
+    { lang: 'en', label: 'Cv Engels', download: 'Download cv in het Engels', file: '../cv/CV_Yegor_Khokhlov_EN.pdf' },
+  ],
   facts: [
     { value: '$700+', label: 'aan afgeronde klantopdrachten' },
     { value: 'Winnaar', label: 'INFOMATRIX 2026, nationale techwedstrijd' },
@@ -13,16 +16,16 @@ export const profileNl: Profile = {
     title: 'Een developer van 16 die oplevert',
     statement: 'Ik maak van zakelijke ideeën snelle, werkende producten.',
     paragraphs: [
-      'Ik ben Yegor, full-stack web- en Python-developer uit Oekraïne. Ik woon nu in Zeeland. Ik bouw moderne websites die eerst voor mobiel zijn ontworpen, en de automatisering erachter.',
-      'Voor het web werk ik met Next.js, React, TypeScript en Tailwind CSS. In Python bouw ik Telegram-bots en kleine CRM-systemen.',
-      'Ik maak graag functies die een bedrijf echt gebruikt: online bestellen, reserveren en beheerpanelen. Ik werk in het Engels en bouw websites in het Nederlands voor de lokale markt.',
+      'Ik ben Yegor, full-stack web- en Python-developer uit Oekraïne, en ik woon nu in Zeeland. Ik bouw snelle, moderne en mobielvriendelijke websites en praktische automatisering.',
+      'Voor het web werk ik met Next.js, React, TypeScript en Tailwind CSS en zet ik sites live op Vercel. Daarnaast bouw ik Telegram-bots en kleine CRM-systemen in Python.',
+      'Ik lever graag functies die een onderneming echt helpen: online bestellen, reserveren en beheerpanelen. Ik werk in het Engels en bouw websites in het Nederlands voor de lokale markt.',
     ],
     educationTitle: 'Opleiding en prijzen',
     education: [
       { name: 'INFOMATRIX 2026', detail: 'Winnaar van de nationale techwedstrijd' },
       { name: 'IT STEP Academy', detail: 'Afgerond, 5 jaar' },
       { name: 'Middelbare school', detail: 'Nederland, heden' },
-      { name: 'Zelfstudie development', detail: 'Web en Python, sinds 2024' },
+      { name: 'Zelfstudie webontwikkeling', detail: 'Web en Python, sinds 2024' },
     ],
     languagesTitle: 'Talen',
     languages: [
@@ -38,7 +41,7 @@ export const profileNl: Profile = {
     items: [
       {
         name: 'Websites en webdesign',
-        text: 'Snelle websites voor mobiel en desktop, waar klanten iets kunnen doen: bestellen, boeken, reserveren of een vraag stellen.',
+        text: 'Snelle, mobielvriendelijke websites waar klanten direct kunnen bestellen, reserveren of een vraag stellen.',
         points: ['Online bestellen met afhaaltijden', 'Reserveringen en dashboards voor personeel', 'Landingspagina’s, webshops en documentatie', 'Nederlandse, Engelse en Oekraïense versies'],
         tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
       },

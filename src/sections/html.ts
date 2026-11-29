@@ -10,6 +10,12 @@ export function externalLink(href: string, label: string, className: string, con
   return `<a class="${className}" href="${escape(href)}"${target}>${escape(label)}${hidden}</a>`;
 }
 
+export function cvLinks(files: { lang: string; label: string; download: string; file: string }[], short = false): string {
+  return files
+    .map((cv) => `<a class="button" href="${escape(cv.file)}" hreflang="${cv.lang}" download>${escape(short ? cv.label : cv.download)}</a>`)
+    .join('');
+}
+
 export function tagList(tags: string[]): string {
   return `<ul class="tags">${tags.map((tag) => `<li>${escape(tag)}</li>`).join('')}</ul>`;
 }
