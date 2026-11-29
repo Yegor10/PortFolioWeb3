@@ -1,0 +1,117 @@
+import { metrics } from '../data/content.ts';
+import type { Locale } from './en.ts';
+
+export const nl: Locale = {
+  lang: 'nl',
+  path: '/nl/',
+  switchLabel: 'EN',
+  switchHint: 'View this page in English',
+  otherLang: 'en',
+  otherPath: '/',
+  meta: {
+    title: 'Yegor Khokhlov | Python- en webdeveloper',
+    description: 'Full-stack Python- en webdeveloper. Ik bouw Telegram- en Discord-bots, FastAPI-backends, AI-integraties en moderne websites.',
+    locale: 'nl_NL',
+  },
+  skip: 'Naar de inhoud',
+  menu: 'Hoofdmenu',
+  nav: { stack: 'Stack', projects: 'Projecten', contact: 'Contact' },
+  hero: {
+    role: 'Full-stack Python- en webdeveloper',
+    lead: 'Ik bouw Telegram- en Discord-bots, FastAPI-backends, AI-integraties en de websites die daarbij horen.',
+    view: 'Bekijk projecten',
+    contact: 'Contact',
+    portrait: 'Portret van Yegor Khokhlov',
+  },
+  stack: {
+    title: 'Waar ik mee werk',
+    usedIn: 'Gebruikt in',
+    groups: { bots: 'Bots', backend: 'Backend', web: 'Web', data: 'Data', servers: 'Servers', ai: 'AI' },
+    figures: {
+      repos: 'openbare repository’s',
+      sites: 'sites live op GitHub Pages',
+      commands: 'slash-commando’s in Lispeed',
+      since: 'op GitHub sinds',
+    },
+  },
+  projects: {
+    title: 'Projecten',
+    all: 'Alle repository’s op GitHub',
+    live: 'Bekijk live demo',
+    code: 'Bekijk code',
+    preview: 'voorbeeld',
+    items: {
+      mykyivbot: {
+        description: 'Een stadsassistent voor Kyiv in Telegram. Luchtalarm, schema’s van stroomuitval, nieuws, weer, luchtkwaliteit, metroroutes en uitgaanstips in één chat.',
+        highlights: [
+          'Aparte handlermodule voor elke stadsdienst',
+          'Telethon-client leest nieuwskanalen naast de bot',
+          'Beheerpaneel en systemd-units voor de VPS',
+        ],
+        live: 'Open de bot',
+        code: 'Broncode docs',
+      },
+      'glow-crm': {
+        description: 'Boekings- en beheersysteem voor een make-upstudio dat volledig in Telegram draait. Klanten boeken in drie stappen en de eigenaar beheert de studio vanuit dezelfde bot.',
+        highlights: [
+          'Vrije tijden worden vóór elke boeking opnieuw gecontroleerd',
+          'FSM-dialogen voor klanten, een apart paneel voor beheerders',
+          'SQLite in WAL-modus, geleverd met Docker Compose',
+        ],
+        live: 'Lees de docs',
+      },
+      'crm-new': {
+        description: 'Leadbeheer voor kleine bedrijven. Een Telegram-bot verzamelt aanvragen, een FastAPI-backend slaat ze op en wijst ze toe, en een React-dashboard volgt de pipeline.',
+        highlights: [
+          'Gelaagde backend: API, domein en infrastructuur',
+          'JWT-authenticatie, Alembic-migraties, async SQLAlchemy',
+          'Vijf services in één Docker Compose-bestand',
+        ],
+      },
+      studenthelper: {
+        description: 'Een studieplanner in twee vormen: een Chrome-extensie en een Windows-app, met Google Classroom-synchronisatie en uitleg door Gemini.',
+        highlights: [
+          'Werk wordt pas na uitdrukkelijke bevestiging ingeleverd',
+          'Aparte OAuth-clients voor extensie en desktop',
+          'Windows-installatieprogramma gebouwd in GitHub Actions',
+        ],
+        live: 'Lees de docs',
+      },
+      lispeed: {
+        description: 'Een moderatiebot voor Discord, gebouwd met disnake, met spam- en hoofdletterfilters, waarschuwingen, levels, het bijhouden van uitnodigingen en een auditlog.',
+        highlights: [
+          `${metrics.slashCommands} slash-commando’s in modulaire cogs`,
+          'Spamfilter dempt na vijf berichten in vijf seconden',
+          'Instellingen per server bewaard',
+        ],
+      },
+      barbershop: {
+        description: 'Demo van een barbershop met online boeken in vijf stappen en een dashboard voor het personeel, in het Nederlands en Engels. De zaak en alle gegevens zijn fictief.',
+        highlights: [
+          'Beschikbaarheid opnieuw gecontroleerd vóór het opslaan',
+          'Nieuwe boekingen verschijnen ook in andere tabbladen',
+          'Statische export, gepubliceerd met GitHub Actions',
+        ],
+        liveUrl: 'https://yegor10.github.io/barbershop/',
+      },
+      violette: {
+        description: 'Ontwerp van een parfumwinkel met catalogusfilters, productpagina’s, winkelwagen en kortingscodes, gebouwd zonder framework.',
+      },
+      'neon-odyssey': {
+        description: 'Landingspagina voor een fictief cyberartfestival, geanimeerd met zelfgeschreven CSS en Canvas 2D.',
+      },
+    },
+  },
+  contact: {
+    title: 'Vertel me wat je wilt automatiseren',
+    lead: 'Een paar zinnen over de taak en het gewenste resultaat zijn genoeg om te beginnen.',
+    chat: 'Open chat',
+    mail: 'Mail mij',
+    name: 'Naam',
+    email: 'E-mail',
+    copy: 'Kopieer',
+    copied: (label) => `${label} gekopieerd`,
+    blocked: (value) => `De browser blokkeert kopiëren. Selecteer ${value} handmatig.`,
+    top: 'Naar boven',
+  },
+};

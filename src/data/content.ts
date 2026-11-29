@@ -1,0 +1,46 @@
+import metricsJson from './metrics.json' with { type: 'json' };
+import projectsJson from './projects.json' with { type: 'json' };
+
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  liveUrl: string | null;
+  repoUrl: string | null;
+  image: string;
+  featured: boolean;
+}
+
+export interface StackGroup {
+  id: string;
+  tools: string[];
+  usedIn: string;
+}
+
+export interface Contact {
+  id: string;
+  value: string;
+  href: string | null;
+}
+
+export const projects: Project[] = projectsJson;
+export const metrics = metricsJson;
+
+export const stack: StackGroup[] = [
+  { id: 'bots', tools: ['Python', 'aiogram 3.x', 'Telethon', 'disnake', 'asyncio'], usedIn: 'MyKyivBot, GlowCRM, BotLead, Lispeed' },
+  { id: 'backend', tools: ['FastAPI', 'SQLAlchemy', 'Pydantic', 'Alembic', 'REST APIs'], usedIn: 'BotLead, GlowCRM' },
+  { id: 'web', tools: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'HTML/CSS', 'Tailwind CSS'], usedIn: 'Strop & Steel, BotLead, VIOLETTE' },
+  { id: 'data', tools: ['PostgreSQL', 'SQLite', 'Redis'], usedIn: 'BotLead, GlowCRM' },
+  { id: 'servers', tools: ['Linux/VPS', 'Docker', 'Nginx', 'systemd', 'GitHub Actions'], usedIn: 'MyKyivBot, BotLead, StudentHelper' },
+  { id: 'ai', tools: ['LLM APIs', 'Gemini API'], usedIn: 'StudentHelper' },
+];
+
+export const contacts: Contact[] = [
+  { id: 'telegram', value: '@hi_juliet', href: 'https://t.me/hi_juliet' },
+  { id: 'email', value: 'yehor.student@gmail.com', href: 'mailto:yehor.student@gmail.com' },
+  { id: 'whatsapp', value: '+380935038216', href: 'https://wa.me/380935038216' },
+  { id: 'name', value: 'Yegor Khokhlov', href: null },
+];
+
+export const github = 'https://github.com/Yegor10';

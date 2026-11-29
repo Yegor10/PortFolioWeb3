@@ -1,0 +1,127 @@
+[
+  {
+    "id": "mykyivbot",
+    "title": "MyKyivBot",
+    "description": "A Telegram city assistant for Kyiv. Air alerts, power outage schedules, news, weather, air quality, metro routes and places to go, all in one chat.",
+    "tags": [
+      "Python",
+      "aiogram 3.x",
+      "Telethon",
+      "Playwright",
+      "REST APIs"
+    ],
+    "liveUrl": "https://t.me/my_kyiv_bot",
+    "repoUrl": "https://github.com/Yegor10/docs_site",
+    "image": "/images/projects/mykyivbot.webp",
+    "featured": true
+  },
+  {
+    "id": "glow-crm",
+    "title": "GlowCRM",
+    "description": "Booking and admin CRM for a make-up studio that lives entirely inside Telegram. Clients book in three steps and the owner runs the studio from the same bot.",
+    "tags": [
+      "Python",
+      "aiogram 3.x",
+      "SQLAlchemy",
+      "SQLite",
+      "Docker"
+    ],
+    "liveUrl": "https://yegor10.github.io/glow-crm/",
+    "repoUrl": "https://github.com/Yegor10/glow-crm",
+    "image": "/images/projects/glow-crm.webp",
+    "featured": true
+  },
+  {
+    "id": "crm-new",
+    "title": "BotLead",
+    "description": "Lead management for small businesses. A Telegram bot collects requests, a FastAPI backend stores and assigns them, and a React dashboard tracks the pipeline.",
+    "tags": [
+      "FastAPI",
+      "aiogram 3.x",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "liveUrl": null,
+    "repoUrl": "https://github.com/Yegor10/crm-new",
+    "image": "/images/projects/crm-new.webp",
+    "featured": true
+  },
+  {
+    "id": "studenthelper",
+    "title": "StudentHelper",
+    "description": "A study planner in two forms: a Chrome extension and a Windows desktop app, with Google Classroom sync and Gemini explanations.",
+    "tags": [
+      "Python",
+      "JavaScript",
+      "Chrome Extension",
+      "Gemini API",
+      "Google Classroom API"
+    ],
+    "liveUrl": "https://yegor10.github.io/StudentHelper/",
+    "repoUrl": "https://github.com/Yegor10/StudentHelper",
+    "image": "/images/projects/studenthelper.webp",
+    "featured": true
+  },
+  {
+    "id": "lispeed",
+    "title": "Lispeed",
+    "description": "A Discord moderation bot built on disnake, with spam and caps filters, warnings, levels, invite tracking and an audit log.",
+    "tags": [
+      "Python",
+      "disnake",
+      "Discord API"
+    ],
+    "liveUrl": null,
+    "repoUrl": "https://github.com/Yegor10/Lispeed",
+    "image": "/images/projects/lispeed.webp",
+    "featured": true
+  },
+  {
+    "id": "barbershop",
+    "title": "Strop & Steel",
+    "description": "Barbershop demo with five-step online booking and a staff dashboard, in Dutch and English. The shop and its data are fictional.",
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zod",
+      "Three.js"
+    ],
+    "liveUrl": "https://yegor10.github.io/barbershop/en/",
+    "repoUrl": "https://github.com/Yegor10/barbershop",
+    "image": "/images/projects/barbershop.webp",
+    "featured": true
+  },
+  {
+    "id": "violette",
+    "title": "VIOLETTE",
+    "description": "Perfume shop mock-up with catalogue filters, product pages, a cart and promo codes, built without a framework.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://yegor10.github.io/MarketPortfolio/",
+    "repoUrl": "https://github.com/Yegor10/MarketPortfolio",
+    "image": "/images/projects/violette.webp",
+    "featured": false
+  },
+  {
+    "id": "neon-odyssey",
+    "title": "Neon Odyssey 2077",
+    "description": "Landing page for a fictional cyber-art festival, animated with hand-written CSS and Canvas 2D.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Canvas 2D"
+    ],
+    "liveUrl": "https://yegor10.github.io/WebMarket/",
+    "repoUrl": "https://github.com/Yegor10/WebMarket",
+    "image": "/images/projects/neon-odyssey.webp",
+    "featured": false
+  }
+]
