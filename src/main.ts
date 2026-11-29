@@ -14,12 +14,11 @@ const { state, onScroll } = setupMotion(reducedMotion);
 
 async function startScene(): Promise<void> {
   const canvas = document.querySelector<HTMLCanvasElement>('#scene');
-  const slot = document.querySelector<HTMLElement>('.portrait');
-  const photoUrl = slot?.querySelector('img')?.src;
-  if (!canvas || !slot || !photoUrl) return;
+  const slot = document.querySelector<HTMLElement>('.model');
+  if (!canvas || !slot) return;
   try {
     const { createStage } = await import('./scene/stage');
-    const stage = await createStage({ canvas, slot, photoUrl, state, reducedMotion });
+    const stage = createStage({ canvas, slot, state, reducedMotion });
     onScroll(stage.requestFrame);
     document.documentElement.classList.add('has-scene');
     import.meta.hot?.dispose(stage.dispose);

@@ -1,4 +1,4 @@
-import { HalfFloatType, Material, Mesh, MathUtils, PerspectiveCamera, Scene, Texture, Vector2, WebGLRenderTarget, WebGLRenderer } from 'three';
+import { HalfFloatType, Material, Mesh, MathUtils, PerspectiveCamera, Scene, Vector2, WebGLRenderTarget, WebGLRenderer } from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -7,12 +7,11 @@ import type { SceneState } from '../ui/motion';
 import { createCore } from './core';
 import { createEmbers } from './embers';
 import { VOID } from './palette';
-import { CARD_WIDTH, createPhotoCard } from './photoCard';
+import { BOT_WIDTH, createBot } from './bot';
 
 interface StageOptions {
   canvas: HTMLCanvasElement;
   slot: HTMLElement;
-  photoUrl: string;
   state: SceneState;
   reducedMotion: boolean;
 }
@@ -27,7 +26,7 @@ const FIELD_OF_VIEW = 35;
 const SLOW_FRAME = 1 / 45;
 const SAMPLE_FRAMES = 60;
 
-export async function createStage({ canvas, slot, photoUrl, state, reducedMotion }: StageOptions): Promise<Stage> {
+export function createStage({ canvas, slot, state, reducedMotion }: StageOptions): Stage {
   const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 
   const scene = new Scene();
@@ -36,8 +35,8 @@ export async function createStage({ canvas, slot, photoUrl, state, reducedMotion
   const compact = matchMedia('(max-width: 900px)').matches;
   const core = createCore();
   const embers = createEmbers(compact ? 350 : 900);
-  const card = await createPhotoCard(photoUrl);
-  scene.add(core.group, embers.points, card.group);
+  const bot = createBot();
+  scene.add(core.group, embers.points, bot.group);
 
   const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: compact ? 2 : 4 });
   const composer = new EffectComposer(renderer, target);
@@ -103,11 +102,11 @@ export async function createStage({ canvas, slot, photoUrl, state, reducedMotion
 
     const x = (layout.slotX - layout.width / 2) * layout.unit;
     const y = (layout.height / 2 - layout.slotY + scrollY) * layout.unit;
-    const scale = (layout.slotWidth * layout.unit) / CARD_WIDTH;
-    card.group.visible = y - scale * 2.4 < viewHeight / 2;
-    card.group.position.set(x, y, 0);
-    card.group.scale.setScalar(scale);
-    if (card.group.visible) card.update(time, tilt.x, tilt.y);
+    const scale = (layout.slotWidth * layout.unit) / BOT_WIDTH;
+    bot.group.visible = y - scale * 2.4 < viewHeight / 2;
+    bot.group.position.set(x, y, 0);
+    bot.group.scale.setScalar(scale);
+    if (bot.group.visible) bot.update(time, tilt.x, tilt.y);
 
     const fade = reducedMotion ? MathUtils.clamp(scrollY / layout.height, 0, 1) : centered;
     const drift = reducedMotion ? 0 : centered;
@@ -209,11 +208,6 @@ export async function createStage({ canvas, slot, photoUrl, state, reducedMotion
         const { geometry, material } = object as Mesh;
         geometry.dispose();
         for (const item of [material].flat() as Material[]) {
-          if ('uniforms' in item) {
-            for (const uniform of Object.values(item.uniforms as Record<string, { value: unknown }>)) {
-              if (uniform.value instanceof Texture) uniform.value.dispose();
-            }
-          }
           item.dispose();
         }
       });

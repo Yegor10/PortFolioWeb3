@@ -20,7 +20,7 @@ export const en = {
     lead: 'I build Telegram and Discord bots, FastAPI backends, AI integrations and the websites that go with them.',
     view: 'View Projects',
     contact: 'Contact Me',
-    portrait: 'Portrait of Yegor Khokhlov',
+    model: '3D robot with glowing orange outlines',
   },
   stack: {
     title: 'What I work with',

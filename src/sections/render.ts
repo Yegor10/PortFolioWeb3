@@ -20,7 +20,7 @@ export function renderHead({ meta, path, lang, otherLang, otherPath }: Locale): 
     <meta property="og:title" content="${escape(meta.title)}">
     <meta property="og:description" content="${escape(meta.description)}">
     <meta property="og:url" content="${url}">
-    <meta property="og:image" content="${ORIGIN}/images/share.jpg">
+    <meta property="og:image" content="${ORIGIN}/images/share-robot.jpg">
     <meta name="twitter:card" content="summary_large_image">`;
 }
 

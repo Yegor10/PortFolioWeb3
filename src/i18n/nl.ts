@@ -21,7 +21,7 @@ export const nl: Locale = {
     lead: 'Ik bouw Telegram- en Discord-bots, FastAPI-backends, AI-integraties en de websites die daarbij horen.',
     view: 'Bekijk projecten',
     contact: 'Contact',
-    portrait: 'Portret van Yegor Khokhlov',
+    model: '3D-robot met gloeiende oranje contouren',
   },
   stack: {
     title: 'Waar ik mee werk',

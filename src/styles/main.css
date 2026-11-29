@@ -258,25 +258,23 @@ h3 {
   border-color: var(--solar);
 }
 
-.portrait {
+.model {
   position: relative;
   justify-self: center;
   width: min(100%, 440px);
   aspect-ratio: 0.86;
 }
 
-.portrait img {
+.model svg {
   position: absolute;
-  bottom: 0;
+  inset: 0;
   width: 100%;
-  border: 1px solid var(--neon);
-  border-radius: 4px;
-  background: var(--raised);
-  box-shadow: var(--halo);
+  height: 100%;
+  filter: drop-shadow(0 0 12px rgb(255 85 0 / 0.45));
   transition: opacity 0.5s;
 }
 
-.has-scene .portrait img {
+.has-scene .model svg {
   opacity: 0;
 }
 
@@ -698,7 +696,7 @@ a.contact-value:hover {
     padding-block: 88px 24px;
   }
 
-  .portrait {
+  .model {
     order: -1;
     width: min(62vw, 34svh);
   }
