@@ -13,7 +13,7 @@ export const profileNl: Profile = {
     { value: '4', label: 'talen, vloeiend Engels' },
   ],
   about: {
-    title: 'Een developer van 16 die oplevert',
+    title: 'Een developer die oplevert',
     statement: 'Ik maak van zakelijke ideeën snelle, werkende producten.',
     paragraphs: [
       'Ik ben Yegor, full-stack web- en Python-developer uit Oekraïne, en ik woon nu in Zeeland. Ik bouw snelle, moderne en mobielvriendelijke websites en praktische automatisering.',

@@ -11,7 +11,7 @@ export const profileEn = {
     { value: '4', label: 'languages, English fluent' },
   ],
   about: {
-    title: 'A 16-year-old developer who ships',
+    title: 'A developer who ships',
     statement: 'I turn business ideas into fast, working products.',
     paragraphs: [
       'I’m Yegor, a full-stack web and Python developer from Ukraine, now living in Zeeland, the Netherlands. I build modern, mobile-first websites and the automation behind them.',
