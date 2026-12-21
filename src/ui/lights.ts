@@ -1,8 +1,8 @@
-const LAMP_KEY = 'lamp';
+const KEY = 'lamp';
 
 function readLamp(): boolean {
   try {
-    return localStorage.getItem(LAMP_KEY) === 'on';
+    return localStorage.getItem(KEY) === 'on';
   } catch {
     return false;
   }
@@ -10,9 +10,9 @@ function readLamp(): boolean {
 
 function storeLamp(on: boolean): void {
   try {
-    localStorage.setItem(LAMP_KEY, on ? 'on' : 'off');
+    localStorage.setItem(KEY, on ? 'on' : 'off');
   } catch {
-    /* private mode: the choice lasts for this page only */
+    // Private mode: the choice lasts for this page only.
   }
 }
 
@@ -33,34 +33,36 @@ function setupLamp(root: HTMLElement): void {
   });
 }
 
+/** `is-developed`: seen once, so the preview is no longer black. `is-lit`: in the middle of the screen, in full colour. */
 function setupPrints(): void {
   const prints = [...document.querySelectorAll<HTMLElement>('[data-print]')];
-  for (const print of prints) {
-    print.querySelector('[data-shot]')?.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('a')) return;
-      print.classList.toggle('is-exposed');
-    });
-  }
   if (!('IntersectionObserver' in window)) {
-    prints.forEach((print) => print.classList.add('is-developed'));
+    prints.forEach((print) => print.classList.add('is-developed', 'is-lit'));
     return;
   }
-  const observer = new IntersectionObserver(
+  const seen = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add('is-developed');
-        observer.unobserve(entry.target);
+        seen.unobserve(entry.target);
       }
     },
     { rootMargin: '0px 0px -8% 0px' },
   );
-  prints.forEach((print) => observer.observe(print));
+  const centred = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => entry.target.classList.toggle('is-lit', entry.isIntersecting)),
+    { rootMargin: '-42% 0px -42% 0px' },
+  );
+  for (const print of prints) {
+    seen.observe(print);
+    centred.observe(print);
+  }
 }
 
-export function setupDarkroom(): void {
+export function setupLights(): void {
   const root = document.documentElement;
-  root.classList.add('js-darkroom');
+  root.classList.add('js-lights');
   setupLamp(root);
   setupPrints();
 }

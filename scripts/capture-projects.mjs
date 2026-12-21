@@ -16,8 +16,8 @@ const flamingo = pathToFileURL('C:/Users/choch/Documents/Flamingo/site/index.htm
 const live = [
   { id: 'clientparser', url: 'https://clientparser.com/' },
   // The three own demos are captured from the local copies: run "npm run demos" first, and start Balie on port 8000.
-  { id: 'werkbank', url: 'http://localhost:4178/demos/werkbank/index.html' },
-  { id: 'rooster', url: 'http://localhost:4178/demos/rooster/index.html', press: ['Fill the week'] },
+  { id: 'werkbank', url: 'http://localhost:4178/demos/werkbank/index.html#size=240x110x4&shape=oval&wood=walnut&finish=oil&base=trestle&light=evening', ready: 'canvas[data-picture=still]', wide: true },
+  { id: 'rooster', url: 'http://localhost:4178/demos/rooster/index.html', wide: true },
   { id: 'balie', url: 'http://localhost:8000/', press: ['Ask a question', 'Can I cancel for free?'] },
   { id: 'zonnevliet', url: 'https://zonnevliet.vercel.app/' },
   { id: 'brunch-club', url: 'https://de-brunch-club.vercel.app/', dismiss: 'Weigeren' },
@@ -71,22 +71,25 @@ const cards = [
 await mkdir(output, { recursive: true });
 const local = await createServer({ server: { port: 4178, strictPort: true }, logLevel: 'silent' });
 await local.listen();
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ['--use-angle=' + (process.platform === 'win32' ? 'd3d11' : 'default'), '--enable-gpu', '--ignore-gpu-blocklist'] });
 const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
 
 async function save(page, id) {
-  await sharp(await page.screenshot()).webp({ quality: 80 }).toFile(`${output}${id}.webp`);
+  await sharp(await page.screenshot()).resize(1280, 720).webp({ quality: 80 }).toFile(`${output}${id}.webp`);
   await page.close();
   console.log(`Captured ${id}`);
 }
 
 for (const site of live.filter((item) => wanted(item.id))) {
   const page = await context.newPage();
+  // The own demos are captured at laptop width and scaled down, like their clips.
+  if (site.wide) await page.setViewportSize({ width: 1440, height: 810 });
   await page.goto(site.url, { waitUntil: 'load' });
   if (site.dark) await page.evaluate(() => document.body.setAttribute('data-md-color-scheme', 'slate'));
   if (site.dismiss) await page.getByRole('button', { name: site.dismiss }).click({ timeout: 8000 }).catch(() => {});
   for (const name of site.press ?? []) await page.getByRole('button', { name }).click();
   await page.waitForTimeout(3500);
+  if (site.ready) await page.waitForSelector(site.ready, { timeout: 25_000 });
   await save(page, site.id);
 }
 

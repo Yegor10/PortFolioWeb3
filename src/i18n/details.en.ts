@@ -6,21 +6,21 @@ export interface Detail {
 const items = {
   werkbank: {
     parts: [
-      'Four woods, three finishes, three bases and three shapes; the edges are dragged in 3D or set by keyboard',
+      'A furnished workshop room in daylight or evening light; the folding rules on the table set its size by mouse, touch or keyboard',
       'The sag of the top is calculated from span, thickness and wood, with the thickness that solves a problem',
-      'Price with VAT, seats, weight and timber volume, plus a printable work order with a cut list',
-      'Wood grain is drawn in code, and the whole design fits in a shareable link',
+      'Price with VAT, seats, weight and timber volume, plus a work order with dimensioned drawings and a cut list, printed on one A4',
+      'Wood grain is a shader that cuts every part from one virtual trunk, and the whole design fits in a shareable link',
     ],
-    checked: '11 tests, one of which walks through 3,888 combinations. Checked in a browser on desktop and phone.',
+    checked: '17 tests, one of which walks through 3,888 combinations. Checked in a browser on desktop and phone.',
   },
   rooster: {
     parts: [
-      'The planner runs in a Web Worker: simulated annealing with moves, swaps and chains of shifts',
+      'The planner runs in a Web Worker and tries 160,000 moves in about a second; the page then replays how it found the week',
       'Rules for role, availability, rest between days, maximum hours and staff under 18, each with a readable reason',
-      'Repair after illness adds a cost to every shift that changes hands, so the rest of the week stays put',
+      'Repair after illness adds a cost to every shift that changes hands, so the rest of the week stays put, and arrows show what moved',
       'Drag and drop, undo, a CSV of the week and a calendar file per person',
     ],
-    checked: '9 tests. On 25 small random weeks the result equals an exhaustive search; 36 of 36 illness cases end with no open shift.',
+    checked: '18 tests. On 25 small random weeks the result equals an exhaustive search; 36 of 36 illness cases end with no open shift.',
   },
   balie: {
     parts: [

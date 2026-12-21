@@ -2,19 +2,21 @@ import '@fontsource-variable/onest/wght.css';
 import '@fontsource-variable/playfair-display/wght-italic.css';
 import '@fontsource-variable/jetbrains-mono';
 import './styles/site.css';
+import { setupClips } from './ui/clips';
 import { setupCopy } from './ui/copy';
-import { setupDarkroom } from './ui/darkroom';
-import { setupDetails } from './ui/details';
 import { setupInteractions } from './ui/interactions';
+import { setupLights } from './ui/lights';
 import { setupMotion } from './ui/motion';
 import { setupOrder } from './ui/order';
+import { setupRunner } from './ui/runner';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 setupCopy();
-setupDarkroom();
+setupLights();
 setupOrder();
-setupDetails(reducedMotion);
+setupRunner(reducedMotion);
+if (!reducedMotion) setupClips();
 setupInteractions(reducedMotion);
 const { state, onScroll } = setupMotion(reducedMotion);
 

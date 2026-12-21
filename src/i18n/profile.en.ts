@@ -34,7 +34,6 @@ export const profileEn = {
       { name: 'English', detail: 'Fluent' },
       { name: 'Dutch', detail: 'Beginner' },
     ],
-    availabilityTitle: 'Availability',
     availability: 'Open to freelance website and bot projects alongside school.',
   },
   services: {
@@ -44,19 +43,16 @@ export const profileEn = {
         name: 'Websites and web design',
         text: 'Fast, mobile-first sites that let customers do something: order, book, reserve or ask.',
         points: ['Online ordering with pickup times', 'Booking flows and staff dashboards', 'Landing pages, shops and documentation', 'Dutch, English and Ukrainian versions'],
-        tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
       },
       {
         name: 'Telegram bots and in-bot CRMs',
         text: 'Your customers stay in the chat they already use, and you run the business from the same bot.',
         points: ['Appointments without double bookings', 'Admin panels, statistics and broadcasts', 'Telegram Stars subscriptions', 'Chat and Discord bots'],
-        tags: ['Python', 'aiogram 3.x', 'SQLAlchemy', 'PostgreSQL'],
       },
       {
         name: 'AI integrations and Python automation',
         text: 'Scripts and integrations that take repetitive work off your hands.',
         points: ['LLM and Gemini features in your product', 'Data collection and API integrations', 'Video and image processing', 'Chrome extensions and desktop tools'],
-        tags: ['Python', 'LLM APIs', 'ffmpeg', 'OpenCV', 'Google APIs'],
       },
     ],
   },
@@ -155,10 +151,10 @@ export const profileEn = {
   process: {
     title: 'How we work together',
     steps: [
-      { bath: 'Expose', name: 'Understand the task', text: 'I ask questions and write down exactly what has to work, and why.' },
-      { bath: 'Develop', name: 'Design the solution', text: 'We agree on structure, data and integrations in plain language.' },
-      { bath: 'Stop', name: 'Build and test', text: 'I write the code, handle the errors and test the key paths.' },
-      { bath: 'Fix', name: 'Launch and hand over', text: 'I deploy the project, hand over documentation and stay in touch.' },
+      { name: 'Understand the task', text: 'I ask questions and write down exactly what has to work, and why.' },
+      { name: 'Design the solution', text: 'We agree on structure, data and integrations in plain language.' },
+      { name: 'Build and test', text: 'I write the code, handle the errors and test the key paths.' },
+      { name: 'Launch and hand over', text: 'I deploy the project, hand over documentation and stay in touch.' },
     ],
   },
 };

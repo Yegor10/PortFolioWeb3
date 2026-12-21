@@ -26,6 +26,8 @@ const worker = async () => {
     page.on('pageerror', (error) => fail(where, `error: ${error.message}`));
     page.on('requestfailed', (request) => fail(where, `request failed: ${request.url()}`));
     await page.goto(base + path, { waitUntil: 'networkidle' });
+    // Everything that can be opened is opened: long translations must fit there too.
+    await page.evaluate(() => document.querySelectorAll('main details').forEach((item) => { item.removeAttribute('name'); item.open = true; }));
     const result = await page.evaluate(async () => {
       const height = document.documentElement.scrollHeight;
       for (let y = 0; y < height; y += 600) {
@@ -58,6 +60,7 @@ const worker = async () => {
         telegram: href('telegram').startsWith('https://t.me/hi_juliet?text=') && decodeURIComponent(href('telegram').split('text=')[1]) === message,
         email: href('email').startsWith('mailto:yehor.student@gmail.com?subject=') && decodeURIComponent(href('email').split('body=')[1]).replaceAll('\r\n', '\n') === message,
         lampOn,
+        leaked: document.body.innerText.match(/undefined|\[object|export function|=>|\$\{/g),
         languages: [...document.querySelectorAll('.lang-list a')].length,
         current: document.querySelectorAll('.lang-list a[aria-current]').length,
       };
@@ -67,6 +70,7 @@ const worker = async () => {
     if (result.undeveloped) fail(where, `${result.undeveloped} prints never developed`);
     if (result.emptyMessage.trim().split(' ').length < 4) fail(where, `empty message too short: ${result.emptyMessage}`);
     for (const key of ['whatsapp', 'telegram', 'email']) if (!result[key]) fail(where, `${key} link does not carry the message`);
+    if (result.leaked) fail(where, `code in the text: ${result.leaked.join(', ')}`);
     if (result.lampOn !== 'on') fail(where, 'lamp switch did not turn on');
     if (result.languages !== 4 || result.current !== 1) fail(where, 'language menu is wrong');
     await context.close();
@@ -84,6 +88,17 @@ for (const id of ['werkbank', 'rooster']) {
   await demo.goto(`${base}/demos/${id}/`, { waitUntil: 'networkidle' });
   if (!(await demo.locator('h1').count())) fail(id, 'the demo did not render');
 }
+
+const host = await (await browser.newContext({ viewport: sizes[0] })).newPage();
+await host.goto(`${base}/nl/`, { waitUntil: 'networkidle' });
+for (const id of ['werkbank', 'rooster']) {
+  await host.locator(`#${id} [data-run]`).click();
+  const inside = host.frameLocator('.runner iframe');
+  await inside.locator('h1').waitFor({ timeout: 10_000 }).catch(() => fail(id, 'the demo did not open inside the page'));
+  if ((await inside.locator('html').getAttribute('lang')) !== 'nl') fail(id, 'the demo did not follow the page language');
+  await host.locator('[data-close]').click();
+  if (await host.locator('.runner').evaluate((dialog) => dialog.open)) fail(id, 'the demo did not close');
+}
 console.log('checked demos');
 
 const plain = await browser.newContext({ javaScriptEnabled: false, viewport: sizes[0] });
@@ -98,7 +113,8 @@ console.log('checked no JavaScript');
 const calm = await browser.newContext({ reducedMotion: 'reduce', viewport: sizes[0] });
 const still = await calm.newPage();
 await still.goto(base + '/', { waitUntil: 'networkidle' });
-const hidden = await still.evaluate(() => [...document.querySelectorAll('main *')].filter((node) => getComputedStyle(node).opacity === '0' && !node.closest('.model') && !node.matches('.chip input, .shot-open span')).length);
+if (await still.locator('.shot video.is-playing').count()) fail('reduced motion', 'a clip plays');
+const hidden = await still.evaluate(() => [...document.querySelectorAll('main *')].filter((node) => getComputedStyle(node).opacity === '0' && !node.closest('.model') && !node.matches('.shot video') && !node.matches('.chip input')).length);
 if (hidden) fail('reduced motion', `${hidden} hidden elements`);
 console.log('checked reduced motion');
 

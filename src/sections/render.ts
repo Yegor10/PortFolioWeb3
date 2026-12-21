@@ -1,13 +1,13 @@
 import { localeList, type Locale } from '../i18n/locales.ts';
-import { renderContact } from './contact.ts';
+import { renderClients } from './clients.ts';
+import { renderContact, renderFooter } from './contact.ts';
 import { renderHero } from './hero.ts';
 import { escape, icons, rootOf } from './html.ts';
-import { renderAbout, renderClients, renderProcess, renderServices } from './profile.ts';
-import { renderProjects } from './projects.ts';
-import { renderStack } from './stack.ts';
+import { renderAbout, renderProcess, renderServices } from './profile.ts';
+import { renderProjects, renderRunner } from './projects.ts';
 
 const ORIGIN = 'https://yegor10.github.io/PortFolioWeb3';
-const NAV = ['about', 'services', 'projects', 'process', 'contact'] as const;
+const NAV = ['projects', 'services', 'about', 'process', 'contact'] as const;
 
 export function renderHead({ meta, path }: Locale): string {
   const url = ORIGIN + path;
@@ -43,11 +43,11 @@ function renderLanguages(current: Locale): string {
     </details>`;
 }
 
-function renderLamp({ darkroom }: Locale): string {
+function renderLamp({ lights }: Locale): string {
   return `
-    <button class="lamp" type="button" aria-pressed="false" title="${escape(darkroom.lampHint)}" data-off="${escape(darkroom.safelight)}" data-on="${escape(darkroom.lightsOn)}">
+    <button class="lamp" type="button" aria-pressed="false" title="${escape(lights.lampHint)}" data-off="${escape(lights.safelight)}" data-on="${escape(lights.lightsOn)}">
       <span class="lamp-bulb" aria-hidden="true"></span>
-      <span class="sr-only">${escape(darkroom.lamp)}: </span><span class="lamp-label sr-only">${escape(darkroom.safelight)}</span>
+      <span class="sr-only">${escape(lights.lamp)}: </span><span class="lamp-label sr-only">${escape(lights.safelight)}</span>
     </button>`;
 }
 
@@ -57,7 +57,6 @@ export function renderPage(locale: Locale): string {
     NAV.map((id) => `<a href="#${id}">${withIcons ? icons[id] : ''}<span>${escape(nav[id])}</span></a>`).join('');
   return `
     <a class="skip" href="#main">${escape(locale.skip)}</a>
-    <div class="progress" aria-hidden="true"><i></i></div>
     <header class="nav">
       <a class="nav-name" href="#top">Yegor<b>Khokhlov</b></a>
       <nav class="pill" aria-label="${escape(locale.menu)}">${links(true)}</nav>
@@ -72,13 +71,14 @@ export function renderPage(locale: Locale): string {
     </header>
     <main id="main">
       ${renderHero(locale)}
-      ${renderAbout(locale)}
-      ${renderServices(locale)}
       ${renderProjects(locale)}
       ${renderClients(locale)}
-      ${renderStack(locale)}
+      ${renderServices(locale)}
+      ${renderAbout(locale)}
       ${renderProcess(locale)}
       ${renderContact(locale)}
     </main>
+    ${renderFooter(locale)}
+    ${renderRunner(locale)}
     <div class="toast" role="status" aria-live="polite"></div>`;
 }

@@ -1,6 +1,6 @@
 # Yegor Khokhlov, portfolio
 
-Python and web developer portfolio in black and red: a Three.js robot whose visor becomes the page on scroll, project previews that turn from red to full colour, and an order composer that opens WhatsApp, Telegram or email with the message already written.
+Python and web developer portfolio in black and red: a Three.js robot whose visor becomes the page on scroll, a gallery of project cards, two demos that run inside the page, and an order composer that opens WhatsApp, Telegram or email with the message already written.
 
 Languages: English (`/`), Ukrainian (`/uk/`), Russian (`/ru/`), Dutch (`/nl/`).
 
@@ -12,6 +12,7 @@ npm run build
 npm run verify    # browser checks of the build: four languages, 1440px and 390px
 npm run sync
 npm run demos     # rebuild public/demos from ../werkbank and ../rooster
+npm run clips     # silent loops of both demos for the flagship stages, needs ffmpeg
 npm run capture   # all previews, or: npm run capture -- clientparser zonnevliet
 ```
 

@@ -29,6 +29,11 @@ export const projects: Project[] = projectsJson;
 export const clients: Project[] = clientsJson;
 export const metrics = metricsJson;
 
+const DEMOS = 'https://yegor10.github.io/PortFolioWeb3/';
+
+/** Own demos are published with this site, so they can run inside it. Returns the path from the site root. */
+export const demoPath = ({ liveUrl }: Project): string | null => (liveUrl?.startsWith(`${DEMOS}demos/`) ? liveUrl.slice(DEMOS.length) : null);
+
 export const stack: StackGroup[] = [
   { id: 'bots', tools: ['Python', 'aiogram 3.x', 'disnake', 'asyncio'], usedIn: 'MyKyivBot, GlowCRM, Penify, BotLead, Lispeed' },
   { id: 'backend', tools: ['FastAPI', 'SQLAlchemy', 'Pydantic', 'Alembic', 'Playwright', 'REST APIs'], usedIn: 'ClientParser, BotLead, Balie' },

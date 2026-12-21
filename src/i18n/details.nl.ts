@@ -6,21 +6,21 @@ export const detailsNl: Details = {
   items: {
     werkbank: {
       parts: [
-        'Vier houtsoorten, drie afwerkingen, drie onderstellen en drie vormen; de randen versleep je in 3D of stel je in met het toetsenbord',
+        'Een ingerichte werkplaats bij daglicht of avondlicht; de duimstokken op tafel bepalen de maat, met muis, vinger of toetsenbord',
         'De doorbuiging van het blad wordt berekend uit overspanning, dikte en houtsoort, met de dikte die het probleem oplost',
-        'Prijs inclusief btw, zitplaatsen, gewicht en houtvolume, plus een printbare werkbon met zaaglijst',
-        'De houtnerf is met code getekend en het hele ontwerp past in een deelbare link',
+        'Prijs inclusief btw, zitplaatsen, gewicht en houtvolume, plus een werkbon met maattekeningen en zaaglijst op één A4',
+        'De houtnerf is een shader die elk onderdeel uit één virtuele stam zaagt, en het hele ontwerp past in een deelbare link',
       ],
-      checked: '11 tests, waarvan één 3.888 combinaties doorloopt. Bekeken in een browser op computer en telefoon.',
+      checked: '17 tests, waarvan één 3.888 combinaties doorloopt. Bekeken in een browser op computer en telefoon.',
     },
     rooster: {
       parts: [
-        'De planner draait in een Web Worker: simulated annealing met verplaatsingen, ruilen en ketens van diensten',
+        'De planner draait in een Web Worker en probeert 160.000 zetten in ongeveer een seconde; daarna laat de pagina zien hoe hij de week vond',
         'Regels voor rol, beschikbaarheid, rust tussen dagen, maximale uren en personeel onder de 18, elk met een leesbare reden',
-        'Bij ziekte kost elke dienst die van persoon wisselt punten, zodat de rest van de week blijft staan',
+        'Bij ziekte kost elke dienst die van persoon wisselt punten, zodat de rest van de week blijft staan, en pijlen tonen wat er verschoof',
         'Slepen, ongedaan maken, een CSV van de week en een agendabestand per persoon',
       ],
-      checked: '9 tests. Voor 25 kleine willekeurige weken is het resultaat gelijk aan dat van volledig doorzoeken; in 36 van de 36 ziektegevallen blijft geen dienst open.',
+      checked: '18 tests. Voor 25 kleine willekeurige weken is het resultaat gelijk aan dat van volledig doorzoeken; in 36 van de 36 ziektegevallen blijft geen dienst open.',
     },
     balie: {
       parts: [

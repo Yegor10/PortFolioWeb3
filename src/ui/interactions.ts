@@ -1,13 +1,5 @@
 import { gsap } from 'gsap';
 
-function trackGlow(card: HTMLElement): void {
-  card.addEventListener('pointermove', (event) => {
-    const bounds = card.getBoundingClientRect();
-    card.style.setProperty('--x', `${event.clientX - bounds.left}px`);
-    card.style.setProperty('--y', `${event.clientY - bounds.top}px`);
-  });
-}
-
 function attachMagnet(element: HTMLElement): void {
   const moveX = gsap.quickTo(element, 'x', { duration: 0.35, ease: 'power3.out' });
   const moveY = gsap.quickTo(element, 'y', { duration: 0.35, ease: 'power3.out' });
@@ -40,29 +32,40 @@ function trackSection(): void {
 
 function setupMenus(): void {
   const menus = [...document.querySelectorAll<HTMLDetailsElement>('.menu, .lang-menu')];
+  const closeAll = (except?: Node): void => menus.forEach((menu) => (menu.open = menu === except && menu.open));
   for (const menu of menus) {
-    const close = (): void => {
-      menu.open = false;
-    };
-    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
-    menu.addEventListener('toggle', () => {
-      if (menu.open) menus.filter((other) => other !== menu).forEach((other) => (other.open = false));
-    });
-    document.addEventListener('pointerdown', (event) => {
-      if (event.target instanceof Node && !menu.contains(event.target)) close();
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !menu.open) return;
-      close();
-      menu.querySelector('summary')?.focus();
-    });
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeAll()));
+    menu.addEventListener('toggle', () => menu.open && closeAll(menu));
   }
+  document.addEventListener('pointerdown', (event) => {
+    closeAll(menus.find((menu) => event.target instanceof Node && menu.contains(event.target)));
+  });
+  document.addEventListener('keydown', (event) => {
+    const open = menus.find((menu) => menu.open);
+    if (event.key !== 'Escape' || !open) return;
+    closeAll();
+    open.querySelector('summary')?.focus();
+  });
+}
+
+/** The robot's eyes in the closing band look at the pointer. */
+function setupEyes(): void {
+  const band = document.querySelector<HTMLElement>('.band');
+  const eyes = band?.querySelector<HTMLElement>('.eyes');
+  if (!band || !eyes) return;
+  const moveX = gsap.quickTo(eyes, 'x', { duration: 0.5, ease: 'power3.out' });
+  const moveY = gsap.quickTo(eyes, 'y', { duration: 0.5, ease: 'power3.out' });
+  band.addEventListener('pointermove', (event) => {
+    const bounds = band.getBoundingClientRect();
+    moveX(((event.clientX - bounds.left) / bounds.width - 0.25) * 60);
+    moveY(((event.clientY - bounds.top) / bounds.height - 0.3) * 40);
+  });
 }
 
 export function setupInteractions(reducedMotion: boolean): void {
   trackSection();
   setupMenus();
-  if (!matchMedia('(hover: hover)').matches) return;
-  document.querySelectorAll<HTMLElement>('[data-glow]').forEach(trackGlow);
-  if (!reducedMotion) document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach(attachMagnet);
+  if (reducedMotion || !matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach(attachMagnet);
+  setupEyes();
 }

@@ -62,7 +62,7 @@ export function createEmbers(count: number): Embers {
       varying float vAlpha;
       void main() {
         float falloff = 1.0 - smoothstep(0.0, 0.5, length(gl_PointCoord - 0.5));
-        gl_FragColor = vec4(mix(uNeon, uSolar, vSeed) * 1.5, falloff * vAlpha);
+        gl_FragColor = vec4(mix(uNeon, uSolar, vSeed) * 0.9, falloff * vAlpha);
         #include <colorspace_fragment>
       }
     `,

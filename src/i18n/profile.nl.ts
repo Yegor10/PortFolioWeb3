@@ -35,7 +35,6 @@ export const profileNl: Profile = {
       { name: 'Engels', detail: 'Vloeiend' },
       { name: 'Nederlands', detail: 'Beginner' },
     ],
-    availabilityTitle: 'Beschikbaarheid',
     availability: 'Beschikbaar voor freelance website- en botprojecten naast school.',
   },
   services: {
@@ -45,19 +44,16 @@ export const profileNl: Profile = {
         name: 'Websites en webdesign',
         text: 'Snelle, mobielvriendelijke websites waar klanten direct kunnen bestellen, reserveren of een vraag stellen.',
         points: ['Online bestellen met afhaaltijden', 'Reserveringen en dashboards voor personeel', 'Landingspagina’s, webshops en documentatie', 'Nederlandse, Engelse en Oekraïense versies'],
-        tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
       },
       {
         name: 'Telegram-bots en CRM in de bot',
         text: 'Je klanten blijven in de chat die ze al gebruiken en jij beheert je bedrijf vanuit dezelfde bot.',
         points: ['Afspraken zonder dubbele boekingen', 'Beheerpanelen, statistieken en berichten', 'Abonnementen met Telegram Stars', 'Chat- en Discord-bots'],
-        tags: ['Python', 'aiogram 3.x', 'SQLAlchemy', 'PostgreSQL'],
       },
       {
         name: 'AI-integraties en Python-automatisering',
         text: 'Scripts en koppelingen die je terugkerend werk uit handen nemen.',
         points: ['LLM- en Gemini-functies in je product', 'Gegevens verzamelen en API’s koppelen', 'Video- en beeldverwerking', 'Chrome-extensies en desktoptools'],
-        tags: ['Python', 'LLM APIs', 'ffmpeg', 'OpenCV', 'Google APIs'],
       },
     ],
   },
@@ -156,10 +152,10 @@ export const profileNl: Profile = {
   process: {
     title: 'Hoe we samenwerken',
     steps: [
-      { bath: 'Belichten', name: 'De taak begrijpen', text: 'Ik stel vragen en leg vast wat er precies moet werken, en waarom.' },
-      { bath: 'Ontwikkelen', name: 'De oplossing ontwerpen', text: 'We bespreken structuur, gegevens en koppelingen in gewone taal.' },
-      { bath: 'Stoppen', name: 'Bouwen en testen', text: 'Ik schrijf de code, vang fouten af en test de belangrijkste routes.' },
-      { bath: 'Fixeren', name: 'Lanceren en overdragen', text: 'Ik zet het project live, lever documentatie en blijf bereikbaar.' },
+      { name: 'De taak begrijpen', text: 'Ik stel vragen en leg vast wat er precies moet werken, en waarom.' },
+      { name: 'De oplossing ontwerpen', text: 'We bespreken structuur, gegevens en koppelingen in gewone taal.' },
+      { name: 'Bouwen en testen', text: 'Ik schrijf de code, vang fouten af en test de belangrijkste routes.' },
+      { name: 'Lanceren en overdragen', text: 'Ik zet het project live, lever documentatie en blijf bereikbaar.' },
     ],
   },
 };

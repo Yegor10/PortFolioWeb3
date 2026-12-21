@@ -3,65 +3,15 @@ import {
   BufferGeometry,
   Float32BufferAttribute,
   Group,
-  LineSegments,
   Mesh,
-  MeshBasicMaterial,
-  OctahedronGeometry,
+  PlaneGeometry,
+  Points,
   ShaderMaterial,
   type IUniform,
 } from 'three';
-import { NEON, SOLAR, glow } from './palette';
+import { EMBER, NEON } from './palette';
 
 const RADIUS = 1.5;
-const SEGMENTS = 56;
-const PARALLELS = 9;
-const MERIDIANS = 8;
-
-type Point = [number, number, number];
-
-function buildGlobe(): BufferGeometry {
-  const position: number[] = [];
-  const seed: number[] = [];
-  const kind: number[] = [];
-  const loop = (at: (angle: number) => Point, loopSeed: number, loopKind: number): void => {
-    for (let step = 0; step < SEGMENTS; step += 1) {
-      for (const offset of [0, 1]) {
-        position.push(...at(((step + offset) / SEGMENTS) * Math.PI * 2));
-        seed.push(loopSeed);
-        kind.push(loopKind);
-      }
-    }
-  };
-
-  for (let index = 0; index < PARALLELS; index += 1) {
-    const latitude = ((index + 1) / (PARALLELS + 1) - 0.5) * Math.PI;
-    const y = Math.sin(latitude) * RADIUS;
-    const ring = Math.cos(latitude) * RADIUS;
-    loop((angle) => [Math.cos(angle) * ring, y, Math.sin(angle) * ring], index / (PARALLELS - 1), 0);
-  }
-  for (let index = 0; index < MERIDIANS; index += 1) {
-    const turn = (index / MERIDIANS) * Math.PI;
-    loop(
-      (angle) => [Math.sin(angle) * Math.cos(turn) * RADIUS, Math.cos(angle) * RADIUS, Math.sin(angle) * Math.sin(turn) * RADIUS],
-      index / (MERIDIANS - 1),
-      1,
-    );
-  }
-  for (const [index, tilt] of [0.5, -0.9].entries()) {
-    const orbit = RADIUS * (1.32 + index * 0.2);
-    loop(
-      (angle) => [Math.cos(angle) * orbit, Math.sin(angle) * Math.sin(tilt) * orbit, Math.sin(angle) * Math.cos(tilt) * orbit],
-      index,
-      2,
-    );
-  }
-
-  const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new Float32BufferAttribute(position, 3));
-  geometry.setAttribute('aSeed', new Float32BufferAttribute(seed, 1));
-  geometry.setAttribute('aKind', new Float32BufferAttribute(kind, 1));
-  return geometry;
-}
 
 export interface CoreFrame {
   time: number;
@@ -69,6 +19,7 @@ export interface CoreFrame {
   dissolve: number;
   pulse: number;
   brightness: number;
+  pixelRatio: number;
 }
 
 export interface Core {
@@ -76,89 +27,115 @@ export interface Core {
   update: (frame: CoreFrame) => void;
 }
 
-export function createCore(): Core {
-  const group = new Group();
+/** A calm sphere of fine points behind the page. It opens into layers and carries a dim pulsing core. */
+export function createCore(count: number): Core {
+  const position: number[] = [];
+  const layer: number[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const height = 1 - (2 * (index + 0.5)) / count;
+    const angle = index * 2.399963;
+    const ring = Math.sqrt(1 - height * height);
+    position.push(Math.cos(angle) * ring * RADIUS, height * RADIUS, Math.sin(angle) * ring * RADIUS);
+    layer.push((index % 3) / 2);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(position, 3));
+  geometry.setAttribute('aLayer', new Float32BufferAttribute(layer, 1));
+
   const uniforms: Record<string, IUniform> = {
     uExplode: { value: 0 },
     uDissolve: { value: 0 },
     uTime: { value: 0 },
     uBrightness: { value: 1 },
+    uPulse: { value: 0 },
+    uPixelRatio: { value: 1 },
     uNeon: { value: NEON },
+    uEmber: { value: EMBER },
   };
-
-  const globeMaterial = new ShaderMaterial({
-    uniforms,
-    vertexShader: `
-      attribute float aSeed;
-      attribute float aKind;
-      uniform float uExplode;
-      uniform float uDissolve;
-      uniform float uTime;
-      varying float vFront;
-      vec2 turn(vec2 point, float angle) {
-        float s = sin(angle);
-        float c = cos(angle);
-        return vec2(c * point.x - s * point.y, s * point.x + c * point.y);
-      }
-      void main() {
-        vec3 point = position;
-        float side = aSeed - 0.5;
-        if (aKind < 0.5) {
-          point.xz = turn(point.xz, side * (uExplode * 2.6 + uTime * 0.22));
-          point.xz *= 1.0 + uExplode * 0.3;
-          point.y *= 1.0 + uExplode * 0.9;
-        } else if (aKind < 1.5) {
-          point.xz = turn(point.xz, side * uExplode * 0.8 - uTime * 0.05);
-          point *= 1.0 - uExplode * 0.42;
-        } else {
-          point.xy = turn(point.xy, uTime * 0.12 * (1.0 - aSeed * 2.0));
-          point *= 1.0 + uExplode * 0.35;
+  const flat = { transparent: true, blending: AdditiveBlending, depthWrite: false, toneMapped: false } as const;
+  const sphere = new Points(
+    geometry,
+    new ShaderMaterial({
+      ...flat,
+      uniforms,
+      vertexShader: `
+        attribute float aLayer;
+        uniform float uExplode;
+        uniform float uDissolve;
+        uniform float uTime;
+        uniform float uPixelRatio;
+        varying float vFront;
+        void main() {
+          float side = aLayer - 0.5;
+          float angle = side * (uExplode * 1.8 + uTime * 0.05);
+          vec3 point = position * (1.0 + uExplode * side * 0.9) * (1.0 + uDissolve * 0.5);
+          point.xz = mat2(cos(angle), sin(angle), -sin(angle), cos(angle)) * point.xz;
+          vec4 view = modelViewMatrix * vec4(point, 1.0);
+          float center = (modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0)).z;
+          vFront = smoothstep(-2.0, 2.0, view.z - center);
+          gl_PointSize = (1.2 + vFront * 1.2) * uPixelRatio;
+          gl_Position = projectionMatrix * view;
         }
-        point *= 1.0 - uDissolve;
-        vec4 view = modelViewMatrix * vec4(point, 1.0);
-        vec4 origin = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-        float size = length(modelViewMatrix[0].xyz) * ${RADIUS.toFixed(1)};
-        vFront = smoothstep(-1.2, 1.2, (view.z - origin.z) / size);
-        gl_Position = projectionMatrix * view;
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 uNeon;
-      uniform float uBrightness;
-      uniform float uDissolve;
-      varying float vFront;
-      void main() {
-        float light = mix(0.16, 1.0, vFront) * (1.0 - uDissolve);
-        gl_FragColor = vec4(uNeon * 1.5 * uBrightness * light, 1.0);
-        #include <colorspace_fragment>
-      }
-    `,
-    transparent: true,
-    blending: AdditiveBlending,
-    depthWrite: false,
-    toneMapped: false,
-  });
-
-  const heartColor = glow(SOLAR, 1.5);
-  const heartMaterial = new MeshBasicMaterial({ color: heartColor, toneMapped: false });
-  const heart = new Mesh(new OctahedronGeometry(0.36, 0), heartMaterial);
-  const globe = new LineSegments(buildGlobe(), globeMaterial);
-  globe.frustumCulled = false;
-  group.add(globe, heart);
+      `,
+      fragmentShader: `
+        uniform vec3 uNeon;
+        uniform vec3 uEmber;
+        uniform float uBrightness;
+        uniform float uDissolve;
+        varying float vFront;
+        void main() {
+          float dot = 1.0 - smoothstep(0.25, 0.5, length(gl_PointCoord - 0.5));
+          gl_FragColor = vec4(mix(uEmber, uNeon, vFront * 0.6), dot * uBrightness * (0.15 + 0.85 * vFront) * (1.0 - uDissolve));
+          #include <colorspace_fragment>
+        }
+      `,
+    }),
+  );
+  const heart = new Mesh(
+    new PlaneGeometry(1, 1),
+    new ShaderMaterial({
+      ...flat,
+      uniforms,
+      vertexShader: `
+        varying vec2 vPoint;
+        void main() {
+          vPoint = position.xy * 2.0;
+          vec4 view = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          view.xy += position.xy * 5.0;
+          gl_Position = projectionMatrix * view;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uEmber;
+        uniform float uBrightness;
+        uniform float uDissolve;
+        uniform float uPulse;
+        uniform float uTime;
+        varying vec2 vPoint;
+        void main() {
+          float beat = 1.0 + 0.35 * sin(uTime * 1.6) * uPulse;
+          float light = pow(max(1.0 - length(vPoint), 0.0), 2.5) * beat * (1.0 - uDissolve) * uBrightness;
+          gl_FragColor = vec4(uEmber, light * 0.3);
+          #include <colorspace_fragment>
+        }
+      `,
+    }),
+  );
+  sphere.frustumCulled = false;
+  heart.frustumCulled = false;
+  const group = new Group();
+  group.add(sphere, heart);
 
   return {
     group,
-    update({ time, explode, dissolve, pulse, brightness }) {
+    update({ time, explode, dissolve, pulse, brightness, pixelRatio }) {
       group.visible = brightness > 0.004 && dissolve < 0.995;
-      if (!group.visible) return;
       uniforms.uExplode!.value = explode;
       uniforms.uDissolve!.value = dissolve;
       uniforms.uTime!.value = time;
       uniforms.uBrightness!.value = brightness;
-      const beat = 1 + Math.sin(time * 2.2) * 0.12 * pulse;
-      heart.scale.setScalar(beat * Math.max(1 - dissolve, 0.0001));
-      heart.rotation.set(time * 0.4, time * 0.6, 0);
-      heartMaterial.color.copy(heartColor).multiplyScalar(brightness);
+      uniforms.uPulse!.value = pulse;
+      uniforms.uPixelRatio!.value = pixelRatio;
     },
   };
 }
