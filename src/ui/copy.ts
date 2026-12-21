@@ -19,20 +19,23 @@ async function writeText(text: string): Promise<boolean> {
   }
 }
 
-export function setupCopy(): void {
-  const toast = document.querySelector<HTMLElement>('.toast');
-  let timer = 0;
+let timer = 0;
 
+export async function copyWithToast(value: string, copied: string, blocked: string): Promise<void> {
+  const done = await writeText(value);
+  const toast = document.querySelector<HTMLElement>('.toast');
+  if (!toast) return;
+  toast.textContent = done ? copied : blocked;
+  toast.classList.add('is-visible');
+  clearTimeout(timer);
+  timer = window.setTimeout(() => toast.classList.remove('is-visible'), 2400);
+}
+
+export function setupCopy(): void {
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {
-      const value = button.dataset.copy ?? '';
-      const copied = await writeText(value);
+      await copyWithToast(button.dataset.copy ?? '', button.dataset.copied ?? '', button.dataset.blocked ?? '');
       button.focus();
-      if (!toast) return;
-      toast.textContent = (copied ? button.dataset.copied : button.dataset.blocked) ?? '';
-      toast.classList.add('is-visible');
-      clearTimeout(timer);
-      timer = window.setTimeout(() => toast.classList.remove('is-visible'), 2400);
     });
   });
 }

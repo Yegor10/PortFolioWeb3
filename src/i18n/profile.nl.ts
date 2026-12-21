@@ -10,7 +10,7 @@ export const profileNl: Profile = {
     { value: '$700+', label: 'aan afgeronde klantopdrachten' },
     { value: 'Winnaar', label: 'INFOMATRIX 2026, nationale techwedstrijd' },
     { value: '5 jaar', label: 'IT STEP Academy, afgerond' },
-    { value: '3', label: 'talen, vloeiend Engels' },
+    { value: '4', label: 'talen, vloeiend Engels' },
   ],
   about: {
     title: 'Een developer van 16 die oplevert',
@@ -30,6 +30,7 @@ export const profileNl: Profile = {
     languagesTitle: 'Talen',
     languages: [
       { name: 'Oekraïens', detail: 'Moedertaal' },
+      { name: 'Russisch', detail: 'Moedertaal' },
       { name: 'Engels', detail: 'Vloeiend' },
       { name: 'Nederlands', detail: 'Beginner' },
     ],
@@ -60,12 +61,15 @@ export const profileNl: Profile = {
     ],
   },
   clients: {
-    title: 'Websites voor bedrijven in Zeeland',
-    lead: 'Nederlandstalige demo’s, live op Vercel. Open ze en probeer zelf te bestellen of te reserveren.',
+    title: 'Websites voor lokale bedrijven',
+    lead: 'Demo’s en conceptsites, de meeste in het Nederlands. Open ze en probeer zelf te bestellen of te reserveren.',
     open: 'Open demo',
     items: {
       tresonie: { text: 'Slagerij met online bestellen en afhalen in vijf stappen: producten, daarna een dag en tijd binnen de openingstijden.', kind: 'Online bestellen' },
       klinket: { text: 'Feest- en ontspanningslocatie op een biologische boerderij: feesten, vergaderingen, activiteiten, een maandkalender en datumaanvragen.', kind: 'Locatie en reserveringen' },
+      zonnevliet: { text: 'Concept voor een minicamping in Zeeland: beschikbaarheid zoeken op het eerste scherm, tarieven, een plattegrond en fietsroutes, in het Nederlands, Duits en Engels.', kind: 'Camping en boeken' },
+      'brunch-club': { text: 'Ontwerpvoorstel voor een café aan het water in Rotterdam: menukaart, acties en één formulier voor reserveringen en vragen, met een privacykeuze die eerst om toestemming vraagt.', kind: 'Café en reserveringen' },
+      flamingo: { text: 'Twee vakantieappartementen in Playa del Inglés met een rechtstreekse boekingsaanvraag, in het Nederlands en Engels, gebouwd zonder framework.', kind: 'Vakantieverhuur' },
       raaijmakers: { text: 'Distributiebedrijf met een bestelformulier op het eerste scherm: dienst, hoeveelheid en postcode van het perceel.', kind: 'Bestelaanvragen' },
     },
   },
@@ -75,6 +79,11 @@ export const profileNl: Profile = {
     solution: 'Oplossing',
     result: 'Resultaat',
     items: {
+      clientparser: {
+        problem: 'Freelancers en bureaus zijn uren kwijt aan het zoeken naar bedrijven met een website die beter kan, en schrijven ze daarna aan zonder iets van ze te weten.',
+        solution: 'Een FastAPI-backend met PostgreSQL en Redis doorzoekt een stad, controleert elke site met Playwright en laat een LLM het eerste bericht opstellen. De Next.js-frontend toont de resultaten zodra ze binnenkomen.',
+        result: 'Een product dat live staat op clientparser.com, met een webapp, een Chrome-extensie en een Telegram-bot, uitgerold met Docker Compose en Caddy.',
+      },
       'neon-odyssey': {
         problem: 'Een festivalsite moet de sfeer overbrengen met beweging en licht, en toch snel laden.',
         solution: 'Alleen HTML, CSS en JavaScript. Canvas 2D tekent het deeltjesnetwerk, Intersection Observer toont de secties en het ticketformulier valideert invoer en simuleert de betaling.',
@@ -128,12 +137,12 @@ export const profileNl: Profile = {
     },
   },
   process: {
-    title: 'Zo werken we samen',
+    title: 'Hoe we samenwerken',
     steps: [
-      { name: 'De taak begrijpen', text: 'Ik stel vragen en leg vast wat er precies moet werken, en waarom.' },
-      { name: 'De oplossing ontwerpen', text: 'We bespreken structuur, gegevens en koppelingen in gewone taal.' },
-      { name: 'Bouwen en testen', text: 'Ik schrijf de code, vang fouten af en test de belangrijkste routes.' },
-      { name: 'Lanceren en overdragen', text: 'Ik zet het project live, lever documentatie en blijf bereikbaar.' },
+      { bath: 'Belichten', name: 'De taak begrijpen', text: 'Ik stel vragen en leg vast wat er precies moet werken, en waarom.' },
+      { bath: 'Ontwikkelen', name: 'De oplossing ontwerpen', text: 'We bespreken structuur, gegevens en koppelingen in gewone taal.' },
+      { bath: 'Stoppen', name: 'Bouwen en testen', text: 'Ik schrijf de code, vang fouten af en test de belangrijkste routes.' },
+      { bath: 'Fixeren', name: 'Lanceren en overdragen', text: 'Ik zet het project live, lever documentatie en blijf bereikbaar.' },
     ],
   },
 };

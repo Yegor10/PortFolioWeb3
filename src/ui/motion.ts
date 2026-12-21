@@ -8,6 +8,7 @@ export interface SceneState {
   pulse: number;
   angle: number;
   centered: number;
+  dive: number;
 }
 
 interface Motion {
@@ -37,8 +38,30 @@ function setupSceneTimeline(state: SceneState): void {
     .to({}, { duration: 0.08 }, 0.92);
 }
 
+function setupHero(state: SceneState): void {
+  gsap
+    .timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.hero-track', start: 'top top', end: 'bottom bottom', scrub: 0.5 },
+    })
+    .to(state, { dive: 1, duration: 0.66, ease: 'power2.inOut' }, 0.04)
+    .to('.hero-copy, .hero-hud, .scroll-cue', { autoAlpha: 0, y: -48, duration: 0.24 }, 0.04)
+    .fromTo('.hero-screen', { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'power2.out' }, 0.6)
+    .to({}, { duration: 0.14 }, 0.86);
+}
+
 function setupEntrances(): void {
   gsap.from('.hero-copy > *', { opacity: 0, y: 24, duration: 0.8, stagger: 0.09, ease: 'power3.out', clearProps: 'opacity,transform' });
+  document.querySelectorAll<HTMLElement>('.section-head, .about-intro, .more, .direct-title, .band-inner').forEach((head) => {
+    gsap.from(head, {
+      opacity: 0,
+      y: 32,
+      duration: 0.9,
+      ease: 'power3.out',
+      clearProps: 'opacity,transform',
+      scrollTrigger: { trigger: head, start: 'top 86%', once: true },
+    });
+  });
   document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
     gsap.from(group.children, {
       opacity: 0,
@@ -54,10 +77,12 @@ function setupEntrances(): void {
 
 export function setupMotion(reducedMotion: boolean): Motion {
   gsap.registerPlugin(ScrollTrigger);
-  const state: SceneState = { explode: 0, dissolve: 0, pulse: 0, angle: 0, centered: 0 };
+  const state: SceneState = { explode: 0, dissolve: 0, pulse: 0, angle: 0, centered: 0, dive: 0 };
 
   if (!reducedMotion) {
+    document.documentElement.classList.add('js-motion');
     setupSmoothScroll();
+    setupHero(state);
     setupSceneTimeline(state);
     setupEntrances();
     void document.fonts.ready.then(() => ScrollTrigger.refresh());

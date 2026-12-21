@@ -38,26 +38,30 @@ function trackSection(): void {
   document.querySelectorAll('main > section').forEach((section) => observer.observe(section));
 }
 
-function setupMenu(): void {
-  const menu = document.querySelector<HTMLDetailsElement>('.menu');
-  if (!menu) return;
-  const close = (): void => {
-    menu.open = false;
-  };
-  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
-  document.addEventListener('pointerdown', (event) => {
-    if (event.target instanceof Node && !menu.contains(event.target)) close();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !menu.open) return;
-    close();
-    menu.querySelector('summary')?.focus();
-  });
+function setupMenus(): void {
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('.menu, .lang-menu')];
+  for (const menu of menus) {
+    const close = (): void => {
+      menu.open = false;
+    };
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+    menu.addEventListener('toggle', () => {
+      if (menu.open) menus.filter((other) => other !== menu).forEach((other) => (other.open = false));
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      close();
+      menu.querySelector('summary')?.focus();
+    });
+  }
 }
 
 export function setupInteractions(reducedMotion: boolean): void {
   trackSection();
-  setupMenu();
+  setupMenus();
   if (!matchMedia('(hover: hover)').matches) return;
   document.querySelectorAll<HTMLElement>('[data-glow]').forEach(trackGlow);
   if (!reducedMotion) document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach(attachMagnet);

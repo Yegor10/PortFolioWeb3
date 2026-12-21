@@ -1,15 +1,20 @@
-import '@fontsource-variable/syne';
-import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/onest/wght.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
 import '@fontsource-variable/jetbrains-mono';
-import './styles/main.css';
-import './styles/profile.css';
+import './styles/site.css';
 import { setupCopy } from './ui/copy';
+import { setupDarkroom } from './ui/darkroom';
+import { setupDetails } from './ui/details';
 import { setupInteractions } from './ui/interactions';
 import { setupMotion } from './ui/motion';
+import { setupOrder } from './ui/order';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 setupCopy();
+setupDarkroom();
+setupOrder();
+setupDetails(reducedMotion);
 setupInteractions(reducedMotion);
 const { state, onScroll } = setupMotion(reducedMotion);
 

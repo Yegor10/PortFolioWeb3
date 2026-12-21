@@ -1,6 +1,7 @@
 import { clients } from '../data/content.ts';
 import type { Locale } from '../i18n/en.ts';
-import { asset, cvLinks, escape, externalLink, tagList } from './html.ts';
+import { checkList, cvLinks, escape, externalLink, rootOf, sectionHead, tagList } from './html.ts';
+import { renderShot } from './projects.ts';
 
 interface Entry {
   name: string;
@@ -9,33 +10,27 @@ interface Entry {
 
 function renderEntries(title: string, entries: Entry[]): string {
   const rows = entries.map((entry) => `<div><dt>${escape(entry.name)}</dt><dd>${escape(entry.detail)}</dd></div>`).join('');
-  return `<section class="panel" data-glow><h3>${escape(title)}</h3><dl class="entries">${rows}</dl></section>`;
-}
-
-export function renderFacts({ profile }: Locale): string {
-  const facts = profile.facts
-    .map((fact) => `<div><dt>${escape(fact.label)}</dt><dd>${escape(fact.value)}</dd></div>`)
-    .join('');
-  return `<dl class="metrics facts">${facts}</dl>`;
+  return `<section class="card panel" data-glow><h3>${escape(title)}</h3><dl class="entries">${rows}</dl></section>`;
 }
 
 export function renderAbout(locale: Locale): string {
   const { about, cv } = locale.profile;
   return `
     <section class="section" id="about">
-      ${renderFacts(locale)}
       <div class="about-intro">
-        <h2>${escape(about.title)}</h2>
+        <div>
+          <p class="eyebrow">${escape(locale.nav.about)}</p>
+          <h2>${escape(about.title)}</h2>
+        </div>
         <div class="about-copy">
-          <p class="statement">${escape(about.statement)}</p>
           ${about.paragraphs.map((text) => `<p>${escape(text)}</p>`).join('')}
-          <div class="actions">${cvLinks(cv)}</div>
+          <div class="actions">${cvLinks(cv, rootOf(locale.path))}</div>
         </div>
       </div>
       <div class="about-grid" data-stagger>
         ${renderEntries(about.educationTitle, about.education)}
         ${renderEntries(about.languagesTitle, about.languages)}
-        <section class="panel availability" data-glow>
+        <section class="card panel availability" data-glow>
           <h3>${escape(about.availabilityTitle)}</h3>
           <p>${escape(about.availability)}</p>
           <a class="button button-primary" href="#contact">${escape(locale.hero.contact)}</a>
@@ -44,49 +39,50 @@ export function renderAbout(locale: Locale): string {
     </section>`;
 }
 
-export function renderServices({ profile }: Locale): string {
-  const rows = profile.services.items
+export function renderServices(locale: Locale): string {
+  const { services } = locale.profile;
+  const cards = services.items
     .map(
-      (service) => `
-        <article class="service">
+      (service, index) => `
+        <article class="card service" data-glow>
+          <span class="count">0${index + 1}</span>
           <h3>${escape(service.name)}</h3>
-          <div>
-            <p>${escape(service.text)}</p>
-            ${tagList(service.tags)}
-          </div>
-          <ul class="highlights">${service.points.map((point) => `<li>${escape(point)}</li>`).join('')}</ul>
+          <p>${escape(service.text)}</p>
+          <div class="inset">${checkList(service.points)}</div>
+          ${tagList(service.tags)}
+          <a class="link-arrow" href="#contact">${escape(locale.hero.contact)}</a>
         </article>`,
     )
     .join('');
   return `
     <section class="section" id="services">
-      <h2>${escape(profile.services.title)}</h2>
-      <div class="service-list" data-glow>${rows}</div>
+      ${sectionHead(locale.nav.services, services.title)}
+      <div class="service-grid" data-stagger>${cards}</div>
     </section>`;
 }
 
-export function renderClients({ profile, projects }: Locale): string {
-  const { clients: text } = profile;
+export function renderClients(locale: Locale): string {
+  const { clients: text } = locale.profile;
   const cards = clients
-    .map(
-      (client) => `
-        <article class="client" data-glow>
-          <div class="shot"><img src="${asset(client.image)}" width="1280" height="720" loading="lazy" decoding="async" alt="${escape(client.title)} ${escape(projects.preview)}"></div>
-          <div class="project-body">
+    .map((client, index) => {
+      const open = client.liveUrl ? externalLink(client.liveUrl, text.open, 'button button-primary', client.title) : '';
+      return `
+        <article class="card work" data-glow data-print>
+          ${renderShot(client, locale, index, locale.darkroom.demo)}
+          <div class="work-body">
+            <p class="kind">${escape(text.items[client.id]?.kind ?? '')}</p>
             <h3>${escape(client.title)}</h3>
-            <p class="client-kind">${escape(text.items[client.id]?.kind ?? '')}</p>
             <p>${escape(text.items[client.id]?.text ?? client.description)}</p>
             ${tagList(client.tags)}
-            <div class="actions">${client.liveUrl ? externalLink(client.liveUrl, text.open, 'button button-primary', client.title) : ''}</div>
+            ${open ? `<div class="actions">${open}</div>` : ''}
           </div>
-        </article>`,
-    )
+        </article>`;
+    })
     .join('');
   return `
     <section class="section" id="clients">
-      <h2>${escape(text.title)}</h2>
-      <p class="contact-lead">${escape(text.lead)}</p>
-      <div class="client-grid" data-stagger>${cards}</div>
+      ${sectionHead(locale.darkroom.demo, text.title, text.lead)}
+      <div class="work-grid work-grid-3">${cards}</div>
     </section>`;
 }
 
@@ -97,21 +93,22 @@ export function renderStory({ profile }: Locale, id: string): string {
   return `
     <details class="story">
       <summary>${escape(story.open)}</summary>
-      <dl>
-        <dt>${escape(story.problem)}</dt><dd>${escape(item.problem)}</dd>
-        <dt>${escape(story.solution)}</dt><dd>${escape(item.solution)}</dd>
-        <dt>${escape(story.result)}</dt><dd>${escape(item.result)}</dd>
-      </dl>
+      <ol>
+        <li><span>${escape(story.problem)}</span><p>${escape(item.problem)}</p></li>
+        <li><span>${escape(story.solution)}</span><p>${escape(item.solution)}</p></li>
+        <li><span>${escape(story.result)}</span><p>${escape(item.result)}</p></li>
+      </ol>
     </details>`;
 }
 
-export function renderProcess({ profile }: Locale): string {
-  const steps = profile.process.steps
-    .map((step) => `<li><h3>${escape(step.name)}</h3><p>${escape(step.text)}</p></li>`)
+export function renderProcess(locale: Locale): string {
+  const { process } = locale.profile;
+  const steps = process.steps
+    .map((step, index) => `<li class="card" data-glow><span class="count">0${index + 1}</span><h3>${escape(step.name)}</h3><p>${escape(step.text)}</p></li>`)
     .join('');
   return `
     <section class="section" id="process">
-      <h2>${escape(profile.process.title)}</h2>
-      <ol class="steps" data-glow>${steps}</ol>
+      ${sectionHead(locale.nav.process, process.title)}
+      <ol class="steps" data-stagger>${steps}</ol>
     </section>`;
 }

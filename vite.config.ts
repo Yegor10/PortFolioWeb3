@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite';
-import { en } from './src/i18n/en.ts';
-import { nl } from './src/i18n/nl.ts';
+import { localeFor } from './src/i18n/locales.ts';
 import { renderHead, renderPage } from './src/sections/render.ts';
 
 export default defineConfig({
@@ -8,7 +7,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 800,
-    rollupOptions: { input: { en: 'index.html', nl: 'nl/index.html' } },
+    rollupOptions: { input: { en: 'index.html', uk: 'uk/index.html', ru: 'ru/index.html', nl: 'nl/index.html' } },
   },
   plugins: [
     {
@@ -16,7 +15,7 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'pre',
         handler: (html, { path }) => {
-          const locale = path.startsWith('/nl/') ? nl : en;
+          const locale = localeFor(path);
           return html
             .replace('<!--head-->', () => renderHead(locale))
             .replace('<div id="app"></div>', () => `<div id="app">${renderPage(locale)}</div>`);

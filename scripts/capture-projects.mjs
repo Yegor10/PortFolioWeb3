@@ -1,5 +1,5 @@
 import { mkdir } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
@@ -8,7 +8,15 @@ const output = fileURLToPath(new URL('../public/images/projects/', import.meta.u
 const pages = 'https://yegor10.github.io';
 const raw = 'https://raw.githubusercontent.com/Yegor10';
 
+const only = process.argv.slice(2);
+const wanted = (id) => !only.length || only.includes(id);
+const flamingo = pathToFileURL('C:/Users/choch/Documents/Flamingo/site/index.html').href;
+
 const live = [
+  { id: 'clientparser', url: 'https://clientparser.com/' },
+  { id: 'zonnevliet', url: 'https://zonnevliet.vercel.app/' },
+  { id: 'brunch-club', url: 'https://de-brunch-club.vercel.app/', dismiss: 'Weigeren' },
+  { id: 'flamingo', url: flamingo },
   { id: 'mykyivbot', url: `${pages}/docs_site/` },
   { id: 'glow-crm', url: `${pages}/glow-crm/`, dark: true },
   { id: 'barbershop', url: `${pages}/barbershop/en/` },
@@ -25,12 +33,12 @@ const cardStyle = `
   *{box-sizing:border-box;margin:0}
   body{width:1280px;height:720px;background:#030304;color:#f5f5f7;font-family:Consolas,monospace;padding:64px;display:flex;flex-direction:column;justify-content:center}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .cell{border:1px solid rgba(255,85,0,.9);background:#0d0d10;padding:24px 26px;font-size:29px;color:#f5f5f7}
+  .cell{border:1px solid rgba(255,31,45,.9);background:#0d0d10;padding:24px 26px;font-size:29px;color:#f5f5f7}
   .flow{display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:center;row-gap:56px}
-  .node{border:2px solid #f50;background:#0d0d10;height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;box-shadow:0 0 34px rgba(255,85,0,.25)}
+  .node{border:2px solid #ff1f2d;background:#0d0d10;height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;box-shadow:0 0 34px rgba(255,31,45,.25)}
   .node b{font-size:34px}.node span{font-size:25px;color:#f5f5f7}
-  .line{height:2px;background:#f50;box-shadow:0 0 12px #f50}
-  .wide{grid-column:1/-1;border:1px solid rgba(255,85,0,.9);background:#0d0d10;padding:30px;font-size:27px;color:#f5f5f7;text-align:center}
+  .line{height:2px;background:#ff1f2d;box-shadow:0 0 12px #ff1f2d}
+  .wide{grid-column:1/-1;border:1px solid rgba(255,31,45,.9);background:#0d0d10;padding:30px;font-size:27px;color:#f5f5f7;text-align:center}
 `;
 
 const commands = [
@@ -65,51 +73,54 @@ async function save(page, id) {
   console.log(`Captured ${id}`);
 }
 
-for (const site of live) {
+for (const site of live.filter((item) => wanted(item.id))) {
   const page = await context.newPage();
   await page.goto(site.url, { waitUntil: 'load' });
   if (site.dark) await page.evaluate(() => document.body.setAttribute('data-md-color-scheme', 'slate'));
+  if (site.dismiss) await page.getByRole('button', { name: site.dismiss }).click({ timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(3500);
   await save(page, site.id);
 }
 
-for (const card of cards) {
+for (const card of cards.filter((item) => wanted(item.id))) {
   const page = await context.newPage();
   await page.setContent(`<style>${cardStyle}</style>${card.body}`);
   await save(page, card.id);
 }
 
-const extension = await context.newPage();
-await extension.addInitScript(() => {
-  const titles = ['Фізика і астрономія', 'Українська література', 'Біологія і екологія'];
-  const lessons = titles.map((title) => ({ title, duration_minutes: 80, break_minutes: 5, meeting_url: '' }));
-  const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
-  const weekdays = Object.fromEntries(days.map((day) => [day, { start_time: '08:00', lessons }]));
-  const schedule = { version: 1, weekdays };
-  window.chrome = {
-    runtime: {
-      sendMessage: ({ type }, reply) => reply({ ok: true, data: type === 'GET_SCHEDULE' ? { schedule } : { connected: false } }),
-    },
-    storage: { local: { get: (keys, reply) => reply({}) }, onChanged: { addListener() {} } },
-  };
-});
-await extension.route('http://studenthelper.local/**', async (route) => {
-  const name = new URL(route.request().url()).pathname.slice(1);
-  const response = await fetch(`${raw}/StudentHelper/main/extension/chrome/${name}`);
-  const types = { html: 'text/html', js: 'text/javascript', css: 'text/css' };
-  const type = types[name.split('.').pop()] ?? 'application/octet-stream';
-  await route.fulfill({
-    status: response.status,
-    contentType: `${type}; charset=utf-8`,
-    body: Buffer.from(await response.arrayBuffer()),
+if (wanted('studenthelper')) {
+  const extension = await context.newPage();
+  await extension.addInitScript(() => {
+    const titles = ['Фізика і астрономія', 'Українська література', 'Біологія і екологія'];
+    const lessons = titles.map((title) => ({ title, duration_minutes: 80, break_minutes: 5, meeting_url: '' }));
+    const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+    const weekdays = Object.fromEntries(days.map((day) => [day, { start_time: '08:00', lessons }]));
+    const schedule = { version: 1, weekdays };
+    window.chrome = {
+      runtime: {
+        sendMessage: ({ type }, reply) => reply({ ok: true, data: type === 'GET_SCHEDULE' ? { schedule } : { connected: false } }),
+      },
+      storage: { local: { get: (keys, reply) => reply({}) }, onChanged: { addListener() {} } },
+    };
   });
-});
-await extension.goto('http://studenthelper.local/dashboard.html');
-await extension.waitForTimeout(1500);
-await save(extension, 'studenthelper');
+  await extension.route('http://studenthelper.local/**', async (route) => {
+    const name = new URL(route.request().url()).pathname.slice(1);
+    const response = await fetch(`${raw}/StudentHelper/main/extension/chrome/${name}`);
+    const types = { html: 'text/html', js: 'text/javascript', css: 'text/css' };
+    const type = types[name.split('.').pop()] ?? 'application/octet-stream';
+    await route.fulfill({
+      status: response.status,
+      contentType: `${type}; charset=utf-8`,
+      body: Buffer.from(await response.arrayBuffer()),
+    });
+  });
+  await extension.goto('http://studenthelper.local/dashboard.html');
+  await extension.waitForTimeout(1500);
+  await save(extension, 'studenthelper');
+}
 
 const notebook = fileURLToPath(new URL('../.assets-src/captures/penify.jpg', import.meta.url));
-if (existsSync(notebook)) {
+if (wanted('penify') && existsSync(notebook)) {
   await sharp(notebook).resize(1280, 720, { fit: 'cover', position: 'top' }).webp({ quality: 82 }).toFile(`${output}penify.webp`);
 }
 

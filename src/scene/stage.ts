@@ -7,7 +7,7 @@ import type { SceneState } from '../ui/motion';
 import { createCore } from './core';
 import { createEmbers } from './embers';
 import { VOID } from './palette';
-import { BOT_WIDTH, createBot } from './bot';
+import { BOT_WIDTH, VISOR_HEIGHT, createBot } from './bot';
 
 interface StageOptions {
   canvas: HTMLCanvasElement;
@@ -25,6 +25,7 @@ const CAMERA_DISTANCE = 10;
 const FIELD_OF_VIEW = 35;
 const SLOW_FRAME = 1 / 45;
 const SAMPLE_FRAMES = 60;
+const DIVE_SCALE = 7.4;
 
 export function createStage({ canvas, slot, state, reducedMotion }: StageOptions): Stage {
   const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
@@ -34,8 +35,9 @@ export function createStage({ canvas, slot, state, reducedMotion }: StageOptions
   const camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 0.1, 60);
   const compact = matchMedia('(max-width: 900px)').matches;
   const core = createCore();
-  const embers = createEmbers(compact ? 350 : 900);
+  const embers = createEmbers(compact ? 300 : 600);
   const bot = createBot();
+  const reading = document.querySelector<HTMLElement>('#about');
   scene.add(core.group, embers.points, bot.group);
 
   const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: compact ? 2 : 4 });
@@ -48,20 +50,13 @@ export function createStage({ canvas, slot, state, reducedMotion }: StageOptions
   const viewHeight = 2 * CAMERA_DISTANCE * Math.tan(MathUtils.degToRad(FIELD_OF_VIEW / 2));
   const pointer = { x: 0, y: 0 };
   const tilt = { x: 0, y: 0 };
-  const layout = { width: 1, height: 1, unit: 1, slotX: 0, slotY: 0, slotWidth: 1 };
+  const layout = { width: 1, height: 1, unit: 1 };
   let pixelRatio = Math.min(devicePixelRatio, 1.5);
   let time = 0;
   let previous = 0;
   let frameId = 0;
   let samples = 0;
   let sampleTime = 0;
-
-  function measure(): void {
-    const bounds = slot.getBoundingClientRect();
-    layout.slotX = bounds.left + bounds.width / 2;
-    layout.slotY = bounds.top + bounds.height / 2 + scrollY;
-    layout.slotWidth = bounds.width;
-  }
 
   function resize(): void {
     layout.width = canvas.clientWidth;
@@ -73,7 +68,6 @@ export function createStage({ canvas, slot, state, reducedMotion }: StageOptions
     renderer.setSize(layout.width, layout.height, false);
     composer.setPixelRatio(pixelRatio);
     composer.setSize(layout.width, layout.height);
-    measure();
     requestFrame();
   }
 
@@ -100,13 +94,21 @@ export function createStage({ canvas, slot, state, reducedMotion }: StageOptions
     tilt.x += (pointer.x + idle - tilt.x) * ease;
     tilt.y += (pointer.y + idle * 0.5 - tilt.y) * ease;
 
-    const x = (layout.slotX - layout.width / 2) * layout.unit;
-    const y = (layout.height / 2 - layout.slotY + scrollY) * layout.unit;
-    const scale = (layout.slotWidth * layout.unit) / BOT_WIDTH;
-    bot.group.visible = y - scale * 2.4 < viewHeight / 2;
-    bot.group.position.set(x, y, 0);
-    bot.group.scale.setScalar(scale);
-    if (bot.group.visible) bot.update(time, tilt.x, tilt.y);
+    const bounds = slot.getBoundingClientRect();
+    const x = (bounds.left + bounds.width / 2 - layout.width / 2) * layout.unit;
+    const y = (layout.height / 2 - bounds.top - bounds.height / 2) * layout.unit;
+    const scale = Math.max((bounds.width * layout.unit) / BOT_WIDTH, 0.01);
+    const dive = reducedMotion ? 0 : state.dive;
+    const zoom = scale * Math.pow(DIVE_SCALE / scale, dive);
+    const calm = 1 - dive;
+    bot.group.visible = bounds.bottom > 0 && bounds.top < layout.height;
+    bot.group.position.set(x * calm, MathUtils.lerp(y, -VISOR_HEIGHT * zoom, dive), 0);
+    bot.group.scale.setScalar(zoom);
+    if (bot.group.visible) bot.update(time, tilt.x * calm, tilt.y * calm, dive);
+    const afterHero = MathUtils.clamp(-bounds.bottom / (layout.height * 0.6), 0, 1);
+    const text = reading?.getBoundingClientRect();
+    const overText = text ? MathUtils.clamp((Math.min(text.bottom, layout.height) - Math.max(text.top, 0)) / (layout.height * 0.6), 0, 1) : 0;
+    const coreLight = MathUtils.lerp(1, afterHero, dive) * MathUtils.lerp(1, 0.3, overText);
 
     const fade = reducedMotion ? MathUtils.clamp(scrollY / layout.height, 0, 1) : centered;
     const drift = reducedMotion ? 0 : centered;
@@ -119,7 +121,7 @@ export function createStage({ canvas, slot, state, reducedMotion }: StageOptions
     );
     core.group.scale.setScalar(MathUtils.lerp(scale * perspective * 1.12, compact ? 0.8 : 1.45, drift));
     core.group.rotation.set(time * 0.06 + angle * 0.7, time * 0.1 + angle * 1.4, 0);
-    core.update({ time, explode, dissolve, pulse, brightness: MathUtils.lerp(0.6, compact ? 0.2 : 0.27, fade) });
+    core.update({ time, explode, dissolve, pulse, brightness: MathUtils.lerp(0.6, compact ? 0.2 : 0.27, fade) * coreLight });
 
     embers.points.position.copy(core.group.position);
     embers.update(time, dissolve, pixelRatio, camera.aspect);
@@ -188,7 +190,6 @@ export function createStage({ canvas, slot, state, reducedMotion }: StageOptions
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);
   if (!reducedMotion) window.addEventListener('pointermove', onPointer, { passive: true });
-  void document.fonts.ready.then(measure);
 
   resize();
   draw(0);

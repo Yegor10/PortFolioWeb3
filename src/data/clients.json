@@ -3,7 +3,11 @@
     "id": "tresonie",
     "title": "Slagerij Tresonie",
     "description": "Butcher shop with online ordering and pickup.",
-    "tags": ["Next.js", "Tailwind CSS", "Vercel"],
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Vercel"
+    ],
     "liveUrl": "https://slagerijtresonie.vercel.app/",
     "repoUrl": null,
     "image": "/images/projects/tresonie.webp",
@@ -13,7 +17,11 @@
     "id": "klinket",
     "title": "Het Klinket",
     "description": "Events and leisure venue.",
-    "tags": ["Next.js", "Tailwind CSS", "Vercel"],
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Vercel"
+    ],
     "liveUrl": "https://klinket-demo.vercel.app/",
     "repoUrl": null,
     "image": "/images/projects/klinket.webp",
@@ -23,10 +31,56 @@
     "id": "raaijmakers",
     "title": "Raaijmakers",
     "description": "Distribution company with online order requests.",
-    "tags": ["Next.js", "Tailwind CSS", "Vercel"],
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Vercel"
+    ],
     "liveUrl": "https://raaijmakers-demo.vercel.app/",
     "repoUrl": null,
     "image": "/images/projects/raaijmakers.webp",
+    "featured": true
+  },
+  {
+    "id": "zonnevliet",
+    "title": "Hofstede Zonnevliet",
+    "description": "Mini campsite with an availability search.",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Three.js"
+    ],
+    "liveUrl": "https://zonnevliet.vercel.app/",
+    "repoUrl": null,
+    "image": "/images/projects/zonnevliet.webp",
+    "featured": true
+  },
+  {
+    "id": "brunch-club",
+    "title": "De brunch club",
+    "description": "Café with reservations and a menu.",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "liveUrl": "https://de-brunch-club.vercel.app/",
+    "repoUrl": null,
+    "image": "/images/projects/brunch-club.webp",
+    "featured": true
+  },
+  {
+    "id": "flamingo",
+    "title": "Flamingo Appartementen",
+    "description": "Holiday apartments with direct booking requests.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": null,
+    "repoUrl": null,
+    "image": "/images/projects/flamingo.webp",
     "featured": true
   }
 ]

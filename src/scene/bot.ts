@@ -21,13 +21,14 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { NEON, OBSIDIAN, SOLAR, glow } from './palette';
 
 export const BOT_WIDTH = 2.58;
+export const VISOR_HEIGHT = 0.4;
 
 const VISOR = { width: 1.42, height: 0.74 };
 const EDGE_ANGLE = 18;
 
 export interface Bot {
   group: Group;
-  update: (time: number, tiltX: number, tiltY: number) => void;
+  update: (time: number, tiltX: number, tiltY: number, dive: number) => void;
 }
 
 function chamferedBlock(width: number, height: number, depth: number, cut: number, taper = 1): BufferGeometry {
@@ -93,6 +94,7 @@ function createVisor(): ShaderMaterial {
       uSize: { value: new Vector2(VISOR.width, VISOR.height) },
       uLook: { value: new Vector2() },
       uOpen: { value: 1 },
+      uDive: { value: 0 },
       uTime: { value: 0 },
       uNeon: { value: NEON },
       uSolar: { value: SOLAR },
@@ -108,6 +110,7 @@ function createVisor(): ShaderMaterial {
       uniform vec2 uSize;
       uniform vec2 uLook;
       uniform float uOpen;
+      uniform float uDive;
       uniform float uTime;
       uniform vec3 uNeon;
       uniform vec3 uSolar;
@@ -126,9 +129,10 @@ function createVisor(): ShaderMaterial {
         float halo = exp(-max(distance, 0.0) * 11.0);
         float scan = 0.82 + 0.18 * sin(point.y * 150.0 - uTime * 3.0);
         float border = 1.0 - smoothstep(0.006, 0.016, abs(screen + 0.012));
-        float sheen = smoothstep(0.02, 0.0, abs(point.x + point.y * 0.6 + 0.5)) * 0.05;
-        vec3 color = vec3(0.003, 0.002, 0.002) + uNeon * (halo * 0.1 + sheen);
-        color += mix(uNeon, uSolar, 0.6) * lit * scan * 1.35;
+        float calm = 1.0 - smoothstep(0.45, 0.8, uDive);
+        float sheen = smoothstep(0.02, 0.0, abs(point.x + point.y * 0.6 + 0.5)) * 0.05 * calm;
+        vec3 color = vec3(0.003, 0.002, 0.002) + uNeon * (halo * 0.1 * calm + sheen);
+        color += mix(uNeon, uSolar, 0.6) * lit * scan * 1.35 * calm;
         color += uNeon * border * 1.3;
         gl_FragColor = vec4(color, 1.0);
         #include <colorspace_fragment>
@@ -209,8 +213,8 @@ export function createBot(): Bot {
 
   return {
     group,
-    update(time, tiltX, tiltY) {
-      const bob = Math.sin(time * 1.1) * 0.035;
+    update(time, tiltX, tiltY, dive) {
+      const bob = Math.sin(time * 1.1) * 0.035 * (1 - dive);
       head.position.y = 0.36 + bob;
       head.rotation.set(-tiltY * 0.32, tiltX * 0.55, tiltX * -0.04);
       body.rotation.set(-tiltY * 0.06, tiltX * 0.2, 0);
@@ -220,6 +224,7 @@ export function createBot(): Bot {
       visorMaterial.uniforms.uOpen!.value = blink > 0 ? Math.abs(Math.cos((blink / 0.3) * Math.PI)) : 1;
       visorMaterial.uniforms.uLook!.value.set(tiltX * 0.16, tiltY * 0.09);
       visorMaterial.uniforms.uTime!.value = time;
+      visorMaterial.uniforms.uDive!.value = dive;
       beaconMaterial.color.copy(beaconColor).multiplyScalar(0.65 + 0.35 * Math.sin(time * 2.4));
 
       for (const { mesh, radius, height, speed, phase } of orbiters) {
@@ -230,6 +235,7 @@ export function createBot(): Bot {
           Math.sin(angle) * 0.5 - 1.1,
         );
         mesh.rotation.set(time * 0.5 + phase, time * 0.4, 0);
+        mesh.scale.setScalar(Math.max(1 - dive * 2, 0.0001));
       }
     },
   };

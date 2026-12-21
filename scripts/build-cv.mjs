@@ -30,14 +30,14 @@ const style = `
   h1, h2, h3 { font-family: 'Syne Variable', sans-serif; line-height: 1.1; }
   .sheet { display: flex; flex-direction: column; width: 210mm; height: 297mm; overflow: hidden; break-after: page; }
   .sheet:last-child { break-after: auto; }
-  header { padding: 9mm 15mm 6.5mm; background: #030304; color: #f5f5f7; border-bottom: 1.2mm solid #ff5500; }
+  header { padding: 9mm 15mm 6.5mm; background: #030304; color: #f5f5f7; border-bottom: 1.2mm solid #ff1f2d; }
   header h1 { font-size: 27pt; font-weight: 800; letter-spacing: -0.03em; }
-  header p { margin-top: 2mm; color: #ff8800; font-size: 12pt; font-weight: 500; }
+  header p { margin-top: 2mm; color: #ff5a4f; font-size: 12pt; font-weight: 500; }
   header ul { display: flex; flex-wrap: wrap; gap: 1mm 7mm; margin-top: 4.5mm; font-size: 9.2pt; }
   header a { color: #f5f5f7; }
   .slim { display: flex; justify-content: space-between; align-items: baseline; padding: 6.5mm 15mm 5mm; }
   .slim h2 { margin: 0; color: #f5f5f7; font-size: 17pt; }
-  .slim span { color: #ff8800; }
+  .slim span { color: #ff5a4f; }
   header, footer { flex: none; }
   main { flex: 1; min-height: 0; padding: 6.5mm 15mm 0; }
   .columns { display: grid; grid-template-columns: 1fr 57mm; gap: 11mm; }
@@ -57,7 +57,7 @@ const style = `
   .tags li { padding: 0.4mm 1.7mm; border: 0.2mm solid #e0b79f; border-radius: 0.7mm; font: 400 7.4pt/1.5 'JetBrains Mono Variable', monospace; }
   .skill + .skill { margin-top: 2.4mm; }
   .skill b { display: block; margin-bottom: 0.8mm; font-weight: 600; font-size: 9pt; }
-  .open { padding: 3.4mm; border-radius: 1mm; background: #ff5500; color: #030304; font-weight: 600; }
+  .open { padding: 3.4mm; border-radius: 1mm; background: #ff1f2d; color: #030304; font-weight: 600; }
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
   .card { display: grid; grid-template-columns: 34mm 1fr; gap: 3.6mm; align-items: start; padding: 3mm; border: 0.3mm solid #e8d5ca; border-radius: 1mm; }
   .card img { width: 100%; aspect-ratio: 34 / 30; object-fit: cover; object-position: left top; border-radius: 0.6mm; background: #030304; }

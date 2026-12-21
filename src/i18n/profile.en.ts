@@ -8,7 +8,7 @@ export const profileEn = {
     { value: '$700+', label: 'in completed client orders' },
     { value: 'Winner', label: 'INFOMATRIX 2026, national tech competition' },
     { value: '5 years', label: 'at IT STEP Academy, completed' },
-    { value: '3', label: 'languages, English fluent' },
+    { value: '4', label: 'languages, English fluent' },
   ],
   about: {
     title: 'A 16-year-old developer who ships',
@@ -28,6 +28,7 @@ export const profileEn = {
     languagesTitle: 'Languages',
     languages: [
       { name: 'Ukrainian', detail: 'Native' },
+      { name: 'Russian', detail: 'Native' },
       { name: 'English', detail: 'Fluent' },
       { name: 'Dutch', detail: 'Beginner' },
     ],
@@ -58,12 +59,15 @@ export const profileEn = {
     ],
   },
   clients: {
-    title: 'Websites for businesses in Zeeland',
-    lead: 'Demo sites in Dutch, deployed on Vercel. Open them and try the ordering and booking flows.',
+    title: 'Websites for local businesses',
+    lead: 'Demo and concept sites, most of them in Dutch. Open them and try the ordering and booking flows.',
     open: 'Open demo',
     items: {
       tresonie: { text: 'Butcher shop with a five-step online order and pickup flow: products, then a day and time within opening hours.', kind: 'Online ordering' },
       klinket: { text: 'Events and leisure venue on an organic farm: parties, meetings, activities, a month-by-month calendar and date requests.', kind: 'Venue and reservations' },
+      zonnevliet: { text: 'Concept for a mini campsite in Zeeland: availability search on the first screen, rates, a park map and cycling routes, in Dutch, German and English.', kind: 'Camping and booking' },
+      'brunch-club': { text: 'Design proposal for a café on the water in Rotterdam: menu, deals, and one form for reservations and questions, with a privacy choice that asks first.', kind: 'Café and reservations' },
+      flamingo: { text: 'Two holiday apartments in Playa del Inglés with a direct booking request, in Dutch and English, built without a framework.', kind: 'Holiday rentals' },
       raaijmakers: { text: 'Distribution company with an ordering form that starts on the first screen: service, quantity and field postcode.', kind: 'Order requests' },
     } as Record<string, { text: string; kind: string }>,
   },
@@ -73,6 +77,11 @@ export const profileEn = {
     solution: 'Solution',
     result: 'Result',
     items: {
+      clientparser: {
+        problem: 'Freelancers and studios lose hours looking for businesses whose website needs work, and then write to them blind.',
+        solution: 'A FastAPI backend with PostgreSQL and Redis searches a city, audits every site with Playwright and drafts the first message with an LLM. The Next.js frontend streams results as they arrive.',
+        result: 'A live product at clientparser.com with a web app, a Chrome extension and a Telegram bot, shipped with Docker Compose and Caddy.',
+      },
       'neon-odyssey': {
         problem: 'A festival site has to carry the mood of the event through motion and light, and still load fast.',
         solution: 'Plain HTML, CSS and JavaScript. Canvas 2D draws the particle network, Intersection Observer reveals sections, and the ticket form validates input and simulates payment.',
@@ -128,10 +137,10 @@ export const profileEn = {
   process: {
     title: 'How we work together',
     steps: [
-      { name: 'Understand the task', text: 'I ask questions and write down exactly what has to work, and why.' },
-      { name: 'Design the solution', text: 'We agree on structure, data and integrations in plain language.' },
-      { name: 'Build and test', text: 'I write the code, handle the errors and test the key paths.' },
-      { name: 'Launch and hand over', text: 'I deploy the project, hand over documentation and stay in touch.' },
+      { bath: 'Expose', name: 'Understand the task', text: 'I ask questions and write down exactly what has to work, and why.' },
+      { bath: 'Develop', name: 'Design the solution', text: 'We agree on structure, data and integrations in plain language.' },
+      { bath: 'Stop', name: 'Build and test', text: 'I write the code, handle the errors and test the key paths.' },
+      { bath: 'Fix', name: 'Launch and hand over', text: 'I deploy the project, hand over documentation and stay in touch.' },
     ],
   },
 };

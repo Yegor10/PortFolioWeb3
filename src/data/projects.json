@@ -1,5 +1,23 @@
 [
   {
+    "id": "clientparser",
+    "title": "ClientParser",
+    "description": "A lead-finding SaaS for web studios and freelancers. It sweeps a city for local businesses, audits every website and ranks who is most likely to reply.",
+    "tags": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Playwright",
+      "Next.js",
+      "React Three Fiber",
+      "Docker"
+    ],
+    "liveUrl": "https://clientparser.com/",
+    "repoUrl": null,
+    "image": "/images/projects/clientparser.webp",
+    "featured": true
+  },
+  {
     "id": "mykyivbot",
     "title": "MyKyivBot",
     "description": "A Telegram city assistant for Kyiv. Air alerts, power outage schedules, news, weather, air quality, metro routes and places to go, all in one chat.",
@@ -125,7 +143,7 @@
     "liveUrl": "https://yegor10.github.io/docs_site/",
     "repoUrl": "https://github.com/Yegor10/docs_site",
     "image": "/images/projects/kyiv-docs.webp",
-    "featured": true
+    "featured": false
   },
   {
     "id": "lispeed",

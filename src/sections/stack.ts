@@ -1,8 +1,8 @@
 import { metrics, stack } from '../data/content.ts';
 import type { Locale } from '../i18n/en.ts';
-import { escape, tagList } from './html.ts';
+import { escape, sectionHead, tagList } from './html.ts';
 
-export function renderStack({ stack: text }: Locale): string {
+export function renderStack({ stack: text, nav }: Locale): string {
   const figures = [
     { value: metrics.publicRepos, label: text.figures.repos },
     { value: metrics.liveSites, label: text.figures.sites },
@@ -12,7 +12,7 @@ export function renderStack({ stack: text }: Locale): string {
   const rows = stack
     .map(
       (group) => `
-        <article class="stack-group" data-glow>
+        <article class="card stack-group" data-glow>
           <h3>${escape(text.groups[group.id] ?? group.id)}</h3>
           ${tagList(group.tools)}
           <p>${escape(text.usedIn)} ${escape(group.usedIn)}</p>
@@ -24,7 +24,7 @@ export function renderStack({ stack: text }: Locale): string {
     .join('');
   return `
     <section class="section" id="stack">
-      <h2>${escape(text.title)}</h2>
+      ${sectionHead(nav.stack, text.title)}
       <div class="stack-grid" data-stagger>${rows}</div>
       <dl class="metrics">${facts}</dl>
     </section>`;
