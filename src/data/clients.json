@@ -34,7 +34,7 @@
     "tags": [
       "Next.js",
       "Tailwind CSS",
-      "Vercel"
+      "Three.js"
     ],
     "liveUrl": "https://raaijmakers-demo.vercel.app/",
     "repoUrl": null,
@@ -62,7 +62,9 @@
     "tags": [
       "Next.js",
       "TypeScript",
-      "Tailwind CSS"
+      "PostgreSQL",
+      "Zod",
+      "Vitest"
     ],
     "liveUrl": "https://de-brunch-club.vercel.app/",
     "repoUrl": null,

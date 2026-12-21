@@ -3,6 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { createServer } from 'vite';
 
 const output = fileURLToPath(new URL('../public/images/projects/', import.meta.url));
 const pages = 'https://yegor10.github.io';
@@ -14,6 +15,10 @@ const flamingo = pathToFileURL('C:/Users/choch/Documents/Flamingo/site/index.htm
 
 const live = [
   { id: 'clientparser', url: 'https://clientparser.com/' },
+  // The three own demos are captured from the local copies: run "npm run demos" first, and start Balie on port 8000.
+  { id: 'werkbank', url: 'http://localhost:4178/demos/werkbank/index.html' },
+  { id: 'rooster', url: 'http://localhost:4178/demos/rooster/index.html', press: ['Fill the week'] },
+  { id: 'balie', url: 'http://localhost:8000/', press: ['Ask a question', 'Can I cancel for free?'] },
   { id: 'zonnevliet', url: 'https://zonnevliet.vercel.app/' },
   { id: 'brunch-club', url: 'https://de-brunch-club.vercel.app/', dismiss: 'Weigeren' },
   { id: 'flamingo', url: flamingo },
@@ -64,6 +69,8 @@ const cards = [
 ];
 
 await mkdir(output, { recursive: true });
+const local = await createServer({ server: { port: 4178, strictPort: true }, logLevel: 'silent' });
+await local.listen();
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
 
@@ -78,6 +85,7 @@ for (const site of live.filter((item) => wanted(item.id))) {
   await page.goto(site.url, { waitUntil: 'load' });
   if (site.dark) await page.evaluate(() => document.body.setAttribute('data-md-color-scheme', 'slate'));
   if (site.dismiss) await page.getByRole('button', { name: site.dismiss }).click({ timeout: 8000 }).catch(() => {});
+  for (const name of site.press ?? []) await page.getByRole('button', { name }).click();
   await page.waitForTimeout(3500);
   await save(page, site.id);
 }
@@ -125,3 +133,4 @@ if (wanted('penify') && existsSync(notebook)) {
 }
 
 await browser.close();
+await local.close();

@@ -1,4 +1,5 @@
 import { clients } from '../data/content.ts';
+import type { Detail } from '../i18n/details.en.ts';
 import type { Locale } from '../i18n/en.ts';
 import { checkList, cvLinks, escape, externalLink, rootOf, sectionHead, tagList } from './html.ts';
 import { renderShot } from './projects.ts';
@@ -74,6 +75,7 @@ export function renderClients(locale: Locale): string {
             <h3>${escape(client.title)}</h3>
             <p>${escape(text.items[client.id]?.text ?? client.description)}</p>
             ${tagList(client.tags)}
+            ${renderDetails(locale, client.id)}
             ${open ? `<div class="actions">${open}</div>` : ''}
           </div>
         </article>`;
@@ -84,6 +86,19 @@ export function renderClients(locale: Locale): string {
       ${sectionHead(locale.darkroom.demo, text.title, text.lead)}
       <div class="work-grid work-grid-3">${cards}</div>
     </section>`;
+}
+
+export function renderDetails({ profile }: Locale, id: string): string {
+  const { details } = profile;
+  const items: Record<string, Detail | undefined> = details.items;
+  const item = items[id];
+  if (!item) return '';
+  return `
+    <details class="story story-details">
+      <summary>${escape(details.open)}</summary>
+      ${checkList(item.parts)}
+      <p class="checked"><span>${escape(details.checked)}</span>${escape(item.checked)}</p>
+    </details>`;
 }
 
 export function renderStory({ profile }: Locale, id: string): string {

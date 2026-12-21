@@ -11,10 +11,14 @@ const sizes = [
 ];
 const failures = [];
 const fail = (where, what) => failures.push(`${where}: ${what}`);
-const browser = await chromium.launch();
+// The 3D scene needs the graphics card; without one Chromium falls back to slow software drawing.
+const browser = await chromium.launch({ args: ['--use-angle=' + (process.platform === 'win32' ? 'd3d11' : 'default'), '--enable-gpu', '--ignore-gpu-blocklist'] });
 
-for (const size of sizes) {
-  for (const path of paths) {
+// Two pages at a time: more of them starve each other of frames.
+const queue = sizes.flatMap((size) => paths.map((path) => ({ size, path })));
+const worker = async () => {
+  for (let job = queue.shift(); job; job = queue.shift()) {
+    const { size, path } = job;
     const where = `${path} @${size.width}`;
     const context = await browser.newContext({ viewport: size });
     const page = await context.newPage();
@@ -27,6 +31,8 @@ for (const size of sizes) {
       for (let y = 0; y < height; y += 600) {
         scrollTo(0, y);
         await new Promise((resolve) => setTimeout(resolve, 120));
+        // Observers report once per frame, so a slow machine has to draw this position before the next step.
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       }
       scrollTo(0, height);
       await new Promise((resolve) => setTimeout(resolve, 800));
@@ -66,7 +72,19 @@ for (const size of sizes) {
     await context.close();
     console.log(`checked ${where}`);
   }
+};
+await Promise.all([worker(), worker()]);
+
+const demos = await browser.newContext({ viewport: sizes[1] });
+for (const id of ['werkbank', 'rooster']) {
+  const demo = await demos.newPage();
+  demo.on('console', (message) => message.type() === 'error' && fail(id, `console: ${message.text()}`));
+  demo.on('pageerror', (error) => fail(id, `error: ${error.message}`));
+  demo.on('requestfailed', (request) => fail(id, `request failed: ${request.url()}`));
+  await demo.goto(`${base}/demos/${id}/`, { waitUntil: 'networkidle' });
+  if (!(await demo.locator('h1').count())) fail(id, 'the demo did not render');
 }
+console.log('checked demos');
 
 const plain = await browser.newContext({ javaScriptEnabled: false, viewport: sizes[0] });
 const page = await plain.newPage();

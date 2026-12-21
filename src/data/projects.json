@@ -18,13 +18,59 @@
     "featured": true
   },
   {
+    "id": "werkbank",
+    "title": "Werkbank",
+    "description": "A 3D table configurator for a furniture workshop. Drag the edges of the table and the price, the sag of the top and the cut list follow at once.",
+    "tags": [
+      "TypeScript",
+      "Three.js",
+      "Vite",
+      "WebGL"
+    ],
+    "liveUrl": "https://yegor10.github.io/PortFolioWeb3/demos/werkbank/",
+    "repoUrl": null,
+    "image": "/images/projects/werkbank.webp",
+    "featured": true
+  },
+  {
+    "id": "rooster",
+    "title": "Rooster",
+    "description": "A staff planner that fills a café week in one click and finds replacements when somebody is ill, without breaking the working rules.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Web Worker",
+      "Optimisation"
+    ],
+    "liveUrl": "https://yegor10.github.io/PortFolioWeb3/demos/rooster/",
+    "repoUrl": null,
+    "image": "/images/projects/rooster.webp",
+    "featured": true
+  },
+  {
+    "id": "balie",
+    "title": "Balie",
+    "description": "An AI front desk for the website of a small shop. It answers from the shop’s own documents, shows the source, and hands over to a person when it does not know.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "SQLite FTS5",
+      "Claude API",
+      "Docker"
+    ],
+    "liveUrl": null,
+    "repoUrl": null,
+    "image": "/images/projects/balie.webp",
+    "featured": true
+  },
+  {
     "id": "mykyivbot",
     "title": "MyKyivBot",
     "description": "A Telegram city assistant for Kyiv. Air alerts, power outage schedules, news, weather, air quality, metro routes and places to go, all in one chat.",
     "tags": [
       "Python",
       "aiogram 3.x",
-      "Telethon",
+      "aiohttp",
       "Playwright",
       "REST APIs"
     ],
@@ -132,20 +178,6 @@
     "featured": true
   },
   {
-    "id": "kyiv-docs",
-    "title": "MyKyivBot docs",
-    "description": "Multi-page documentation for the Kyiv city bot: safety, city services, leisure and operations.",
-    "tags": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "liveUrl": "https://yegor10.github.io/docs_site/",
-    "repoUrl": "https://github.com/Yegor10/docs_site",
-    "image": "/images/projects/kyiv-docs.webp",
-    "featured": false
-  },
-  {
     "id": "lispeed",
     "title": "Lispeed",
     "description": "A Discord moderation bot built on disnake, with spam and caps filters, warnings, levels, invite tracking and an audit log.",
@@ -174,6 +206,20 @@
     "repoUrl": null,
     "image": "/images/projects/stream-clipper.webp",
     "featured": true
+  },
+  {
+    "id": "kyiv-docs",
+    "title": "MyKyivBot docs",
+    "description": "Multi-page documentation for the Kyiv city bot: safety, city services, leisure and operations.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://yegor10.github.io/docs_site/",
+    "repoUrl": "https://github.com/Yegor10/docs_site",
+    "image": "/images/projects/kyiv-docs.webp",
+    "featured": false
   },
   {
     "id": "violette",

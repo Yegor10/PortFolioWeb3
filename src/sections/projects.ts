@@ -1,6 +1,6 @@
 import { github, projects, type Project } from '../data/content.ts';
 import type { Locale } from '../i18n/en.ts';
-import { renderStory } from './profile.ts';
+import { renderDetails, renderStory } from './profile.ts';
 import { asset, checkList, escape, externalLink, frameNumber, sectionHead, tagList } from './html.ts';
 
 const DIAGRAMS = new Set(['lispeed', 'crm-new', 'stream-clipper']);
@@ -56,6 +56,7 @@ function renderFeatured(project: Project, locale: Locale, index: number): string
         ${highlights.length ? `<div class="inset">${checkList(highlights)}</div>` : ''}
         ${tagList(project.tags)}
         ${renderStory(locale, project.id)}
+        ${renderDetails(locale, project.id)}
         ${renderLinks(project, text)}
       </div>
     </article>`;
@@ -69,6 +70,7 @@ function renderSmall(project: Project, locale: Locale, index: number): string {
       <div class="work-body">
         <h3>${escape(text.items[project.id]?.title ?? project.title)}</h3>
         <p>${escape(text.items[project.id]?.description ?? project.description)}</p>
+        ${renderStory(locale, project.id)}
         ${renderLinks(project, text)}
       </div>
     </article>`;

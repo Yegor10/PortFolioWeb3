@@ -10,6 +10,9 @@ import { escape, tagList } from '../src/sections/html.ts';
 const root = new URL('../', import.meta.url);
 const site = 'https://yegor10.github.io/PortFolioWeb3/';
 const font = (name) => new URL(`node_modules/@fontsource-variable/${name}/index.css`, root).href;
+// The pages hold three demo sites and six other projects, so the CV shows a selection.
+const cvClients = ['tresonie', 'klinket', 'raaijmakers'].map((id) => clients.find((client) => client.id === id));
+const cvOthers = ['penify', 'glow-crm', 'crm-new', 'studenthelper', 'stream-clipper', 'lispeed'].map((id) => projects.find((project) => project.id === id));
 const image = (path) => path.split('/').pop().replace('.webp', '.jpg');
 const link = (href, label) => `<a href="${escape(href)}">${escape(label)}</a>`;
 const bare = (href) => href.replace(/^https:\/\//, '').replace(/\/$/, '');
@@ -24,10 +27,10 @@ const style = `
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-print-color-adjust: exact; }
-  body { color: #17171a; font: 400 9.2pt/1.4 'Space Grotesk Variable', sans-serif; }
-  a { color: #b83a00; text-decoration: none; }
+  body { color: #17171a; font: 400 9.2pt/1.4 'Onest Variable', sans-serif; }
+  a { color: #c4111e; text-decoration: none; }
   ul { list-style: none; }
-  h1, h2, h3 { font-family: 'Syne Variable', sans-serif; line-height: 1.1; }
+  h1, h2, h3 { font-family: 'Onest Variable', sans-serif; line-height: 1.1; }
   .sheet { display: flex; flex-direction: column; width: 210mm; height: 297mm; overflow: hidden; break-after: page; }
   .sheet:last-child { break-after: auto; }
   header { padding: 9mm 15mm 6.5mm; background: #030304; color: #f5f5f7; border-bottom: 1.2mm solid #ff1f2d; }
@@ -41,12 +44,12 @@ const style = `
   header, footer { flex: none; }
   main { flex: 1; min-height: 0; padding: 6.5mm 15mm 0; }
   .columns { display: grid; grid-template-columns: 1fr 57mm; gap: 11mm; }
-  h2 { margin-bottom: 2.4mm; color: #b83a00; font-size: 12.5pt; font-weight: 700; }
+  h2 { margin-bottom: 2.4mm; color: #c4111e; font-size: 12.5pt; font-weight: 700; }
   section + section { margin-top: 4.6mm; }
   section p + p { margin-top: 1.8mm; }
   .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; }
-  .facts li { padding: 1.8mm 3.2mm; border: 0.3mm solid #ffb48a; border-radius: 1mm; background: #fff6f0; }
-  .facts b { display: block; font: 600 13pt/1.2 'JetBrains Mono Variable', monospace; color: #b83a00; }
+  .facts li { padding: 1.8mm 3.2mm; border: 0.3mm solid #f3b3b7; border-radius: 1mm; background: #fdf3f3; }
+  .facts b { display: block; font: 600 13pt/1.2 'JetBrains Mono Variable', monospace; color: #c4111e; }
   .rows li + li { margin-top: 2mm; }
   .rows b { font-weight: 600; }
   .pairs li { display: flex; justify-content: space-between; gap: 3mm; padding: 1.3mm 0; }
@@ -54,12 +57,12 @@ const style = `
   .pairs b { font-weight: 600; }
   .wide span { color: #55555c; text-align: right; }
   .tags { display: flex; flex-wrap: wrap; gap: 1mm; }
-  .tags li { padding: 0.4mm 1.7mm; border: 0.2mm solid #e0b79f; border-radius: 0.7mm; font: 400 7.4pt/1.5 'JetBrains Mono Variable', monospace; }
+  .tags li { padding: 0.4mm 1.7mm; border: 0.2mm solid #dfb4b7; border-radius: 0.7mm; font: 400 7.4pt/1.5 'JetBrains Mono Variable', monospace; }
   .skill + .skill { margin-top: 2.4mm; }
   .skill b { display: block; margin-bottom: 0.8mm; font-weight: 600; font-size: 9pt; }
   .open { padding: 3.4mm; border-radius: 1mm; background: #ff1f2d; color: #030304; font-weight: 600; }
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
-  .card { display: grid; grid-template-columns: 34mm 1fr; gap: 3.6mm; align-items: start; padding: 3mm; border: 0.3mm solid #e8d5ca; border-radius: 1mm; }
+  .card { display: grid; grid-template-columns: 34mm 1fr; gap: 3.6mm; align-items: start; padding: 3mm; border: 0.3mm solid #e6d3d4; border-radius: 1mm; }
   .card img { width: 100%; aspect-ratio: 34 / 30; object-fit: cover; object-position: left top; border-radius: 0.6mm; background: #030304; }
   .tall { display: block; padding: 0; overflow: hidden; }
   .tall img { aspect-ratio: 16 / 6.2; display: block; border-radius: 0; }
@@ -69,6 +72,9 @@ const style = `
   .three { grid-template-columns: repeat(3, 1fr); }
   .card h3 { font-size: 11pt; font-weight: 700; }
   .card p { margin: 1.2mm 0 1.8mm; font-size: 8.3pt; line-height: 1.35; }
+  .compact { gap: 3mm; }
+  .compact .card { padding: 2.4mm; }
+  .compact .card p { font-size: 8pt; line-height: 1.3; }
   .links { display: flex; gap: 4mm; margin-top: 1.8mm; font-size: 8.6pt; font-weight: 600; }
   .slim + main section + section { margin-top: 5mm; }
   footer { display: flex; justify-content: space-between; padding: 4mm 15mm 7mm; color: #55555c; font-size: 8pt; }
@@ -87,7 +93,7 @@ function renderCard(project, locale, word, tall) {
       <div>
         <h3>${escape(title)}</h3>
         <p>${escape(description)}</p>
-        ${tagList(project.tags.slice(0, 5))}
+        ${tagList(project.tags.slice(0, tall ? 5 : 3))}
         ${links.length ? `<div class="links">${links.join('')}</div>` : ''}
       </div>
     </article>`;
@@ -103,7 +109,7 @@ function renderCv(locale) {
   const url = locale.lang === 'nl' ? `${site}nl/` : site;
   const footer = (page) => `<footer><span>Yegor Khokhlov</span>${link(url, bare(url))}<span>${word.page} ${page} / 3</span></footer>`;
   const slim = (title) => `<header class="slim"><h2>${escape(title)}</h2><span>Yegor Khokhlov</span></header>`;
-  const demos = clients
+  const demos = cvClients
     .map((client) => `<li><b>${escape(client.title)}</b>: ${escape(profile.clients.items[client.id].kind.toLowerCase())}. ${link(client.liveUrl, bare(client.liveUrl))}</li>`)
     .join('');
   const services = profile.services.items.map((item) => `<li><b>${escape(item.name)}.</b> ${escape(item.text)}</li>`).join('');
@@ -112,10 +118,9 @@ function renderCv(locale) {
     .join('');
   const facts = profile.facts.map((fact) => `<li><b>${escape(fact.value)}</b>${escape(fact.label)}</li>`).join('');
   const featured = projects.slice(0, 6);
-  const others = projects.slice(6);
 
   return `<!doctype html><html lang="${locale.lang}"><head><meta charset="utf-8"><title>Yegor Khokhlov CV</title>
-    ${['syne', 'space-grotesk', 'jetbrains-mono'].map((name) => `<link rel="stylesheet" href="${font(name)}">`).join('')}
+    ${['onest', 'jetbrains-mono'].map((name) => `<link rel="stylesheet" href="${font(name)}">`).join('')}
     <style>${style}</style></head><body>
     <div class="sheet">
       <header>
@@ -154,8 +159,8 @@ function renderCv(locale) {
     <div class="sheet">
       ${slim(word.more)}
       <main>
-        <section><h2>${word.demos}</h2><div class="cards three">${clients.map((client) => renderCard(client, locale, word, true)).join('')}</div></section>
-        <section><h2>${escape(locale.projects.title)}</h2><div class="cards">${others.map((project) => renderCard(project, locale, word, false)).join('')}</div></section>
+        <section><h2>${word.demos}</h2><div class="cards three">${cvClients.map((client) => renderCard(client, locale, word, true)).join('')}</div></section>
+        <section><h2>${escape(locale.projects.title)}</h2><div class="cards compact">${cvOthers.map((project) => renderCard(project, locale, word, false)).join('')}</div></section>
       </main>
       ${footer(3)}
     </div>
@@ -167,7 +172,7 @@ await mkdir(temp, { recursive: true });
 await mkdir(new URL('public/cv/', root), { recursive: true });
 const browser = await chromium.launch();
 try {
-  for (const project of [...projects, ...clients]) {
+  for (const project of [...projects.slice(0, 6), ...cvOthers, ...cvClients]) {
     await sharp(fileURLToPath(new URL(`public${project.image}`, root)))
       .resize({ width: 720 })
       .jpeg({ quality: 78 })

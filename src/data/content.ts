@@ -30,12 +30,12 @@ export const clients: Project[] = clientsJson;
 export const metrics = metricsJson;
 
 export const stack: StackGroup[] = [
-  { id: 'bots', tools: ['Python', 'aiogram 3.x', 'Telethon', 'disnake', 'asyncio'], usedIn: 'MyKyivBot, GlowCRM, Penify, BotLead, Lispeed' },
-  { id: 'backend', tools: ['FastAPI', 'SQLAlchemy', 'Pydantic', 'Alembic', 'Playwright', 'REST APIs'], usedIn: 'ClientParser, BotLead, GlowCRM' },
-  { id: 'web', tools: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'HTML/CSS', 'Tailwind CSS', 'shadcn/ui', 'Three.js', 'Canvas'], usedIn: 'ClientParser, Tresonie, Zonnevliet, Strop & Steel' },
+  { id: 'bots', tools: ['Python', 'aiogram 3.x', 'disnake', 'asyncio'], usedIn: 'MyKyivBot, GlowCRM, Penify, BotLead, Lispeed' },
+  { id: 'backend', tools: ['FastAPI', 'SQLAlchemy', 'Pydantic', 'Alembic', 'Playwright', 'REST APIs'], usedIn: 'ClientParser, BotLead, Balie' },
+  { id: 'web', tools: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'HTML/CSS', 'Tailwind CSS', 'shadcn/ui', 'Three.js', 'Canvas'], usedIn: 'ClientParser, Werkbank, Rooster, Strop & Steel' },
   { id: 'data', tools: ['PostgreSQL', 'SQLite', 'Redis'], usedIn: 'ClientParser, BotLead, GlowCRM' },
   { id: 'servers', tools: ['Linux/VPS', 'Docker', 'Nginx', 'systemd', 'GitHub Actions', 'Vercel'], usedIn: 'ClientParser, MyKyivBot, StudentHelper' },
-  { id: 'ai', tools: ['LLM APIs', 'Gemini API', 'faster-whisper', 'OpenCV', 'Google APIs'], usedIn: 'StudentHelper, Stream Clipper, Penify' },
+  { id: 'ai', tools: ['Claude API', 'LLM APIs', 'Gemini API', 'faster-whisper', 'OpenCV', 'Google APIs'], usedIn: 'Balie, StudentHelper, Stream Clipper, Penify' },
 ];
 
 export const contacts: Contact[] = [

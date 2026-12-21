@@ -91,6 +91,30 @@ export const nl: Locale = {
     code: 'Bekijk code',
     preview: 'voorbeeld',
     items: {
+      werkbank: {
+        description: 'Een 3D-tafelconfigurator voor een meubelmakerij. Versleep de randen van de tafel en de prijs, de doorbuiging van het blad en de zaaglijst veranderen direct mee.',
+        highlights: [
+          'Versleep de tafelranden in 3D of gebruik het toetsenbord',
+          'Waarschuwt als het blad doorbuigt en noemt de juiste dikte',
+          'Directe prijs, zaaglijst en een printbare werkbon',
+        ],
+      },
+      rooster: {
+        description: 'Een personeelsplanner die de week van een café met één klik vult en vervanging vindt bij ziekte, zonder de werkregels te breken.',
+        highlights: [
+          'Verdeelt 44 diensten over 12 mensen binnen de regels',
+          'Laat per dienst zien wie kan werken, wie niet en waarom',
+          'Herstelt de week na een ziekmelding en laat de rest staan',
+        ],
+      },
+      balie: {
+        description: 'Een AI-balie voor de website van een kleine winkel. Antwoordt uit de documenten van de winkel, toont de bron en geeft de vraag door aan een mens als het antwoord ontbreekt.',
+        highlights: [
+          'Elk antwoord toont de passage waar het vandaan komt',
+          'Zegt eerlijk als het iets niet weet en geeft de vraag door',
+          'Werkt zonder API-sleutel, of met Claude en bronvermelding',
+        ],
+      },
       clientparser: {
         description: 'Een SaaS-dienst waarmee webbureaus en freelancers klanten vinden. Hij doorzoekt een stad op lokale bedrijven, controleert elke website en zet op een rij wie het meest waarschijnlijk reageert.',
         highlights: [
@@ -105,19 +129,19 @@ export const nl: Locale = {
       'first-portfolio': { title: 'Mijn eerste portfolio', description: 'Een eerdere persoonlijke site over webontwikkeling en Telegram-bots, met de hand gebouwd zonder framework.' },
       'neon-odyssey': {
         description: 'Landingspagina voor een fictief cyberartfestival, geanimeerd met zelfgeschreven CSS en Canvas 2D.',
-        highlights: ['Interactief deeltjesnetwerk, getekend met Canvas 2D', 'Programma voor twee dagen en gesimuleerde ticketverkoop', 'Geen animatiebibliotheken, houdt rekening met minder beweging'],
+        highlights: ['Interactief deeltjesnetwerk, getekend met Canvas 2D', 'Programma voor drie dagen en gesimuleerde ticketverkoop', 'Geen animatiebibliotheken, houdt rekening met minder beweging'],
       },
       'kyiv-docs': {
         title: 'MyKyivBot-docs',
         description: 'Documentatie met meerdere pagina’s voor de stadsbot: veiligheid, stadsdiensten, vrije tijd en beheer.',
-        highlights: ['Vier gidsen: veiligheid, stadsdiensten, vrije tijd, beheer', 'Bronnen en beperkingen beschreven bij elke functie', 'Statische pagina’s zonder buildstap'],
+        highlights: ['Vijf gidsen: veiligheid, stadsdiensten, vrije tijd, beheer, beheerpaneel', 'Bronnen en beperkingen beschreven bij elke functie', 'Statische pagina’s zonder buildstap'],
         live: 'Open de docs',
       },
       mykyivbot: {
         description: 'Een stadsassistent voor Kyiv in Telegram. Luchtalarm, schema’s van stroomuitval, nieuws, weer, luchtkwaliteit, metroroutes en uitgaanstips in één chat.',
         highlights: [
           'Aparte handlermodule voor elke stadsdienst',
-          'Telethon-client leest nieuwskanalen naast de bot',
+          'Nieuws uit 50 openbare kanalen, elk uur en zonder dubbele berichten',
           'Beheerpaneel en systemd-units voor de VPS',
         ],
         live: 'Open de bot',
@@ -145,7 +169,7 @@ export const nl: Locale = {
         highlights: [
           'Werk wordt pas na uitdrukkelijke bevestiging ingeleverd',
           'Aparte OAuth-clients voor extensie en desktop',
-          'Windows-installatieprogramma gebouwd in GitHub Actions',
+          'Buildscript voor het Windows-installatieprogramma inbegrepen',
         ],
         live: 'Lees de docs',
       },

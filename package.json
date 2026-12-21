@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "sync": "node scripts/sync-github.mjs",
+    "demos": "node scripts/build-demos.mjs",
     "capture": "node scripts/capture-projects.mjs",
     "cv": "node scripts/build-cv.mjs",
     "test": "node --test src/order/message.test.ts",

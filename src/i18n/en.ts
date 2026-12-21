@@ -90,6 +90,27 @@ export const en = {
     code: 'View code',
     preview: 'preview',
     items: {
+      werkbank: {
+        highlights: [
+          'Drag the table edges in the 3D view, or use the keyboard',
+          'Warns when the top would sag and names the thickness that fixes it',
+          'Live price, cut list and a printable work order',
+        ],
+      },
+      rooster: {
+        highlights: [
+          'Fills 44 shifts for 12 people within the working rules',
+          'Says for every shift who can work it, who cannot, and why',
+          'Repairs the week after an illness and leaves the rest alone',
+        ],
+      },
+      balie: {
+        highlights: [
+          'Every answer shows the passage it comes from',
+          'Says so when it does not know, and passes the question to a person',
+          'Works without an API key, or with Claude and citations',
+        ],
+      },
       clientparser: {
         highlights: [
           'Businesses found through OpenStreetMap and Google Places, streamed live',
@@ -101,16 +122,16 @@ export const en = {
       penify: { highlights: ['Six handwriting fonts, six pens, three levels of neatness', 'Finds lines and margins on your own notebook photo', 'Telegram Stars subscriptions and an admin panel'], live: 'Open the bot' },
       'stream-clipper': { highlights: ['Transcripts cached, so a second run skips recognition', 'Center crop or split webcam and gameplay', 'One failed clip never stops the run'] },
       'neon-odyssey': {
-        highlights: ['Interactive particle network drawn with Canvas 2D', 'Two-day schedule and a simulated ticket checkout', 'No animation libraries, reduced motion respected'],
+        highlights: ['Interactive particle network drawn with Canvas 2D', 'Three-day schedule and a simulated ticket checkout', 'No animation libraries, reduced motion respected'],
       },
       'kyiv-docs': {
-        highlights: ['Four guides: safety, city services, leisure, operations', 'Data sources and limits described for every feature', 'Static pages without a build step'],
+        highlights: ['Five guides: safety, city services, leisure, operations, admin', 'Data sources and limits described for every feature', 'Static pages without a build step'],
         live: 'Open the docs',
       },
       mykyivbot: {
         highlights: [
           'Separate handler module for each city service',
-          'Telethon client reads news channels alongside the bot',
+          'News from 50 public channels, collected hourly without duplicates',
           'Admin panel and systemd units for the VPS deployment',
         ],
         live: 'Open the bot',
@@ -135,7 +156,7 @@ export const en = {
         highlights: [
           'Work is turned in only after explicit confirmation',
           'Separate OAuth clients for extension and desktop',
-          'Windows installer built in GitHub Actions',
+          'Build script for the Windows installer included',
         ],
         live: 'Read the docs',
       },

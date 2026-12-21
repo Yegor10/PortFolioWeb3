@@ -1,3 +1,5 @@
+import { detailsEn } from './details.en.ts';
+
 export const profileEn = {
   menuLabel: 'Menu',
   cv: [
@@ -63,12 +65,12 @@ export const profileEn = {
     lead: 'Demo and concept sites, most of them in Dutch. Open them and try the ordering and booking flows.',
     open: 'Open demo',
     items: {
-      tresonie: { text: 'Butcher shop with a five-step online order and pickup flow: products, then a day and time within opening hours.', kind: 'Online ordering' },
-      klinket: { text: 'Events and leisure venue on an organic farm: parties, meetings, activities, a month-by-month calendar and date requests.', kind: 'Venue and reservations' },
-      zonnevliet: { text: 'Concept for a mini campsite in Zeeland: availability search on the first screen, rates, a park map and cycling routes, in Dutch, German and English.', kind: 'Camping and booking' },
+      tresonie: { text: 'Butcher shop with a five-step online order: products first, then a pickup day and time within opening hours.', kind: 'Online ordering' },
+      klinket: { text: 'Events and leisure venue on an organic farm: a request form that suggests a room, and a calendar of the season.', kind: 'Venue and reservations' },
+      zonnevliet: { text: 'Concept for a mini campsite in Zeeland: availability search on the first screen, a 3D park viewer and booking with seasonal prices, in Dutch, German and English.', kind: 'Camping and booking' },
       'brunch-club': { text: 'Design proposal for a café on the water in Rotterdam: menu, deals, and one form for reservations and questions, with a privacy choice that asks first.', kind: 'Café and reservations' },
       flamingo: { text: 'Two holiday apartments in Playa del Inglés with a direct booking request, in Dutch and English, built without a framework.', kind: 'Holiday rentals' },
-      raaijmakers: { text: 'Distribution company with an ordering form that starts on the first screen: service, quantity and field postcode.', kind: 'Order requests' },
+      raaijmakers: { text: 'Distribution company with an ordering form that starts on the first screen: service, quantity and field postcode, next to a 3D tractor scene.', kind: 'Order requests' },
     } as Record<string, { text: string; kind: string }>,
   },
   story: {
@@ -77,6 +79,21 @@ export const profileEn = {
     solution: 'Solution',
     result: 'Result',
     items: {
+      werkbank: {
+        problem: 'A customer who wants a table to size waits days for a quote, and the workshop answers the same questions every time.',
+        solution: 'All rules live in one tested module: price, sag, seats and cut list. The Three.js scene and the page only show what that module returns.',
+        result: 'A configurator for a fictional workshop that gives a price, a work order and a link to the exact design.',
+      },
+      rooster: {
+        problem: 'A weekly rota takes an evening to make, and one person calling in ill can undo it in the morning.',
+        solution: 'The rules decide who may work a shift and a solver in the background searches for the best week. After an illness it changes as few shifts as possible.',
+        result: 'A working planner for a fictional café, on desktop and phone, with exports for the owner and the staff.',
+      },
+      balie: {
+        problem: 'Small shops answer the same questions by phone all day, and an ordinary chatbot invents prices and promises.',
+        solution: 'The service searches the shop’s own documents first. It answers only from what it finds, shows the passage, and otherwise asks for contact details.',
+        result: 'A finished service with a chat widget, an owner page and a Docker image, shown with a fictional bike rental.',
+      },
       clientparser: {
         problem: 'Freelancers and studios lose hours looking for businesses whose website needs work, and then write to them blind.',
         solution: 'A FastAPI backend with PostgreSQL and Redis searches a city, audits every site with Playwright and drafts the first message with an LLM. The Next.js frontend streams results as they arrive.',
@@ -88,13 +105,13 @@ export const profileEn = {
         result: 'A published landing page where every animation is written by hand.',
       },
       'kyiv-docs': {
-        problem: 'A bot with eleven menu functions needs a place where people can quickly find how each one works and where its data comes from.',
+        problem: 'A bot with thirteen menu functions needs a place where people can quickly find how each one works and where its data comes from.',
         solution: 'Separate guides follow what the user wants to do, with shared styles and one script. Each guide states the sources, the updates and the limits.',
         result: 'A published reference that can be linked straight from the bot.',
       },
       mykyivbot: {
         problem: 'Important city information is scattered across channels, websites and apps. In a critical moment you have to look in several places.',
-        solution: 'Modular aiogram handlers cover safety, infrastructure and leisure. Telethon reads Telegram channels, and external sources supply alerts, outages and weather.',
+        solution: 'Modular aiogram handlers cover safety, infrastructure and leisure. News comes from the public pages of Telegram channels, and other external sources supply alerts, outages and weather.',
         result: 'One bot replaces several sources, in Ukrainian and English, with its own public documentation.',
       },
       barbershop: {
@@ -120,7 +137,7 @@ export const profileEn = {
       studenthelper: {
         problem: 'Timetables, homework, lesson links and files live in different places, so deadlines get missed.',
         solution: 'A Chrome extension and a CustomTkinter desktop app bring the week, homework diary and Google Classroom together. Gemini explanations are optional.',
-        result: 'Published code, documentation, automated tests and a Windows installer.',
+        result: 'Published code, documentation, automated tests and a build script for the Windows installer.',
       },
       lispeed: {
         problem: 'Moderating a Discord community by hand takes constant attention.',
@@ -134,6 +151,7 @@ export const profileEn = {
       },
     } as Record<string, { problem: string; solution: string; result: string }>,
   },
+  details: detailsEn,
   process: {
     title: 'How we work together',
     steps: [

@@ -1864,6 +1864,29 @@ main {
   }
 }
 
+/* Two disclosures in a row share one line: this cancels the gap of .work-body. */
+.story + .story {
+  margin-top: -16px;
+  border-top: 0;
+}
+
+.story-details .checks {
+  padding-bottom: 14px;
+}
+
+.checked {
+  padding-bottom: 18px;
+  color: var(--soft);
+}
+
+.checked span {
+  display: block;
+  color: var(--red-soft);
+  font: 500 0.6875rem/1.6 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .story ol {
   position: relative;
   display: grid;
@@ -1882,11 +1905,11 @@ main {
   transform-origin: top;
 }
 
-.story li {
+.story ol li {
   position: relative;
 }
 
-.story li::before {
+.story ol li::before {
   content: '';
   position: absolute;
   top: 5px;
@@ -1898,32 +1921,32 @@ main {
   background: var(--bg);
 }
 
-.story li:last-child::before {
+.story ol li:last-child::before {
   background: var(--red);
   box-shadow: 0 0 10px var(--red);
 }
 
-.story li span {
+.story ol li span {
   color: var(--red-soft);
   font: 500 0.6875rem/1.6 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.story li p {
+.story ol li p {
   color: var(--soft);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .story[open] li {
+  .story[open] ol li {
     animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
-  .story[open] li:nth-child(2) {
+  .story[open] ol li:nth-child(2) {
     animation-delay: 0.14s;
   }
 
-  .story[open] li:nth-child(3) {
+  .story[open] ol li:nth-child(3) {
     animation-delay: 0.28s;
   }
 

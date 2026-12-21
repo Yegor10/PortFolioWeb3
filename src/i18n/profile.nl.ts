@@ -1,3 +1,4 @@
+import { detailsNl } from './details.nl.ts';
 import type { Profile } from './profile.en.ts';
 
 export const profileNl: Profile = {
@@ -79,6 +80,21 @@ export const profileNl: Profile = {
     solution: 'Oplossing',
     result: 'Resultaat',
     items: {
+      werkbank: {
+        problem: 'Wie een tafel op maat wil, wacht dagen op een offerte, en de werkplaats beantwoordt steeds dezelfde vragen.',
+        solution: 'Alle regels staan in één geteste module: prijs, doorbuiging, zitplaatsen en zaaglijst. De Three.js-scène en de pagina tonen alleen wat die module teruggeeft.',
+        result: 'Een configurator voor een fictieve werkplaats die een prijs, een werkbon en een link naar het exacte ontwerp geeft.',
+      },
+      rooster: {
+        problem: 'Een weekrooster kost een avond werk, en één ziekmelding in de ochtend kan het omgooien.',
+        solution: 'De regels bepalen wie een dienst mag werken en een algoritme op de achtergrond zoekt de beste week. Na een ziekmelding verandert het zo weinig mogelijk diensten.',
+        result: 'Een werkende planner voor een fictief café, op computer en telefoon, met exports voor de eigenaar en het team.',
+      },
+      balie: {
+        problem: 'Kleine winkels beantwoorden de hele dag dezelfde vragen aan de telefoon, en een gewone chatbot verzint prijzen en beloften.',
+        solution: 'De dienst zoekt eerst in de documenten van de winkel. Hij antwoordt alleen uit wat hij vindt, toont de passage en vraagt anders om contactgegevens.',
+        result: 'Een complete dienst met chatwidget, eigenaarspagina en Docker-image, getoond met een fictieve fietsverhuur.',
+      },
       clientparser: {
         problem: 'Freelancers en bureaus zijn uren kwijt aan het zoeken naar bedrijven met een website die beter kan, en schrijven ze daarna aan zonder iets van ze te weten.',
         solution: 'Een FastAPI-backend met PostgreSQL en Redis doorzoekt een stad, controleert elke site met Playwright en laat een LLM het eerste bericht opstellen. De Next.js-frontend toont de resultaten zodra ze binnenkomen.',
@@ -90,13 +106,13 @@ export const profileNl: Profile = {
         result: 'Een gepubliceerde landingspagina waarin elke animatie met de hand is geschreven.',
       },
       'kyiv-docs': {
-        problem: 'Een bot met elf menufuncties heeft een plek nodig waar je snel vindt hoe elke functie werkt en waar de gegevens vandaan komen.',
+        problem: 'Een bot met dertien menufuncties heeft een plek nodig waar je snel vindt hoe elke functie werkt en waar de gegevens vandaan komen.',
         solution: 'Aparte gidsen volgen wat de gebruiker wil doen, met gedeelde stijlen en één script. Elke gids noemt de bronnen, de updates en de beperkingen.',
         result: 'Een gepubliceerde handleiding waar de bot rechtstreeks naar kan linken.',
       },
       mykyivbot: {
         problem: 'Belangrijke stadsinformatie staat verspreid over kanalen, websites en apps. Op een kritiek moment moet je op meerdere plekken zoeken.',
-        solution: 'Modulaire aiogram-handlers voor veiligheid, infrastructuur en vrije tijd. Telethon leest Telegram-kanalen en externe bronnen leveren alarmen, stroomuitval en weer.',
+        solution: 'Modulaire aiogram-handlers voor veiligheid, infrastructuur en vrije tijd. Nieuws komt van de openbare pagina’s van Telegram-kanalen en andere externe bronnen leveren alarmen, stroomuitval en weer.',
         result: 'Eén bot vervangt meerdere bronnen, in het Oekraïens en Engels, met eigen openbare documentatie.',
       },
       barbershop: {
@@ -122,7 +138,7 @@ export const profileNl: Profile = {
       studenthelper: {
         problem: 'Roosters, huiswerk, leslinks en bestanden staan op verschillende plekken, waardoor deadlines worden gemist.',
         solution: 'Een Chrome-extensie en een CustomTkinter-desktopapp brengen de week, het huiswerk en Google Classroom samen. Uitleg van Gemini is optioneel.',
-        result: 'Gepubliceerde code, documentatie, automatische tests en een Windows-installatieprogramma.',
+        result: 'Gepubliceerde code, documentatie, automatische tests en een buildscript voor het Windows-installatieprogramma.',
       },
       lispeed: {
         problem: 'Een Discord-community met de hand modereren vraagt voortdurend aandacht.',
@@ -136,6 +152,7 @@ export const profileNl: Profile = {
       },
     },
   },
+  details: detailsNl,
   process: {
     title: 'Hoe we samenwerken',
     steps: [
