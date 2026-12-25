@@ -1,5 +1,4 @@
 import { profileNl } from './profile.nl.ts';
-import { metrics } from '../data/content.ts';
 import type { Locale } from './en.ts';
 
 export const nl: Locale = {
@@ -67,7 +66,7 @@ export const nl: Locale = {
   },
   projects: {
     title: 'Geselecteerd werk',
-    lead: 'Voorbeelden beginnen in rood en krijgen kleur in het midden van je scherm. Werkbank en Rooster draaien gewoon hier, op deze pagina.',
+    lead: 'Voorbeelden beginnen in rood en krijgen kleur in het midden van je scherm. Werkbank draait gewoon hier, op deze pagina.',
     more: 'Meer werk',
     moreLead: 'Kleinere projecten en vroege sites.',
     run: 'Start hier',
@@ -86,22 +85,6 @@ export const nl: Locale = {
           'Directe prijs, zaaglijst en een printbare werkbon',
         ],
       },
-      rooster: {
-        description: 'Een personeelsplanner die de week van een café met één klik vult en vervanging vindt bij ziekte, zonder de werkregels te breken.',
-        highlights: [
-          'Verdeelt 44 diensten over 12 mensen binnen de regels',
-          'Laat per dienst zien wie kan werken, wie niet en waarom',
-          'Herstelt de week na een ziekmelding en laat de rest staan',
-        ],
-      },
-      balie: {
-        description: 'Een AI-balie voor de website van een kleine winkel. Antwoordt uit de documenten van de winkel, toont de bron en geeft de vraag door aan een mens als het antwoord ontbreekt.',
-        highlights: [
-          'Elk antwoord toont de passage waar het vandaan komt',
-          'Zegt eerlijk als het iets niet weet en geeft de vraag door',
-          'Werkt zonder API-sleutel, of met Claude en bronvermelding',
-        ],
-      },
       clientparser: {
         description: 'Een SaaS-dienst waarmee webbureaus en freelancers klanten vinden. Hij doorzoekt een stad op lokale bedrijven, controleert elke website en zet op een rij wie het meest waarschijnlijk reageert.',
         highlights: [
@@ -111,8 +94,6 @@ export const nl: Locale = {
         ],
         live: 'Open de site',
       },
-      penify: { description: 'Een Telegram-bot die getypte tekst omzet in foto’s van handgeschreven schriftpagina’s, lokaal getekend zonder externe AI-dienst.', highlights: ['Zes handschriften, zes pennen, drie niveaus van netheid', 'Vindt regels en marges op je eigen schriftfoto', 'Abonnementen met Telegram Stars en een beheerpaneel'], live: 'Open de bot' },
-      'stream-clipper': { description: 'Een commandlinetool die lange streams in verticale clips knipt, met geanimeerde ondertitels per woord.', highlights: ['Transcripties in cache, een tweede run slaat herkenning over', 'Uitsnede in het midden of webcam en gameplay gesplitst', 'Eén mislukte clip stopt de run niet'] },
       'first-portfolio': { title: 'Mijn eerste portfolio', description: 'Een eerdere persoonlijke site over webontwikkeling en Telegram-bots, met de hand gebouwd zonder framework.' },
       'neon-odyssey': {
         description: 'Landingspagina voor een fictief cyberartfestival, geanimeerd met zelfgeschreven CSS en Canvas 2D.',
@@ -124,49 +105,9 @@ export const nl: Locale = {
         highlights: ['Vijf gidsen: veiligheid, stadsdiensten, vrije tijd, beheer, beheerpaneel', 'Bronnen en beperkingen beschreven bij elke functie', 'Statische pagina’s zonder buildstap'],
         live: 'Open de docs',
       },
-      mykyivbot: {
-        description: 'Een stadsassistent voor Kyiv in Telegram. Luchtalarm, schema’s van stroomuitval, nieuws, weer, luchtkwaliteit, metroroutes en uitgaanstips in één chat.',
-        highlights: [
-          'Aparte handlermodule voor elke stadsdienst',
-          'Nieuws uit 50 openbare kanalen, elk uur en zonder dubbele berichten',
-          'Beheerpaneel en systemd-units voor de VPS',
-        ],
-        live: 'Open de bot',
-        code: 'Broncode docs',
-      },
-      'glow-crm': {
-        description: 'Boekings- en beheersysteem voor een make-upstudio dat volledig in Telegram draait. Klanten boeken in drie stappen en de eigenaar beheert de studio vanuit dezelfde bot.',
-        highlights: [
-          'Vrije tijden worden vóór elke boeking opnieuw gecontroleerd',
-          'FSM-dialogen voor klanten, een apart paneel voor beheerders',
-          'SQLite in WAL-modus, geleverd met Docker Compose',
-        ],
-        live: 'Lees de docs',
-      },
-      'crm-new': {
-        description: 'Leadbeheer voor kleine bedrijven. Een Telegram-bot verzamelt aanvragen, een FastAPI-backend slaat ze op en wijst ze toe, en een React-dashboard volgt de pipeline.',
-        highlights: [
-          'Gelaagde backend: API, domein en infrastructuur',
-          'JWT-authenticatie, Alembic-migraties, async SQLAlchemy',
-          'Vijf services in één Docker Compose-bestand',
-        ],
-      },
-      studenthelper: {
-        description: 'Een studieplanner in twee vormen: een Chrome-extensie en een Windows-app, met Google Classroom-synchronisatie en uitleg door Gemini.',
-        highlights: [
-          'Werk wordt pas na uitdrukkelijke bevestiging ingeleverd',
-          'Aparte OAuth-clients voor extensie en desktop',
-          'Buildscript voor het Windows-installatieprogramma inbegrepen',
-        ],
-        live: 'Lees de docs',
-      },
-      lispeed: {
-        description: 'Een moderatiebot voor Discord, gebouwd met disnake, met spam- en hoofdletterfilters, waarschuwingen, levels, het bijhouden van uitnodigingen en een auditlog.',
-        highlights: [
-          `${metrics.slashCommands} slash-commando’s in modulaire cogs`,
-          'Spamfilter dempt na vijf berichten in vijf seconden',
-          'Instellingen per server bewaard',
-        ],
+      'paw-and-meadow': {
+        description: 'Webwinkel voor huisdieren in Next.js: catalogus, productpagina’s, herhaalleveringen en afrekenen, met 3D-scènes op de homepage. De winkel en de producten zijn fictief.',
+        highlights: ['40 producten met prijs per kilo, gefilterd op dier, leeftijd en dieet', 'Herhaallevering geeft 10% korting en is te pauzeren, overslaan of stoppen', 'Drie 3D-scènes: een weide, een zak die leegstroomt en een doos samenstellen'],
       },
       barbershop: {
         description: 'Demo van een barbershop met online boeken in vijf stappen en een dashboard voor het personeel, in het Nederlands en Engels. De zaak en alle gegevens zijn fictief.',

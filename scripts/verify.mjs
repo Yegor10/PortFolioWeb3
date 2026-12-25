@@ -80,7 +80,7 @@ const worker = async () => {
 await Promise.all([worker(), worker()]);
 
 const demos = await browser.newContext({ viewport: sizes[1] });
-for (const id of ['werkbank', 'rooster']) {
+for (const id of ['werkbank']) {
   const demo = await demos.newPage();
   demo.on('console', (message) => message.type() === 'error' && fail(id, `console: ${message.text()}`));
   demo.on('pageerror', (error) => fail(id, `error: ${error.message}`));
@@ -91,7 +91,7 @@ for (const id of ['werkbank', 'rooster']) {
 
 const host = await (await browser.newContext({ viewport: sizes[0] })).newPage();
 await host.goto(`${base}/nl/`, { waitUntil: 'networkidle' });
-for (const id of ['werkbank', 'rooster']) {
+for (const id of ['werkbank']) {
   await host.locator(`#${id} [data-run]`).click();
   const inside = host.frameLocator('.runner iframe');
   await inside.locator('h1').waitFor({ timeout: 10_000 }).catch(() => fail(id, 'the demo did not open inside the page'));

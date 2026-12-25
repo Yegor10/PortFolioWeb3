@@ -10,9 +10,10 @@ import { escape, tagList } from '../src/sections/html.ts';
 const root = new URL('../', import.meta.url);
 const site = 'https://yegor10.github.io/PortFolioWeb3/';
 const font = (name) => new URL(`node_modules/@fontsource-variable/${name}/index.css`, root).href;
-// The pages hold three demo sites and six other projects, so the CV shows a selection.
+// The pages hold three demo sites and the other projects, so the CV shows a selection.
 const cvClients = ['tresonie', 'klinket', 'raaijmakers'].map((id) => clients.find((client) => client.id === id));
-const cvOthers = ['penify', 'glow-crm', 'crm-new', 'studenthelper', 'stream-clipper', 'lispeed'].map((id) => projects.find((project) => project.id === id));
+const cvFeatured = projects.filter((project) => project.featured);
+const cvOthers = projects.filter((project) => !project.featured);
 const image = (path) => path.split('/').pop().replace('.webp', '.jpg');
 const link = (href, label) => `<a href="${escape(href)}">${escape(label)}</a>`;
 const bare = (href) => href.replace(/^https:\/\//, '').replace(/\/$/, '');
@@ -117,7 +118,6 @@ function renderCv(locale) {
     .map((group) => `<div class="skill"><b>${escape(locale.stack.groups[group.id])}</b>${tagList(group.tools)}</div>`)
     .join('');
   const facts = profile.facts.map((fact) => `<li><b>${escape(fact.value)}</b>${escape(fact.label)}</li>`).join('');
-  const featured = projects.slice(0, 6);
 
   return `<!doctype html><html lang="${locale.lang}"><head><meta charset="utf-8"><title>Yegor Khokhlov CV</title>
     ${['onest', 'jetbrains-mono'].map((name) => `<link rel="stylesheet" href="${font(name)}">`).join('')}
@@ -153,7 +153,7 @@ function renderCv(locale) {
     </div>
     <div class="sheet">
       ${slim(word.featured)}
-      <main><div class="cards">${featured.map((project) => renderCard(project, locale, word, true)).join('')}</div></main>
+      <main><div class="cards">${cvFeatured.map((project) => renderCard(project, locale, word, true)).join('')}</div></main>
       ${footer(2)}
     </div>
     <div class="sheet">
@@ -172,7 +172,7 @@ await mkdir(temp, { recursive: true });
 await mkdir(new URL('public/cv/', root), { recursive: true });
 const browser = await chromium.launch();
 try {
-  for (const project of [...projects.slice(0, 6), ...cvOthers, ...cvClients]) {
+  for (const project of [...projects, ...cvClients]) {
     await sharp(fileURLToPath(new URL(`public${project.image}`, root)))
       .resize({ width: 720 })
       .jpeg({ quality: 78 })

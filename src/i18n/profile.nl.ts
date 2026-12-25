@@ -81,16 +81,6 @@ export const profileNl: Profile = {
         solution: 'Alle regels staan in één geteste module: prijs, doorbuiging, zitplaatsen en zaaglijst. De Three.js-scène en de pagina tonen alleen wat die module teruggeeft.',
         result: 'Een configurator voor een fictieve werkplaats die een prijs, een werkbon en een link naar het exacte ontwerp geeft.',
       },
-      rooster: {
-        problem: 'Een weekrooster kost een avond werk, en één ziekmelding in de ochtend kan het omgooien.',
-        solution: 'De regels bepalen wie een dienst mag werken en een algoritme op de achtergrond zoekt de beste week. Na een ziekmelding verandert het zo weinig mogelijk diensten.',
-        result: 'Een werkende planner voor een fictief café, op computer en telefoon, met exports voor de eigenaar en het team.',
-      },
-      balie: {
-        problem: 'Kleine winkels beantwoorden de hele dag dezelfde vragen aan de telefoon, en een gewone chatbot verzint prijzen en beloften.',
-        solution: 'De dienst zoekt eerst in de documenten van de winkel. Hij antwoordt alleen uit wat hij vindt, toont de passage en vraagt anders om contactgegevens.',
-        result: 'Een complete dienst met chatwidget, eigenaarspagina en Docker-image, getoond met een fictieve fietsverhuur.',
-      },
       clientparser: {
         problem: 'Freelancers en bureaus zijn uren kwijt aan het zoeken naar bedrijven met een website die beter kan, en schrijven ze daarna aan zonder iets van ze te weten.',
         solution: 'Een FastAPI-backend met PostgreSQL en Redis doorzoekt een stad, controleert elke site met Playwright en laat een LLM het eerste bericht opstellen. De Next.js-frontend toont de resultaten zodra ze binnenkomen.',
@@ -106,45 +96,15 @@ export const profileNl: Profile = {
         solution: 'Aparte gidsen volgen wat de gebruiker wil doen, met gedeelde stijlen en één script. Elke gids noemt de bronnen, de updates en de beperkingen.',
         result: 'Een gepubliceerde handleiding waar de bot rechtstreeks naar kan linken.',
       },
-      mykyivbot: {
-        problem: 'Belangrijke stadsinformatie staat verspreid over kanalen, websites en apps. Op een kritiek moment moet je op meerdere plekken zoeken.',
-        solution: 'Modulaire aiogram-handlers voor veiligheid, infrastructuur en vrije tijd. Nieuws komt van de openbare pagina’s van Telegram-kanalen en andere externe bronnen leveren alarmen, stroomuitval en weer.',
-        result: 'Eén bot vervangt meerdere bronnen, in het Oekraïens en Engels, met eigen openbare documentatie.',
+      'paw-and-meadow': {
+        problem: 'Een dierenwinkel verkoopt honderden zakken die op elkaar lijken, en de klant weet niet welke bij het dier past en wat die echt kost.',
+        solution: 'Voer is gesorteerd op leeftijd, rasgrootte en dieet, elke verpakking toont de prijs per kilo en een korte voerwijzer kiest er een en berekent de dagportie. Prijzen komen altijd uit de catalogus.',
+        result: 'Een complete winkel voor een fictieve zaak, van de homepage tot een nagebootste betaling.',
       },
       barbershop: {
         problem: 'Een barbershop heeft de hele klantreis nodig: een dienst en barbier kiezen, vrije tijden zien en boeken zonder te bellen.',
         solution: 'Een statische Next.js-export met getypeerde modellen en Zod-schema’s. De boekingslaag simuleert een server en controleert elke tijd opnieuw vóór het opslaan.',
         result: 'Een werkende demo van het hele proces, van de eerste klik tot de afspraak in het dashboard.',
-      },
-      penify: {
-        problem: 'Gewone letters op een afbeelding zien er meteen nep uit: rechte regels, identieke letters en tekst die het papier negeert.',
-        solution: 'Een lokale renderer met Pillow, OpenCV en NumPy bootst de hand, het schrift en de camera na. Computer vision vindt pagina’s, marges en de kromming van elke regel in een eigen foto.',
-        result: 'Een compleet product met Telegram Stars-abonnementen, verwijzingen, een beheerpaneel en automatische tests.',
-      },
-      'glow-crm': {
-        problem: 'Boeken via privéberichten leidt tot dubbele afspraken en het rooster moet met de hand worden bijgehouden.',
-        solution: 'Klanten kiezen een dienst, datum en vrije tijd. De bot controleert de tijd opnieuw en beheerders regelen afspraken, inkomsten, rooster en berichten.',
-        result: 'Klanten en eigenaar werken in één Telegram-bot, zonder aparte website.',
-      },
-      'crm-new': {
-        problem: 'Kleine bedrijven verliezen aanvragen die in chats binnenkomen en aan niemand worden toegewezen.',
-        solution: 'Een Telegram-bot stuurt aanvragen naar een FastAPI-backend met PostgreSQL en Redis. Managers volgen elke lead in een React-dashboard.',
-        result: 'Eén pipeline van het eerste bericht tot de laatste status.',
-      },
-      studenthelper: {
-        problem: 'Roosters, huiswerk, leslinks en bestanden staan op verschillende plekken, waardoor deadlines worden gemist.',
-        solution: 'Een Chrome-extensie en een CustomTkinter-desktopapp brengen de week, het huiswerk en Google Classroom samen. Uitleg van Gemini is optioneel.',
-        result: 'Gepubliceerde code, documentatie, automatische tests en een buildscript voor het Windows-installatieprogramma.',
-      },
-      lispeed: {
-        problem: 'Een Discord-community met de hand modereren vraagt voortdurend aandacht.',
-        solution: 'Elke functie is een aparte disnake-cog: filters voor spam, hoofdletters en woorden, waarschuwingen, levels, uitnodigingen en een auditlog.',
-        result: 'Moderatie, serverinformatie en entertainment in één bot.',
-      },
-      'stream-clipper': {
-        problem: 'De beste momenten in urenlange video vinden, bijsnijden en ondertitelen kost meer tijd dan de montage zelf.',
-        solution: 'Vijf modules voor downloaden, transcriptie, analyse, rendering en publicatie. faster-whisper bepaalt de timing van elk woord en een LLM kiest de momenten.',
-        result: 'Met één opdracht van video of URL naar kant-en-klare clips voor TikTok en YouTube Shorts.',
       },
     },
   },

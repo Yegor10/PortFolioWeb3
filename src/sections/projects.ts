@@ -3,8 +3,6 @@ import type { Locale } from '../i18n/en.ts';
 import { renderCase } from './case.ts';
 import { checkList, escape, externalLink, icons, rootOf, sectionHead, tagList } from './html.ts';
 
-/** Previews that are drawn cards, not screenshots: they are shown whole. */
-const DIAGRAMS = new Set(['lispeed', 'crm-new', 'stream-clipper']);
 
 interface ProjectView {
   title: string;
@@ -37,9 +35,8 @@ function hostOf(project: Project, url: string | null): string {
 }
 
 export function renderShot(project: Project, locale: Locale, clip = ''): string {
-  const fit = DIAGRAMS.has(project.id) ? ' shot-fit' : '';
   const host = hostOf(project, viewOf(project, locale).liveUrl ?? project.repoUrl);
-  return `<div class="window"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>${escape(host)}</b></div><div class="shot${fit}" data-shot><img src="${escape(project.image)}" width="1280" height="720" loading="lazy" decoding="async" alt="${escape(project.title)} ${escape(locale.projects.preview)}">${clip}</div></div>`;
+  return `<div class="window"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>${escape(host)}</b></div><div class="shot" data-shot><img src="${escape(project.image)}" width="1280" height="720" loading="lazy" decoding="async" alt="${escape(project.title)} ${escape(locale.projects.preview)}">${clip}</div></div>`;
 }
 
 function renderLinks(project: Project, locale: Locale): string {
@@ -65,12 +62,13 @@ export function renderCaseToggle(locale: Locale, id: string, label: string): str
   return story ? `<details class="case-toggle"><summary>${escape(label)}</summary>${story}</details>` : '';
 }
 
-/** Featured cards run two in a row; every fifth one takes the whole row, with the preview on alternating sides. */
-function renderCard(project: Project, locale: Locale, index: number): string {
+/** Featured cards run two in a row; every fifth one, and a last one left without a pair, takes the whole row. */
+function renderCard(project: Project, locale: Locale, index: number, count: number): string {
   const view = viewOf(project, locale);
   const links = renderLinks(project, locale);
-  const wide = project.featured && index % 5 === 0 ? ' card-wide' : '';
-  const flip = project.featured && index % 10 === 5 ? ' card-flip' : '';
+  const alone = index === count - 1 && (index % 5) % 2 === 1;
+  const wide = project.featured && (index % 5 === 0 || alone) ? ' card-wide' : '';
+  const flip = project.featured && (index % 10 === 5 || alone) ? ' card-flip' : '';
   return `
         <article class="card${wide}${flip}" id="${escape(project.id)}" data-print>
           ${renderShot(project, locale, renderClip(project))}
@@ -89,7 +87,7 @@ export function renderProjects(locale: Locale): string {
   const cards = (featured: boolean): string =>
     projects
       .filter((project) => project.featured === featured)
-      .map((project, index) => renderCard(project, locale, index))
+      .map((project, index, list) => renderCard(project, locale, index, list.length))
       .join('');
   return `
     <section class="section" id="projects">

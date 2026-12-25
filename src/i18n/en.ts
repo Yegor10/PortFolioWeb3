@@ -1,5 +1,4 @@
 import { profileEn } from './profile.en.ts';
-import { metrics } from '../data/content.ts';
 
 export const en = {
   lang: 'en',
@@ -66,7 +65,7 @@ export const en = {
   },
   projects: {
     title: 'Selected work',
-    lead: 'Previews start in red and turn to full colour in the middle of your screen. Werkbank and Rooster run right here, on this page.',
+    lead: 'Previews start in red and turn to full colour in the middle of your screen. Werkbank runs right here, on this page.',
     more: 'More work',
     moreLead: 'Smaller projects and early sites.',
     run: 'Run it here',
@@ -84,20 +83,6 @@ export const en = {
           'Live price, cut list and a printable work order',
         ],
       },
-      rooster: {
-        highlights: [
-          'Fills 44 shifts for 12 people within the working rules',
-          'Says for every shift who can work it, who cannot, and why',
-          'Repairs the week after an illness and leaves the rest alone',
-        ],
-      },
-      balie: {
-        highlights: [
-          'Every answer shows the passage it comes from',
-          'Says so when it does not know, and passes the question to a person',
-          'Works without an API key, or with Claude and citations',
-        ],
-      },
       clientparser: {
         highlights: [
           'Businesses found through OpenStreetMap and Google Places, streamed live',
@@ -106,8 +91,6 @@ export const en = {
         ],
         live: 'Open the site',
       },
-      penify: { highlights: ['Six handwriting fonts, six pens, three levels of neatness', 'Finds lines and margins on your own notebook photo', 'Telegram Stars subscriptions and an admin panel'], live: 'Open the bot' },
-      'stream-clipper': { highlights: ['Transcripts cached, so a second run skips recognition', 'Center crop or split webcam and gameplay', 'One failed clip never stops the run'] },
       'neon-odyssey': {
         highlights: ['Interactive particle network drawn with Canvas 2D', 'Three-day schedule and a simulated ticket checkout', 'No animation libraries, reduced motion respected'],
       },
@@ -115,44 +98,8 @@ export const en = {
         highlights: ['Five guides: safety, city services, leisure, operations, admin', 'Data sources and limits described for every feature', 'Static pages without a build step'],
         live: 'Open the docs',
       },
-      mykyivbot: {
-        highlights: [
-          'Separate handler module for each city service',
-          'News from 50 public channels, collected hourly without duplicates',
-          'Admin panel and systemd units for the VPS deployment',
-        ],
-        live: 'Open the bot',
-        code: 'Docs source',
-      },
-      'glow-crm': {
-        highlights: [
-          'Free slots are rechecked before every booking is saved',
-          'FSM dialogs for clients, a separate panel for admins',
-          'SQLite in WAL mode, shipped with Docker Compose',
-        ],
-        live: 'Read the docs',
-      },
-      'crm-new': {
-        highlights: [
-          'Layered backend: API, domain and infrastructure',
-          'JWT auth, Alembic migrations, async SQLAlchemy',
-          'Five services in one Docker Compose file',
-        ],
-      },
-      studenthelper: {
-        highlights: [
-          'Work is turned in only after explicit confirmation',
-          'Separate OAuth clients for extension and desktop',
-          'Build script for the Windows installer included',
-        ],
-        live: 'Read the docs',
-      },
-      lispeed: {
-        highlights: [
-          `${metrics.slashCommands} slash commands across modular cogs`,
-          'Spam filter mutes after five messages in five seconds',
-          'Settings kept per server',
-        ],
+      'paw-and-meadow': {
+        highlights: ['40 products with prices per kg, filtered by animal, age and diet', 'Autoship saves 10% and can be paused, skipped or cancelled', 'Three 3D scenes: a meadow, a pouring bag and a box builder'],
       },
       barbershop: {
         highlights: [

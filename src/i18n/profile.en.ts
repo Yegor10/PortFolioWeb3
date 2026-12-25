@@ -80,16 +80,6 @@ export const profileEn = {
         solution: 'All rules live in one tested module: price, sag, seats and cut list. The Three.js scene and the page only show what that module returns.',
         result: 'A configurator for a fictional workshop that gives a price, a work order and a link to the exact design.',
       },
-      rooster: {
-        problem: 'A weekly rota takes an evening to make, and one person calling in ill can undo it in the morning.',
-        solution: 'The rules decide who may work a shift and a solver in the background searches for the best week. After an illness it changes as few shifts as possible.',
-        result: 'A working planner for a fictional café, on desktop and phone, with exports for the owner and the staff.',
-      },
-      balie: {
-        problem: 'Small shops answer the same questions by phone all day, and an ordinary chatbot invents prices and promises.',
-        solution: 'The service searches the shop’s own documents first. It answers only from what it finds, shows the passage, and otherwise asks for contact details.',
-        result: 'A finished service with a chat widget, an owner page and a Docker image, shown with a fictional bike rental.',
-      },
       clientparser: {
         problem: 'Freelancers and studios lose hours looking for businesses whose website needs work, and then write to them blind.',
         solution: 'A FastAPI backend with PostgreSQL and Redis searches a city, audits every site with Playwright and drafts the first message with an LLM. The Next.js frontend streams results as they arrive.',
@@ -105,45 +95,15 @@ export const profileEn = {
         solution: 'Separate guides follow what the user wants to do, with shared styles and one script. Each guide states the sources, the updates and the limits.',
         result: 'A published reference that can be linked straight from the bot.',
       },
-      mykyivbot: {
-        problem: 'Important city information is scattered across channels, websites and apps. In a critical moment you have to look in several places.',
-        solution: 'Modular aiogram handlers cover safety, infrastructure and leisure. News comes from the public pages of Telegram channels, and other external sources supply alerts, outages and weather.',
-        result: 'One bot replaces several sources, in Ukrainian and English, with its own public documentation.',
+      'paw-and-meadow': {
+        problem: 'A pet shop sells hundreds of similar packs, and the buyer cannot tell which one suits the animal or what it really costs.',
+        solution: 'Food is sorted by age, breed size and diet, every pack shows its price per kilo, and a short food finder picks one and works out the daily portion. Prices are always read from the catalog.',
+        result: 'A complete storefront for a fictional shop, from the home page to a simulated payment.',
       },
       barbershop: {
         problem: 'A barbershop needs the whole customer journey: choose a service and a barber, see free times and book without calling.',
         solution: 'A static Next.js export with typed models and Zod schemas. The booking layer simulates a server and rechecks each slot before saving it.',
         result: 'A working demo of the full flow, from the first click to the appointment in the staff dashboard.',
-      },
-      penify: {
-        problem: 'Ordinary type on an image looks fake at once: straight lines, identical letters, and text that ignores the paper.',
-        solution: 'A local renderer built with Pillow, OpenCV and NumPy models the hand, the notebook and the camera. Computer vision finds pages, margins and the curve of every line in a user’s own photo.',
-        result: 'A complete product with Telegram Stars subscriptions, referrals, an admin panel and automated tests.',
-      },
-      'glow-crm': {
-        problem: 'Booking through private messages leads to double bookings, and the schedule has to be kept by hand.',
-        solution: 'Clients choose a service, a date and a free slot. The bot checks the slot again before saving, and admins manage orders, income, schedule and broadcasts.',
-        result: 'Clients and the owner work in one Telegram bot, without a separate website.',
-      },
-      'crm-new': {
-        problem: 'Small businesses lose requests when they arrive in chats and nobody is assigned to them.',
-        solution: 'A Telegram bot feeds a FastAPI backend with PostgreSQL and Redis. Managers follow each lead in a React dashboard.',
-        result: 'One pipeline from the first message to the final status.',
-      },
-      studenthelper: {
-        problem: 'Timetables, homework, lesson links and files live in different places, so deadlines get missed.',
-        solution: 'A Chrome extension and a CustomTkinter desktop app bring the week, homework diary and Google Classroom together. Gemini explanations are optional.',
-        result: 'Published code, documentation, automated tests and a build script for the Windows installer.',
-      },
-      lispeed: {
-        problem: 'Moderating a Discord community by hand takes constant attention.',
-        solution: 'Each feature is a separate disnake cog: spam, caps and word filters, warnings, levels, invites and audit logging.',
-        result: 'Moderation, server information and entertainment in one bot.',
-      },
-      'stream-clipper': {
-        problem: 'Finding the best moments in hours of video, cropping them and adding subtitles takes longer than the edit itself.',
-        solution: 'Five modules handle download, transcription, analysis, rendering and publishing. faster-whisper times every word and an LLM picks the moments.',
-        result: 'One command goes from a video or URL to finished clips for TikTok and YouTube Shorts.',
       },
     } as Record<string, { problem: string; solution: string; result: string }>,
   },

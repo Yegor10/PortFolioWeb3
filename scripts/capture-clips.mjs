@@ -1,5 +1,5 @@
-// Records short silent loops of the own demos for the flagship stages. Needs ffmpeg.
-// Usage: npm run demos && npm run clips [-- werkbank rooster]
+// Records short silent loops of the own demo for the flagship stages. Needs ffmpeg.
+// Usage: npm run demos && npm run clips [-- werkbank]
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -37,14 +37,6 @@ const scenes = {
       await wait(1500);
       await page.getByRole('button', { name: 'Evening' }).click();
       await wait(2200);
-    },
-  },
-  rooster: {
-    before: () => wait(4000),
-    async play(page) {
-      await wait(400);
-      await page.getByRole('button', { name: 'Plan from scratch' }).click();
-      await wait(8000);
     },
   },
 };

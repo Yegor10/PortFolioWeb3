@@ -688,12 +688,6 @@ h2 {
   transition: opacity 0.9s;
 }
 
-.shot-fit img {
-  object-fit: contain;
-  object-position: center;
-  background: var(--bg);
-}
-
 .js-lights [data-print]:not(.is-developed) .shot img {
   filter: grayscale(1) contrast(1.4) brightness(0);
 }

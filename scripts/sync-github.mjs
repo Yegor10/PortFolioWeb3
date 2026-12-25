@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const OWNER = 'Yegor10';
-const HIDDEN = new Set(['Yegor10', 'PortFolioWeb3', 'Portfolio', 'Disnake']);
+const HIDDEN = new Set(['Yegor10', 'PortFolioWeb3', 'Portfolio', 'Disnake', 'Lispeed', 'glow-crm', 'crm-new', 'StudentHelper', 'rooster', 'balie']);
 const FALLBACK_IMAGE = '/images/projects/default.webp';
 const root = new URL('../', import.meta.url);
 
@@ -12,20 +12,6 @@ async function api(path) {
   const response = await fetch(`https://api.github.com${path}`, { headers });
   if (!response.ok) throw new Error(`GitHub API ${path} returned ${response.status}`);
   return response.json();
-}
-
-async function countSlashCommands() {
-  const files = await api(`/repos/${OWNER}/Lispeed/contents/bot/cogs`);
-  const sources = await Promise.all(
-    files
-      .filter((file) => file.name.endsWith('.py'))
-      .map(async (file) => {
-        const response = await fetch(file.download_url);
-        if (!response.ok) throw new Error(`Could not read ${file.name}`);
-        return response.text();
-      }),
-  );
-  return sources.join('\n').match(/^[ \t]*@commands\.slash_command/gm)?.length ?? 0;
 }
 
 const profile = await api(`/users/${OWNER}`);
@@ -72,7 +58,6 @@ const projects = [...known, ...discovered];
 const metrics = {
   publicRepos: profile.public_repos,
   liveSites: repos.filter((repo) => repo.has_pages).length,
-  slashCommands: await countSlashCommands(),
   since: new Date(profile.created_at).getUTCFullYear(),
 };
 
