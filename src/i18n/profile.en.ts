@@ -86,9 +86,9 @@ export const profileEn = {
         result: 'A live product at clientparser.com with a web app, a Chrome extension and a Telegram bot, shipped with Docker Compose and Caddy.',
       },
       'neon-odyssey': {
-        problem: 'A festival site has to carry the mood of the event through motion and light, and still load fast.',
-        solution: 'Plain HTML, CSS and JavaScript. Canvas 2D draws the particle network, Intersection Observer reveals sections, and the ticket form validates input and simulates payment.',
-        result: 'A published landing page where every animation is written by hand.',
+        problem: 'A festival site has to make the visitor feel the night before buying a ticket, and still work on a weak phone.',
+        solution: 'Plain HTML, CSS and JavaScript with Three.js for models made in Blender. The 3D parts load only when needed, and pictures stand in without WebGL or when data saving is on.',
+        result: 'A published site with a lineup, timetable, map, shop and a demo ticket checkout.',
       },
       'kyiv-docs': {
         problem: 'A bot with thirteen menu functions needs a place where people can quickly find how each one works and where its data comes from.',
@@ -98,7 +98,7 @@ export const profileEn = {
       'aurora-post': {
         problem: 'A winter card is looked at once and closed: the visitor has nothing to do in it.',
         solution: 'A letter travels through a snowy polar village. Models are built in Blender with baked light, Three.js draws them over still frames, and the text of the letter never leaves the browser.',
-        result: 'A published journey that ends with your own northern lights and a postcard to keep. The site is in Russian.',
+        result: 'A published journey that ends with your own northern lights and a postcard to keep.',
       },
       'paw-and-meadow': {
         problem: 'A pet shop sells hundreds of similar packs, and the buyer cannot tell which one suits the animal or what it really costs.',

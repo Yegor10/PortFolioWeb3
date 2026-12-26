@@ -87,9 +87,9 @@ export const profileNl: Profile = {
         result: 'Een product dat live staat op clientparser.com, met een webapp, een Chrome-extensie en een Telegram-bot, uitgerold met Docker Compose en Caddy.',
       },
       'neon-odyssey': {
-        problem: 'Een festivalsite moet de sfeer overbrengen met beweging en licht, en toch snel laden.',
-        solution: 'Alleen HTML, CSS en JavaScript. Canvas 2D tekent het deeltjesnetwerk, Intersection Observer toont de secties en het ticketformulier valideert invoer en simuleert de betaling.',
-        result: 'Een gepubliceerde landingspagina waarin elke animatie met de hand is geschreven.',
+        problem: 'Een festivalsite moet de nacht laten voelen voordat iemand een ticket koopt, en toch werken op een zwakke telefoon.',
+        solution: 'Gewone HTML, CSS en JavaScript met Three.js voor modellen uit Blender. De 3D-onderdelen laden pas als ze nodig zijn; zonder WebGL of met databesparing staan er afbeeldingen.',
+        result: 'Een gepubliceerde site met line-up, programma, kaart, winkel en een demo-ticketbetaling.',
       },
       'kyiv-docs': {
         problem: 'Een bot met dertien menufuncties heeft een plek nodig waar je snel vindt hoe elke functie werkt en waar de gegevens vandaan komen.',

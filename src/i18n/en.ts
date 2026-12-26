@@ -92,7 +92,7 @@ export const en = {
         live: 'Open the site',
       },
       'neon-odyssey': {
-        highlights: ['Interactive particle network drawn with Canvas 2D', 'Three-day schedule and a simulated ticket checkout', 'No animation libraries, reduced motion respected'],
+        highlights: ['Scrolling runs the first night from 16:00 to 03:00, and the sky changes with the hour', '3D district map whose zones link to the timetable', 'Merch in 3D: four finishes and an exploded view'],
       },
       'kyiv-docs': {
         highlights: ['Five guides: safety, city services, leisure, operations, admin', 'Data sources and limits described for every feature', 'Static pages without a build step'],

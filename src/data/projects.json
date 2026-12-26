@@ -19,8 +19,8 @@
   },
   {
     "id": "aurora-post",
-    "title": "Aurora Post",
-    "description": "A winter 3D journey: a letter sent from a polar village turns into the northern lights. The site is in Russian.",
+    "title": "Northern Lights Post",
+    "description": "A winter 3D journey: a letter sent from a polar village turns into the northern lights.",
     "tags": [
       "TypeScript",
       "Three.js",
@@ -84,14 +84,15 @@
   {
     "id": "neon-odyssey",
     "title": "Neon Odyssey 2077",
-    "description": "Landing page for a fictional cyber-art festival, animated with hand-written CSS and Canvas 2D.",
+    "description": "Site for a fictional cyber-art festival: the first night plays as you scroll, with a 3D district map and a merch bench.",
     "tags": [
       "HTML",
       "CSS",
       "JavaScript",
-      "Canvas 2D"
+      "Three.js",
+      "Blender"
     ],
-    "liveUrl": "https://yegor10.github.io/WebMarket/",
+    "liveUrl": "https://neon-odyssey-tau.vercel.app/",
     "repoUrl": "https://github.com/Yegor10/WebMarket",
     "image": "/images/projects/neon-odyssey.webp",
     "featured": true

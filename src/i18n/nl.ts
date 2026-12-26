@@ -96,8 +96,8 @@ export const nl: Locale = {
       },
       'first-portfolio': { title: 'Mijn eerste portfolio', description: 'Een eerdere persoonlijke site over webontwikkeling en Telegram-bots, met de hand gebouwd zonder framework.' },
       'neon-odyssey': {
-        description: 'Landingspagina voor een fictief cyberartfestival, geanimeerd met zelfgeschreven CSS en Canvas 2D.',
-        highlights: ['Interactief deeltjesnetwerk, getekend met Canvas 2D', 'Programma voor drie dagen en gesimuleerde ticketverkoop', 'Geen animatiebibliotheken, houdt rekening met minder beweging'],
+        description: 'Site voor een fictief cyberkunstfestival: de eerste nacht speelt af terwijl je scrolt, met een 3D-kaart van de wijk en merch in 3D.',
+        highlights: ['Scrollen loopt door de eerste nacht van 16:00 tot 03:00 en de lucht verandert met het uur', '3D-kaart van de wijk met zones die aan het programma gekoppeld zijn', 'Merch in 3D: vier afwerkingen en een uit elkaar getrokken weergave'],
       },
       'kyiv-docs': {
         title: 'MyKyivBot-docs',
@@ -106,7 +106,7 @@ export const nl: Locale = {
         live: 'Open de docs',
       },
       'aurora-post': {
-        description: 'Een winterse interactieve 3D-reis: een brief uit een pooldorp verandert in noorderlicht. De site is in het Russisch.',
+        description: 'Een winterse interactieve 3D-reis: een brief uit een pooldorp verandert in noorderlicht.',
         highlights: ['Vijf haltes in één scroll: dorp, postkantoor, zegelwerkplaats, plein en lucht', 'Het gekozen lakzegel bepaalt de kleur en vorm van het noorderlicht', 'De lucht is te bewaren als ansichtkaart, getekend in de browser'],
       },
       'paw-and-meadow': {

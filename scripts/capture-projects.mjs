@@ -27,7 +27,7 @@ const live = [
   { id: 'kyiv-docs', url: `${pages}/docs_site/city-services.html` },
   { id: 'first-portfolio', url: `${pages}/Portfolio/` },
   { id: 'violette', url: `${pages}/MarketPortfolio/` },
-  { id: 'neon-odyssey', url: `${pages}/WebMarket/` },
+  { id: 'neon-odyssey', url: 'https://neon-odyssey-tau.vercel.app/' },
 ];
 
 const cardStyle = `
