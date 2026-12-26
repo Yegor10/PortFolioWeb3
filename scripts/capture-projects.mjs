@@ -16,6 +16,7 @@ const live = [
   // The own demo is captured from the local copy: run "npm run demos" first.
   { id: 'werkbank', url: 'http://localhost:4178/demos/werkbank/index.html#size=240x110x4&shape=oval&wood=walnut&finish=oil&base=trestle&light=evening', ready: 'canvas[data-picture=still]', wide: true },
   { id: 'paw-and-meadow', url: 'https://paw-and-meadow.vercel.app/', wide: true },
+  { id: 'aurora-post', url: 'https://aurora-post.vercel.app/' },
   { id: 'zonnevliet', url: 'https://zonnevliet.vercel.app/' },
   { id: 'brunch-club', url: 'https://de-brunch-club.vercel.app/', dismiss: 'Weigeren' },
   { id: 'flamingo', url: flamingo },

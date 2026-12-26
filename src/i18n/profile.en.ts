@@ -95,6 +95,11 @@ export const profileEn = {
         solution: 'Separate guides follow what the user wants to do, with shared styles and one script. Each guide states the sources, the updates and the limits.',
         result: 'A published reference that can be linked straight from the bot.',
       },
+      'aurora-post': {
+        problem: 'A winter card is looked at once and closed: the visitor has nothing to do in it.',
+        solution: 'A letter travels through a snowy polar village. Models are built in Blender with baked light, Three.js draws them over still frames, and the text of the letter never leaves the browser.',
+        result: 'A published journey that ends with your own northern lights and a postcard to keep. The site is in Russian.',
+      },
       'paw-and-meadow': {
         problem: 'A pet shop sells hundreds of similar packs, and the buyer cannot tell which one suits the animal or what it really costs.',
         solution: 'Food is sorted by age, breed size and diet, every pack shows its price per kilo, and a short food finder picks one and works out the daily portion. Prices are always read from the catalog.',

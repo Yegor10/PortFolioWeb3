@@ -105,6 +105,10 @@ export const nl: Locale = {
         highlights: ['Vijf gidsen: veiligheid, stadsdiensten, vrije tijd, beheer, beheerpaneel', 'Bronnen en beperkingen beschreven bij elke functie', 'Statische pagina’s zonder buildstap'],
         live: 'Open de docs',
       },
+      'aurora-post': {
+        description: 'Een winterse interactieve 3D-reis: een brief uit een pooldorp verandert in noorderlicht. De site is in het Russisch.',
+        highlights: ['Vijf haltes in één scroll: dorp, postkantoor, zegelwerkplaats, plein en lucht', 'Het gekozen lakzegel bepaalt de kleur en vorm van het noorderlicht', 'De lucht is te bewaren als ansichtkaart, getekend in de browser'],
+      },
       'paw-and-meadow': {
         description: 'Webwinkel voor huisdieren in Next.js: catalogus, productpagina’s, herhaalleveringen en afrekenen, met 3D-scènes op de homepage. De winkel en de producten zijn fictief.',
         highlights: ['40 producten met prijs per kilo, gefilterd op dier, leeftijd en dieet', 'Herhaallevering geeft 10% korting en is te pauzeren, overslaan of stoppen', 'Drie 3D-scènes: een weide, een zak die leegstroomt en een doos samenstellen'],

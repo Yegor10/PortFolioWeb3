@@ -18,6 +18,21 @@
     "featured": true
   },
   {
+    "id": "aurora-post",
+    "title": "Aurora Post",
+    "description": "A winter 3D journey: a letter sent from a polar village turns into the northern lights. The site is in Russian.",
+    "tags": [
+      "TypeScript",
+      "Three.js",
+      "Blender",
+      "Vite"
+    ],
+    "liveUrl": "https://aurora-post.vercel.app/",
+    "repoUrl": null,
+    "image": "/images/projects/aurora-post.webp",
+    "featured": true
+  },
+  {
     "id": "paw-and-meadow",
     "title": "Paw & Meadow",
     "description": "An online pet shop in Next.js: catalog, product pages, repeat deliveries and checkout, with 3D scenes on the home page. The shop and its products are fictional.",

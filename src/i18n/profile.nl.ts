@@ -96,6 +96,11 @@ export const profileNl: Profile = {
         solution: 'Aparte gidsen volgen wat de gebruiker wil doen, met gedeelde stijlen en één script. Elke gids noemt de bronnen, de updates en de beperkingen.',
         result: 'Een gepubliceerde handleiding waar de bot rechtstreeks naar kan linken.',
       },
+      'aurora-post': {
+        problem: 'Een winterkaart bekijk je één keer en sluit je weer: de bezoeker kan er niets in doen.',
+        solution: 'Een brief reist door een besneeuwd pooldorp. De modellen komen uit Blender met ingebakken licht, Three.js tekent ze over stilstaande beelden en de tekst van de brief blijft in de browser.',
+        result: 'Een gepubliceerde reis die eindigt met je eigen noorderlicht en een kaart om te bewaren.',
+      },
       'paw-and-meadow': {
         problem: 'Een dierenwinkel verkoopt honderden zakken die op elkaar lijken, en de klant weet niet welke bij het dier past en wat die echt kost.',
         solution: 'Voer is gesorteerd op leeftijd, rasgrootte en dieet, elke verpakking toont de prijs per kilo en een korte voerwijzer kiest er een en berekent de dagportie. Prijzen komen altijd uit de catalogus.',

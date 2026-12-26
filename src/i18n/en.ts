@@ -98,6 +98,9 @@ export const en = {
         highlights: ['Five guides: safety, city services, leisure, operations, admin', 'Data sources and limits described for every feature', 'Static pages without a build step'],
         live: 'Open the docs',
       },
+      'aurora-post': {
+        highlights: ['Five stops in one scroll: village, post office, seal workshop, square and sky', 'The chosen wax seal decides the colour and shape of the aurora', 'The finished sky saves as a postcard drawn in the browser'],
+      },
       'paw-and-meadow': {
         highlights: ['40 products with prices per kg, filtered by animal, age and diet', 'Autoship saves 10% and can be paused, skipped or cancelled', 'Three 3D scenes: a meadow, a pouring bag and a box builder'],
       },

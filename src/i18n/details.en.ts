@@ -22,6 +22,10 @@ const items = {
     ],
     checked: 'The backend has 3,149 test functions in 233 files.',
   },
+  'aurora-post': {
+    parts: ['The village, post office, workshop and square are built in Blender by scripts, with light baked in Cycles', 'Four seals give four kinds of aurora and differ by relief, not only by colour', 'Works without 3D: still frames stand in, and 3D is not loaded when data saving is on', 'Reduced motion is respected, with its own button on the page'],
+    checked: '63 unit tests pass.',
+  },
   'paw-and-meadow': {
     parts: ['Home, catalog with filters in the address bar, product pages, pet profiles and checkout', 'Feeding calculator: grams per day, cost per day and how long a pack lasts', 'Simulated payment that accepts test cards only; nothing is sent anywhere', 'Still pictures instead of 3D for reduced motion and devices without WebGL'],
     checked: '254 automated tests pass. Demo: products, reviews and ratings are fictional.',
