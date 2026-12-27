@@ -85,7 +85,7 @@
   {
     "id": "barbershop",
     "title": "Strop & Steel",
-    "description": "Barbershop demo with five-step online booking and a staff dashboard, in Dutch and English. The shop and its data are fictional.",
+    "description": "Barbershop demo where each barber has their own 3D clipper: pick a machine, build your fade and book it in five steps. With a staff dashboard, in Dutch and English. The shop and its data are fictional.",
     "tags": [
       "Next.js",
       "React",

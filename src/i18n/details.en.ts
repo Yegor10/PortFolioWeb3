@@ -38,7 +38,7 @@ const items = {
     parts: [
       '“Any barber” picks the person with the lightest day',
       'Staff reschedule appointments, add walk-ins and look up clients',
-      'A 3D clipper in the background, with a CSS version for devices without WebGL',
+      'Four clippers built in code: scrolling takes them apart, and in the fade builder they cut 3D hair',
     ],
     checked: 'Every slot is checked again at the moment of booking. Data stays in the visitor’s browser.',
   },

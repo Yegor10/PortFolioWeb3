@@ -111,7 +111,7 @@ export const en = {
         highlights: [
           'Slot availability rechecked before a booking is stored',
           'New bookings reach the staff dashboard across tabs',
-          'Static export deployed by GitHub Actions',
+          'The fade a visitor builds in 3D arrives with the booking',
         ],
       },
     } as Record<string, ProjectText>,

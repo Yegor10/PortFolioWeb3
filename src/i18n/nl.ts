@@ -114,11 +114,11 @@ export const nl: Locale = {
         highlights: ['Een 3D-huis op de homepage: scrollen brengt de dag van ochtend naar nacht, elke kamer met eigen producten', '39 producten met prijs per kilo, gefilterd op dier, leeftijd en dieet', 'Herhaallevering geeft 10% korting, een zelf gevulde doos tot 12%'],
       },
       barbershop: {
-        description: 'Demo van een barbershop met online boeken in vijf stappen en een dashboard voor het personeel, in het Nederlands en Engels. De zaak en alle gegevens zijn fictief.',
+        description: 'Demo van een barbershop waar elke barbier een eigen 3D-tondeuse heeft: kies een machine, bouw je fade en boek in vijf stappen. Met een dashboard voor het personeel, in het Nederlands en Engels. De zaak en alle gegevens zijn fictief.',
         highlights: [
           'Beschikbaarheid opnieuw gecontroleerd vóór het opslaan',
           'Nieuwe boekingen verschijnen ook in andere tabbladen',
-          'Statische export, gepubliceerd met GitHub Actions',
+          'De fade die je in 3D bouwt, gaat mee met de boeking',
         ],
         liveUrl: 'https://yegor10.github.io/barbershop/',
       },

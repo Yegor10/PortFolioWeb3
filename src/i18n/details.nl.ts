@@ -38,7 +38,7 @@ export const detailsNl: Details = {
       parts: [
         '‘Elke barbier’ kiest wie die dag de minste afspraken heeft',
         'Personeel verzet afspraken, voegt klanten zonder afspraak toe en zoekt klanten op',
-        'Een 3D-tondeuse op de achtergrond, met een CSS-versie voor apparaten zonder WebGL',
+        'Vier tondeuses, opgebouwd in code: scrollen haalt ze uit elkaar en in de fade-bouwer knippen ze 3D-haar',
       ],
       checked: 'Elke tijd wordt op het moment van boeken opnieuw gecontroleerd. Gegevens blijven in de browser van de bezoeker.',
     },

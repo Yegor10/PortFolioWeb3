@@ -20,7 +20,7 @@ const live = [
   { id: 'zonnevliet', url: 'https://zonnevliet.vercel.app/' },
   { id: 'brunch-club', url: 'https://de-brunch-club.vercel.app/', dismiss: 'Weigeren' },
   { id: 'flamingo', url: flamingo },
-  { id: 'barbershop', url: `${pages}/barbershop/en/` },
+  { id: 'barbershop', url: `${pages}/barbershop/en/`, ready: 'canvas[data-ready=true]', wide: true },
   { id: 'tresonie', url: 'https://slagerijtresonie.vercel.app/' },
   { id: 'klinket', url: 'https://klinket-demo.vercel.app/' },
   { id: 'raaijmakers', url: 'https://raaijmakers-demo.vercel.app/' },
