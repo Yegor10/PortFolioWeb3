@@ -98,11 +98,14 @@ export const en = {
         highlights: ['Five guides: safety, city services, leisure, operations, admin', 'Data sources and limits described for every feature', 'Static pages without a build step'],
         live: 'Open the docs',
       },
+      violette: {
+        highlights: ['Twelve flacons that turn, spray and come apart in 3D', 'The scent changes over a day on skin, and your initials appear on the glass', 'Catalog filters, comparison, a bag and a demo checkout'],
+      },
       'aurora-post': {
         highlights: ['Five stops in one scroll: village, post office, seal workshop, square and sky', 'The chosen wax seal decides the colour and shape of the aurora', 'The finished sky saves as a postcard drawn in the browser'],
       },
       'paw-and-meadow': {
-        highlights: ['40 products with prices per kg, filtered by animal, age and diet', 'Autoship saves 10% and can be paused, skipped or cancelled', 'Three 3D scenes: a meadow, a pouring bag and a box builder'],
+        highlights: ['A 3D house on the home page: scrolling moves the day from morning to night, each room with its own products', '39 products with prices per kg, filtered by animal, age and diet', 'Autoship saves 10%, and a box you fill yourself saves up to 12%'],
       },
       barbershop: {
         highlights: [

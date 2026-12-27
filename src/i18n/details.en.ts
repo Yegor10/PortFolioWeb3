@@ -22,13 +22,17 @@ const items = {
     ],
     checked: 'The backend has 3,149 test functions in 233 files.',
   },
+  violette: {
+    parts: ['Home, collection with filters in the address bar, product page and bag', 'Gift wrapping, two free vials and a promo code', 'Rendered stills stand in without WebGL 2, and a calm mode turns motion down', 'No build step, fonts and libraries are served from the site itself'],
+    checked: 'Browser checks in 18 scenarios pass. Demo: the house is fictional and nothing is charged.',
+  },
   'aurora-post': {
     parts: ['The village, post office, workshop and square are built in Blender by scripts, with light baked in Cycles', 'Four seals give four kinds of aurora and differ by relief, not only by colour', 'Works without 3D: still frames stand in, and 3D is not loaded when data saving is on', 'Reduced motion is respected, with its own button on the page'],
     checked: '63 unit tests pass.',
   },
   'paw-and-meadow': {
-    parts: ['Home, catalog with filters in the address bar, product pages, pet profiles and checkout', 'Feeding calculator: grams per day, cost per day and how long a pack lasts', 'Simulated payment that accepts test cards only; nothing is sent anywhere', 'Still pictures instead of 3D for reduced motion and devices without WebGL'],
-    checked: '254 automated tests pass. Demo: products, reviews and ratings are fictional.',
+    parts: ['Home, catalog with filters in the address bar, product pages, pet profiles and checkout', 'Feeding calculator: grams per day, cost per day and how long a pack lasts', 'Simulated payment that accepts test cards only; nothing is sent anywhere', 'Still pictures stand in without WebGL, and reduced motion is respected'],
+    checked: '264 automated tests pass. Demo: products, reviews and ratings are fictional.',
   },
   barbershop: {
     parts: [

@@ -26,7 +26,7 @@ const live = [
   { id: 'raaijmakers', url: 'https://raaijmakers-demo.vercel.app/' },
   { id: 'kyiv-docs', url: `${pages}/docs_site/city-services.html` },
   { id: 'first-portfolio', url: `${pages}/Portfolio/` },
-  { id: 'violette', url: `${pages}/MarketPortfolio/` },
+  { id: 'violette', url: 'https://violette-perfumery.vercel.app/', wide: true },
   { id: 'neon-odyssey', url: 'https://neon-odyssey-tau.vercel.app/' },
 ];
 

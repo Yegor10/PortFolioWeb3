@@ -1,5 +1,22 @@
 [
   {
+    "id": "violette",
+    "title": "VIOLETTE",
+    "description": "A demo perfume shop with twelve crystal flacons modelled in Blender and drawn in real time: turn a bottle, take it apart, engrave it and buy it.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Three.js",
+      "WebGL",
+      "Blender"
+    ],
+    "liveUrl": "https://violette-perfumery.vercel.app/",
+    "repoUrl": null,
+    "image": "/images/projects/violette.webp",
+    "featured": true
+  },
+  {
     "id": "clientparser",
     "title": "ClientParser",
     "description": "A lead-finding SaaS for web studios and freelancers. It sweeps a city for local businesses, audits every website and ranks who is most likely to reply.",
@@ -35,14 +52,15 @@
   {
     "id": "paw-and-meadow",
     "title": "Paw & Meadow",
-    "description": "An online pet shop in Next.js: catalog, product pages, repeat deliveries and checkout, with 3D scenes on the home page. The shop and its products are fictional.",
+    "description": "An online pet shop in Next.js: catalog, repeat deliveries and checkout, with a 3D house on the home page that lives through one day as you scroll. The shop and its products are fictional.",
     "tags": [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
       "Zustand",
-      "Three.js"
+      "Three.js",
+      "Blender"
     ],
     "liveUrl": "https://paw-and-meadow.vercel.app/",
     "repoUrl": null,
@@ -109,20 +127,6 @@
     "liveUrl": "https://yegor10.github.io/docs_site/",
     "repoUrl": "https://github.com/Yegor10/docs_site",
     "image": "/images/projects/kyiv-docs.webp",
-    "featured": false
-  },
-  {
-    "id": "violette",
-    "title": "VIOLETTE",
-    "description": "Perfume shop mock-up with catalogue filters, product pages, a cart and promo codes, built without a framework.",
-    "tags": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "liveUrl": "https://yegor10.github.io/MarketPortfolio/",
-    "repoUrl": "https://github.com/Yegor10/MarketPortfolio",
-    "image": "/images/projects/violette.webp",
     "featured": false
   },
   {

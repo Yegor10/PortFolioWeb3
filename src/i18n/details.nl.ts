@@ -22,13 +22,17 @@ export const detailsNl: Details = {
       ],
       checked: 'De backend heeft 3.149 testfuncties in 233 bestanden.',
     },
+    violette: {
+      parts: ['Homepage, collectie met filters in de adresbalk, productpagina en winkelwagen', 'Cadeauverpakking, twee gratis proefjes en een kortingscode', 'Zonder WebGL 2 staan er beelden, en een rustige modus beperkt de beweging', 'Geen bouwstap, lettertypen en bibliotheken komen van de site zelf'],
+      checked: 'Browsercontroles in 18 scenario’s slagen. Demo: het huis is fictief en er wordt niets afgeschreven.',
+    },
     'aurora-post': {
     parts: ['Dorp, postkantoor, werkplaats en plein worden met scripts in Blender gebouwd, het licht is gebakken in Cycles', 'Vier zegels geven vier soorten noorderlicht en verschillen in reliëf, niet alleen in kleur', 'Werkt zonder 3D: stilstaande beelden vervangen het, en bij databesparing wordt 3D niet geladen', 'Houdt rekening met minder beweging, met een eigen knop op de pagina'],
     checked: '63 unittests slagen.',
   },
   'paw-and-meadow': {
-    parts: ['Homepage, catalogus met filters in de adresbalk, productpagina’s, huisdierprofielen en afrekenen', 'Voercalculator: gram per dag, kosten per dag en hoe lang een verpakking meegaat', 'Nagebootste betaling die alleen testkaarten accepteert; er wordt niets verzonden', 'Stilstaande beelden in plaats van 3D bij minder beweging en zonder WebGL'],
-    checked: '254 geautomatiseerde tests slagen. Demo: producten, reviews en beoordelingen zijn fictief.',
+    parts: ['Homepage, catalogus met filters in de adresbalk, productpagina’s, huisdierprofielen en afrekenen', 'Voercalculator: gram per dag, kosten per dag en hoe lang een verpakking meegaat', 'Nagebootste betaling die alleen testkaarten accepteert; er wordt niets verzonden', 'Zonder WebGL staan er beelden in plaats van 3D, en minder beweging wordt gerespecteerd'],
+    checked: '264 geautomatiseerde tests slagen. Demo: producten, reviews en beoordelingen zijn fictief.',
   },
   barbershop: {
       parts: [

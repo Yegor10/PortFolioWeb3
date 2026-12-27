@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const OWNER = 'Yegor10';
-const HIDDEN = new Set(['Yegor10', 'PortFolioWeb3', 'Portfolio', 'Disnake', 'Lispeed', 'glow-crm', 'crm-new', 'StudentHelper', 'rooster', 'balie']);
+const HIDDEN = new Set(['Yegor10', 'PortFolioWeb3', 'Portfolio', 'Disnake', 'Lispeed', 'glow-crm', 'crm-new', 'StudentHelper', 'rooster', 'balie', 'MarketPortfolio']);
 const FALLBACK_IMAGE = '/images/projects/default.webp';
 const root = new URL('../', import.meta.url);
 

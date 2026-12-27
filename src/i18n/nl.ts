@@ -110,8 +110,8 @@ export const nl: Locale = {
         highlights: ['Vijf haltes in één scroll: dorp, postkantoor, zegelwerkplaats, plein en lucht', 'Het gekozen lakzegel bepaalt de kleur en vorm van het noorderlicht', 'De lucht is te bewaren als ansichtkaart, getekend in de browser'],
       },
       'paw-and-meadow': {
-        description: 'Webwinkel voor huisdieren in Next.js: catalogus, productpagina’s, herhaalleveringen en afrekenen, met 3D-scènes op de homepage. De winkel en de producten zijn fictief.',
-        highlights: ['40 producten met prijs per kilo, gefilterd op dier, leeftijd en dieet', 'Herhaallevering geeft 10% korting en is te pauzeren, overslaan of stoppen', 'Drie 3D-scènes: een weide, een zak die leegstroomt en een doos samenstellen'],
+        description: 'Webwinkel voor huisdieren in Next.js: catalogus, herhaalleveringen en afrekenen, met op de homepage een 3D-huis dat tijdens het scrollen een dag beleeft. De winkel en de producten zijn fictief.',
+        highlights: ['Een 3D-huis op de homepage: scrollen brengt de dag van ochtend naar nacht, elke kamer met eigen producten', '39 producten met prijs per kilo, gefilterd op dier, leeftijd en dieet', 'Herhaallevering geeft 10% korting, een zelf gevulde doos tot 12%'],
       },
       barbershop: {
         description: 'Demo van een barbershop met online boeken in vijf stappen en een dashboard voor het personeel, in het Nederlands en Engels. De zaak en alle gegevens zijn fictief.',
@@ -123,7 +123,8 @@ export const nl: Locale = {
         liveUrl: 'https://yegor10.github.io/barbershop/',
       },
       violette: {
-        description: 'Ontwerp van een parfumwinkel met catalogusfilters, productpagina’s, winkelwagen en kortingscodes, gebouwd zonder framework.',
+        description: 'Demowinkel voor parfum met twaalf kristallen flacons, gemodelleerd in Blender: draai een fles, haal hem uit elkaar, graveer hem en koop hem.',
+        highlights: ['Twaalf flacons die in 3D draaien, sproeien en uit elkaar gaan', 'De geur verandert in de loop van een dag op de huid en je initialen verschijnen op het glas', 'Catalogusfilters, vergelijken, winkelwagen en demo-afrekenen'],
       },
     },
   },

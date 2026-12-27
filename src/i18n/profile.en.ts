@@ -95,6 +95,11 @@ export const profileEn = {
         solution: 'Separate guides follow what the user wants to do, with shared styles and one script. Each guide states the sources, the updates and the limits.',
         result: 'A published reference that can be linked straight from the bot.',
       },
+      violette: {
+        problem: 'A perfume cannot be smelled online, and a flat bottle photo gives the buyer nothing to choose by.',
+        solution: 'Each bottle is modelled in Blender and drawn with Three.js and custom shaders for glass and liquid. Notes, a scent map and a day-long wear view stand in for the tester.',
+        result: 'A published shop for a fictional perfume house, from the first screen to a demo order.',
+      },
       'aurora-post': {
         problem: 'A winter card is looked at once and closed: the visitor has nothing to do in it.',
         solution: 'A letter travels through a snowy polar village. Models are built in Blender with baked light, Three.js draws them over still frames, and the text of the letter never leaves the browser.',

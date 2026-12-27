@@ -96,6 +96,11 @@ export const profileNl: Profile = {
         solution: 'Aparte gidsen volgen wat de gebruiker wil doen, met gedeelde stijlen en één script. Elke gids noemt de bronnen, de updates en de beperkingen.',
         result: 'Een gepubliceerde handleiding waar de bot rechtstreeks naar kan linken.',
       },
+      violette: {
+        problem: 'Parfum kun je online niet ruiken, en een platte foto van een fles helpt niet kiezen.',
+        solution: 'Elke fles is in Blender gemodelleerd en wordt met Three.js en eigen shaders voor glas en vloeistof getekend. Noten, een geurkaart en het verloop over een dag vervangen de tester.',
+        result: 'Een gepubliceerde winkel voor een fictief parfumhuis, van het eerste scherm tot een demobestelling.',
+      },
       'aurora-post': {
         problem: 'Een winterkaart bekijk je één keer en sluit je weer: de bezoeker kan er niets in doen.',
         solution: 'Een brief reist door een besneeuwd pooldorp. De modellen komen uit Blender met ingebakken licht, Three.js tekent ze over stilstaande beelden en de tekst van de brief blijft in de browser.',

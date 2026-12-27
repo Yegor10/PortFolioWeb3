@@ -12,8 +12,9 @@ const site = 'https://yegor10.github.io/PortFolioWeb3/';
 const font = (name) => new URL(`node_modules/@fontsource-variable/${name}/index.css`, root).href;
 // The pages hold three demo sites and the other projects, so the CV shows a selection.
 const cvClients = ['tresonie', 'klinket', 'raaijmakers'].map((id) => clients.find((client) => client.id === id));
-const cvFeatured = projects.filter((project) => project.featured);
-const cvOthers = projects.filter((project) => !project.featured);
+// The second page holds six large cards; further featured projects join the list on the third.
+const cvFeatured = projects.filter((project) => project.featured).slice(0, 6);
+const cvOthers = projects.filter((project) => !cvFeatured.includes(project));
 const image = (path) => path.split('/').pop().replace('.webp', '.jpg');
 const link = (href, label) => `<a href="${escape(href)}">${escape(label)}</a>`;
 const bare = (href) => href.replace(/^https:\/\//, '').replace(/\/$/, '');
