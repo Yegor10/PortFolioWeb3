@@ -95,6 +95,11 @@ export const profileEn = {
         solution: 'Separate guides follow what the user wants to do, with shared styles and one script. Each guide states the sources, the updates and the limits.',
         result: 'A published reference that can be linked straight from the bot.',
       },
+      'shio-en-klei': {
+        problem: 'A restaurant site often offers a few photos and a PDF menu, so a guest cannot picture the evening.',
+        solution: 'The street, the room and the dishes are modelled in Blender, the room light is baked for evening and for daylight, and Three.js draws it all. Menu, booking, takeaway, hours and address stay one tap away.',
+        result: 'A published site for a fictional bar in Oostburg, from the first dish to a demo booking.',
+      },
       violette: {
         problem: 'A perfume cannot be smelled online, and a flat bottle photo gives the buyer nothing to choose by.',
         solution: 'Each bottle is modelled in Blender and drawn with Three.js and custom shaders for glass and liquid. Notes, a scent map and a day-long wear view stand in for the tester.',

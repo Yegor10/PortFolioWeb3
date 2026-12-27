@@ -122,6 +122,10 @@ export const nl: Locale = {
         ],
         liveUrl: 'https://yegor10.github.io/barbershop/',
       },
+      'shio-en-klei': {
+        description: 'Demosite voor een fictieve sushibar in Zeeland: zes gerechten die je in 3D draait, een wandeling van de straat naar de toog en een menuboek dat op tafel opengaat.',
+        highlights: ['Scrollen brengt je van de straat door de deur, langs de toog en naar je tafel', 'Het menuboek slaat zijn pagina’s om en het gekozen gerecht verschijnt op het bord ernaast', 'Een kruk reserveren, afhalen bestellen en een houtkistje met je naam op de band'],
+      },
       violette: {
         description: 'Demowinkel voor parfum met twaalf kristallen flacons, gemodelleerd in Blender: draai een fles, haal hem uit elkaar, graveer hem en koop hem.',
         highlights: ['Twaalf flacons die in 3D draaien, sproeien en uit elkaar gaan', 'De geur verandert in de loop van een dag op de huid en je initialen verschijnen op het glas', 'Catalogusfilters, vergelijken, winkelwagen en demo-afrekenen'],

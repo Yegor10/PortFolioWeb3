@@ -27,6 +27,7 @@ const live = [
   { id: 'kyiv-docs', url: `${pages}/docs_site/city-services.html` },
   { id: 'first-portfolio', url: `${pages}/Portfolio/` },
   { id: 'violette', url: 'https://violette-perfumery.vercel.app/', wide: true },
+  { id: 'shio-en-klei', url: 'https://shio-en-klei.vercel.app/', ready: 'html.gl-room', wide: true },
   { id: 'neon-odyssey', url: 'https://neon-odyssey-tau.vercel.app/' },
 ];
 

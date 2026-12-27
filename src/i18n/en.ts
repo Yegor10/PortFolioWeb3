@@ -98,6 +98,9 @@ export const en = {
         highlights: ['Five guides: safety, city services, leisure, operations, admin', 'Data sources and limits described for every feature', 'Static pages without a build step'],
         live: 'Open the docs',
       },
+      'shio-en-klei': {
+        highlights: ['Scrolling takes you from the street through the door, past the counter and to your table', 'The menu book turns its pages, and the dish you pick appears on the plate beside it', 'Seat booking, takeaway orders and a wooden box with your name on the band'],
+      },
       violette: {
         highlights: ['Twelve flacons that turn, spray and come apart in 3D', 'The scent changes over a day on skin, and your initials appear on the glass', 'Catalog filters, comparison, a bag and a demo checkout'],
       },

@@ -37,7 +37,7 @@ export const demoPath = ({ liveUrl }: Project): string | null => (liveUrl?.start
 export const stack: StackGroup[] = [
   { id: 'bots', tools: ['Python', 'aiogram 3.x', 'disnake', 'asyncio'], usedIn: 'ClientParser' },
   { id: 'backend', tools: ['FastAPI', 'SQLAlchemy', 'Pydantic', 'Alembic', 'Playwright', 'REST APIs'], usedIn: 'ClientParser' },
-  { id: 'web', tools: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'HTML/CSS', 'Tailwind CSS', 'shadcn/ui', 'Three.js', 'Canvas'], usedIn: 'VIOLETTE, ClientParser, Northern Lights Post, Paw & Meadow, Werkbank, Strop & Steel' },
+  { id: 'web', tools: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'HTML/CSS', 'Tailwind CSS', 'shadcn/ui', 'Three.js', 'Canvas'], usedIn: 'VIOLETTE, Shio & Klei, ClientParser, Northern Lights Post, Paw & Meadow, Werkbank, Strop & Steel' },
   { id: 'data', tools: ['PostgreSQL', 'SQLite', 'Redis'], usedIn: 'ClientParser' },
   { id: 'servers', tools: ['Linux/VPS', 'Docker', 'Nginx', 'systemd', 'GitHub Actions', 'Vercel'], usedIn: 'ClientParser' },
   { id: 'ai', tools: ['Claude API', 'LLM APIs', 'Gemini API', 'faster-whisper', 'OpenCV', 'Google APIs'], usedIn: 'ClientParser' },

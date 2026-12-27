@@ -22,6 +22,10 @@ export const detailsNl: Details = {
       ],
       checked: 'De backend heeft 3.149 testfuncties in 233 bestanden.',
     },
+    'shio-en-klei': {
+      parts: ['Homepage in 3D en lichte pagina’s voor menu, reserveren, afhalen, over ons en contact', 'Nederlands en Engels, avond en daglicht: de zaal heeft voor elk eigen licht', 'Bij elk gerecht op de kaart staan de allergenen', 'Werkt ook zonder 3D, en een rustige modus beperkt de beweging'],
+      checked: 'Reserveren en bestellen zijn in de browser gecontroleerd op laptop- en telefoonformaat. Demo: de bar is fictief en er wordt niets verstuurd.',
+    },
     violette: {
       parts: ['Homepage, collectie met filters in de adresbalk, productpagina en winkelwagen', 'Cadeauverpakking, twee gratis proefjes en een kortingscode', 'Zonder WebGL 2 staan er beelden, en een rustige modus beperkt de beweging', 'Geen bouwstap, lettertypen en bibliotheken komen van de site zelf'],
       checked: 'Browsercontroles in 18 scenario’s slagen. Demo: het huis is fictief en er wordt niets afgeschreven.',

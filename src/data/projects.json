@@ -17,6 +17,22 @@
     "featured": true
   },
   {
+    "id": "shio-en-klei",
+    "title": "Shio & Klei",
+    "description": "A demo site for a fictional sushi bar in Zeeland: six dishes you turn in 3D, a walk from the street to the counter, and a menu book that opens on the table.",
+    "tags": [
+      "TypeScript",
+      "Three.js",
+      "Blender",
+      "GSAP",
+      "Vite"
+    ],
+    "liveUrl": "https://shio-en-klei.vercel.app/",
+    "repoUrl": null,
+    "image": "/images/projects/shio-en-klei.webp",
+    "featured": true
+  },
+  {
     "id": "clientparser",
     "title": "ClientParser",
     "description": "A lead-finding SaaS for web studios and freelancers. It sweeps a city for local businesses, audits every website and ranks who is most likely to reply.",

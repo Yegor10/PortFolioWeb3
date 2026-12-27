@@ -22,6 +22,10 @@ const items = {
     ],
     checked: 'The backend has 3,149 test functions in 233 files.',
   },
+  'shio-en-klei': {
+    parts: ['A 3D home page plus light pages for the menu, booking, takeaway, about and contact', 'Dutch and English, evening and daylight: the room has its own light for each', 'Allergens are listed with every dish on the menu', 'Works without 3D, and a calm mode turns motion down'],
+    checked: 'Booking and ordering were checked in the browser at laptop and phone size. Demo: the bar is fictional and nothing is sent.',
+  },
   violette: {
     parts: ['Home, collection with filters in the address bar, product page and bag', 'Gift wrapping, two free vials and a promo code', 'Rendered stills stand in without WebGL 2, and a calm mode turns motion down', 'No build step, fonts and libraries are served from the site itself'],
     checked: 'Browser checks in 18 scenarios pass. Demo: the house is fictional and nothing is charged.',

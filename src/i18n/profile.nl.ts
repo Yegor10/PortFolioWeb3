@@ -96,6 +96,11 @@ export const profileNl: Profile = {
         solution: 'Aparte gidsen volgen wat de gebruiker wil doen, met gedeelde stijlen en één script. Elke gids noemt de bronnen, de updates en de beperkingen.',
         result: 'Een gepubliceerde handleiding waar de bot rechtstreeks naar kan linken.',
       },
+      'shio-en-klei': {
+        problem: 'Een restaurantsite toont vaak een paar foto’s en een pdf-menu, en dan kan een gast zich de avond niet voorstellen.',
+        solution: 'Straat, zaal en gerechten zijn in Blender gemodelleerd, het licht in de zaal is gebakken voor avond en daglicht, en Three.js tekent het geheel. Menu, reserveren, afhalen, openingstijden en adres blijven één tik weg.',
+        result: 'Een gepubliceerde site voor een fictieve bar in Oostburg, van het eerste gerecht tot een demoreservering.',
+      },
       violette: {
         problem: 'Parfum kun je online niet ruiken, en een platte foto van een fles helpt niet kiezen.',
         solution: 'Elke fles is in Blender gemodelleerd en wordt met Three.js en eigen shaders voor glas en vloeistof getekend. Noten, een geurkaart en het verloop over een dag vervangen de tester.',
