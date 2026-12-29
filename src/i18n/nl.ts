@@ -85,25 +85,10 @@ export const nl: Locale = {
           'Directe prijs, zaaglijst en een printbare werkbon',
         ],
       },
-      clientparser: {
-        description: 'Een SaaS-dienst waarmee webbureaus en freelancers klanten vinden. Hij doorzoekt een stad op lokale bedrijven, controleert elke website en zet op een rij wie het meest waarschijnlijk reageert.',
-        highlights: [
-          'Bedrijven gevonden via OpenStreetMap en Google Places, live gestreamd',
-          'Playwright controleert elke site: Core Web Vitals en een ontwerpscore',
-          'Webapp, Chrome-extensie voor Google Maps en een Telegram-bot',
-        ],
-        live: 'Open de site',
-      },
       'first-portfolio': { title: 'Mijn eerste portfolio', description: 'Een eerdere persoonlijke site over webontwikkeling en Telegram-bots, met de hand gebouwd zonder framework.' },
       'neon-odyssey': {
         description: 'Site voor een fictief cyberkunstfestival: de eerste nacht speelt af terwijl je scrolt, met een 3D-kaart van de wijk en merch in 3D.',
         highlights: ['Scrollen loopt door de eerste nacht van 16:00 tot 03:00 en de lucht verandert met het uur', '3D-kaart van de wijk met zones die aan het programma gekoppeld zijn', 'Merch in 3D: vier afwerkingen en een uit elkaar getrokken weergave'],
-      },
-      'kyiv-docs': {
-        title: 'MyKyivBot-docs',
-        description: 'Documentatie met meerdere pagina’s voor de stadsbot: veiligheid, stadsdiensten, vrije tijd en beheer.',
-        highlights: ['Vijf gidsen: veiligheid, stadsdiensten, vrije tijd, beheer, beheerpaneel', 'Bronnen en beperkingen beschreven bij elke functie', 'Statische pagina’s zonder buildstap'],
-        live: 'Open de docs',
       },
       'aurora-post': {
         description: 'Een winterse interactieve 3D-reis: een brief uit een pooldorp verandert in noorderlicht.',

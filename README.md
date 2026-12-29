@@ -13,7 +13,7 @@ npm run verify    # browser checks of the build: four languages, 1440px and 390p
 npm run sync
 npm run demos     # rebuild public/demos from ../werkbank
 npm run clips     # silent loop of the demo for its card, needs ffmpeg
-npm run capture   # all previews, or: npm run capture -- clientparser zonnevliet
+npm run capture   # all previews, or: npm run capture -- violette zonnevliet
 ```
 
 `sync` refreshes project data from GitHub. `capture` retakes the project previews. Text lives in `src/i18n`; `details.*.ts` holds what is inside each project and what was checked. `public/demos` holds a built copy of Werkbank. Design rules are in `CLAUDE.md`, subagents in `.claude/agents`. Pushes to `main` deploy through GitHub Actions.

@@ -80,20 +80,10 @@ export const profileEn = {
         solution: 'All rules live in one tested module: price, sag, seats and cut list. The Three.js scene and the page only show what that module returns.',
         result: 'A configurator for a fictional workshop that gives a price, a work order and a link to the exact design.',
       },
-      clientparser: {
-        problem: 'Freelancers and studios lose hours looking for businesses whose website needs work, and then write to them blind.',
-        solution: 'A FastAPI backend with PostgreSQL and Redis searches a city, audits every site with Playwright and drafts the first message with an LLM. The Next.js frontend streams results as they arrive.',
-        result: 'A live product at clientparser.com with a web app, a Chrome extension and a Telegram bot, shipped with Docker Compose and Caddy.',
-      },
       'neon-odyssey': {
         problem: 'A festival site has to make the visitor feel the night before buying a ticket, and still work on a weak phone.',
         solution: 'Plain HTML, CSS and JavaScript with Three.js for models made in Blender. The 3D parts load only when needed, and pictures stand in without WebGL or when data saving is on.',
         result: 'A published site with a lineup, timetable, map, shop and a demo ticket checkout.',
-      },
-      'kyiv-docs': {
-        problem: 'A bot with thirteen menu functions needs a place where people can quickly find how each one works and where its data comes from.',
-        solution: 'Separate guides follow what the user wants to do, with shared styles and one script. Each guide states the sources, the updates and the limits.',
-        result: 'A published reference that can be linked straight from the bot.',
       },
       'shio-en-klei': {
         problem: 'A restaurant site often offers a few photos and a PDF menu, so a guest cannot picture the evening.',

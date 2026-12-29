@@ -13,15 +13,6 @@ const items = {
     ],
     checked: '17 tests, one of which walks through 3,888 combinations. Checked in a browser on desktop and phone.',
   },
-  clientparser: {
-    parts: [
-      'Businesses in 149 categories come from OpenStreetMap, Google Places and Overture and appear as they are found',
-      'Each lead can get a web or PDF report, an annotated screenshot, a video audit and an AI-built demo site',
-      'The deal continues in the same place: proposal, contract with electronic signature and invoice',
-      'Chrome extension with a side panel, interface in English, Ukrainian and Russian, payments by Stripe, Telegram Stars and CryptoBot',
-    ],
-    checked: 'The backend has 3,149 test functions in 233 files.',
-  },
   'shio-en-klei': {
     parts: ['A 3D home page plus light pages for the menu, booking, takeaway, about and contact', 'Dutch and English, evening and daylight: the room has its own light for each', 'Allergens are listed with every dish on the menu', 'Works without 3D, and a calm mode turns motion down'],
     checked: 'Booking and ordering were checked in the browser at laptop and phone size. Demo: the bar is fictional and nothing is sent.',

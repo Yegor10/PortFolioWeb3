@@ -81,20 +81,10 @@ export const profileNl: Profile = {
         solution: 'Alle regels staan in één geteste module: prijs, doorbuiging, zitplaatsen en zaaglijst. De Three.js-scène en de pagina tonen alleen wat die module teruggeeft.',
         result: 'Een configurator voor een fictieve werkplaats die een prijs, een werkbon en een link naar het exacte ontwerp geeft.',
       },
-      clientparser: {
-        problem: 'Freelancers en bureaus zijn uren kwijt aan het zoeken naar bedrijven met een website die beter kan, en schrijven ze daarna aan zonder iets van ze te weten.',
-        solution: 'Een FastAPI-backend met PostgreSQL en Redis doorzoekt een stad, controleert elke site met Playwright en laat een LLM het eerste bericht opstellen. De Next.js-frontend toont de resultaten zodra ze binnenkomen.',
-        result: 'Een product dat live staat op clientparser.com, met een webapp, een Chrome-extensie en een Telegram-bot, uitgerold met Docker Compose en Caddy.',
-      },
       'neon-odyssey': {
         problem: 'Een festivalsite moet de nacht laten voelen voordat iemand een ticket koopt, en toch werken op een zwakke telefoon.',
         solution: 'Gewone HTML, CSS en JavaScript met Three.js voor modellen uit Blender. De 3D-onderdelen laden pas als ze nodig zijn; zonder WebGL of met databesparing staan er afbeeldingen.',
         result: 'Een gepubliceerde site met line-up, programma, kaart, winkel en een demo-ticketbetaling.',
-      },
-      'kyiv-docs': {
-        problem: 'Een bot met dertien menufuncties heeft een plek nodig waar je snel vindt hoe elke functie werkt en waar de gegevens vandaan komen.',
-        solution: 'Aparte gidsen volgen wat de gebruiker wil doen, met gedeelde stijlen en één script. Elke gids noemt de bronnen, de updates en de beperkingen.',
-        result: 'Een gepubliceerde handleiding waar de bot rechtstreeks naar kan linken.',
       },
       'shio-en-klei': {
         problem: 'Een restaurantsite toont vaak een paar foto’s en een pdf-menu, en dan kan een gast zich de avond niet voorstellen.',

@@ -83,20 +83,8 @@ export const en = {
           'Live price, cut list and a printable work order',
         ],
       },
-      clientparser: {
-        highlights: [
-          'Businesses found through OpenStreetMap and Google Places, streamed live',
-          'Playwright audits each site: Core Web Vitals and a design score',
-          'Web app, Chrome extension for Google Maps and a Telegram bot',
-        ],
-        live: 'Open the site',
-      },
       'neon-odyssey': {
         highlights: ['Scrolling runs the first night from 16:00 to 03:00, and the sky changes with the hour', '3D district map whose zones link to the timetable', 'Merch in 3D: four finishes and an exploded view'],
-      },
-      'kyiv-docs': {
-        highlights: ['Five guides: safety, city services, leisure, operations, admin', 'Data sources and limits described for every feature', 'Static pages without a build step'],
-        live: 'Open the docs',
       },
       'shio-en-klei': {
         highlights: ['Scrolling takes you from the street through the door, past the counter and to your table', 'The menu book turns its pages, and the dish you pick appears on the plate beside it', 'Seat booking, takeaway orders and a wooden box with your name on the band'],

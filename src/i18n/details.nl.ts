@@ -13,15 +13,6 @@ export const detailsNl: Details = {
       ],
       checked: '17 tests, waarvan één 3.888 combinaties doorloopt. Bekeken in een browser op computer en telefoon.',
     },
-    clientparser: {
-      parts: [
-        'Bedrijven in 149 categorieën komen uit OpenStreetMap, Google Places en Overture en verschijnen zodra ze gevonden zijn',
-        'Per lead een webrapport of PDF, een screenshot met aantekeningen, een video-audit en een demosite gemaakt met AI',
-        'De deal loopt op dezelfde plek door: offerte, contract met elektronische handtekening en factuur',
-        'Chrome-extensie met zijpaneel, interface in het Engels, Oekraïens en Russisch, betalen met Stripe, Telegram Stars en CryptoBot',
-      ],
-      checked: 'De backend heeft 3.149 testfuncties in 233 bestanden.',
-    },
     'shio-en-klei': {
       parts: ['Homepage in 3D en lichte pagina’s voor menu, reserveren, afhalen, over ons en contact', 'Nederlands en Engels, avond en daglicht: de zaal heeft voor elk eigen licht', 'Bij elk gerecht op de kaart staan de allergenen', 'Werkt ook zonder 3D, en een rustige modus beperkt de beweging'],
       checked: 'Reserveren en bestellen zijn in de browser gecontroleerd op laptop- en telefoonformaat. Demo: de bar is fictief en er wordt niets verstuurd.',

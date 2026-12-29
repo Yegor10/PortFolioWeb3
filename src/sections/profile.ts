@@ -37,7 +37,7 @@ function renderStack({ stack: text }: Locale): string {
       (group) => `
           <div>
             <dt>${escape(text.groups[group.id] ?? group.id)}</dt>
-            <dd>${escape(group.tools.join(', '))}<small>${escape(text.usedIn)} ${escape(group.usedIn)}</small></dd>
+            <dd>${escape(group.tools.join(', '))}${group.usedIn ? `<small>${escape(text.usedIn)} ${escape(group.usedIn)}</small>` : ''}</dd>
           </div>`,
     )
     .join('');

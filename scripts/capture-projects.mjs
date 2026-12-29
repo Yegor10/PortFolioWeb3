@@ -12,7 +12,6 @@ const wanted = (id) => !only.length || only.includes(id);
 const flamingo = pathToFileURL('C:/Users/choch/Documents/Flamingo/site/index.html').href;
 
 const live = [
-  { id: 'clientparser', url: 'https://clientparser.com/' },
   // The own demo is captured from the local copy: run "npm run demos" first.
   { id: 'werkbank', url: 'http://localhost:4178/demos/werkbank/index.html#size=240x110x4&shape=oval&wood=walnut&finish=oil&base=trestle&light=evening', ready: 'canvas[data-picture=still]', wide: true },
   { id: 'paw-and-meadow', url: 'https://paw-and-meadow.vercel.app/', wide: true },
@@ -24,8 +23,6 @@ const live = [
   { id: 'tresonie', url: 'https://slagerijtresonie.vercel.app/' },
   { id: 'klinket', url: 'https://klinket-demo.vercel.app/' },
   { id: 'raaijmakers', url: 'https://raaijmakers-demo.vercel.app/' },
-  { id: 'kyiv-docs', url: `${pages}/docs_site/city-services.html` },
-  { id: 'first-portfolio', url: `${pages}/Portfolio/` },
   { id: 'violette', url: 'https://violette-perfumery.vercel.app/', wide: true },
   { id: 'shio-en-klei', url: 'https://shio-en-klei.vercel.app/', ready: 'html.gl-room', wide: true },
   { id: 'neon-odyssey', url: 'https://neon-odyssey-tau.vercel.app/' },
