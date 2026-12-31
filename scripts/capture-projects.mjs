@@ -24,6 +24,7 @@ const live = [
   { id: 'klinket', url: 'https://klinket-demo.vercel.app/' },
   { id: 'raaijmakers', url: 'https://raaijmakers-demo.vercel.app/' },
   { id: 'violette', url: 'https://violette-perfumery.vercel.app/', wide: true },
+  { id: 'sauveterre', url: 'https://sauveterre.vercel.app/glacier', ready: '.stage[data-ready=true]', wide: true },
   { id: 'shio-en-klei', url: 'https://shio-en-klei.vercel.app/', ready: 'html.gl-room', wide: true },
   { id: 'neon-odyssey', url: 'https://neon-odyssey-tau.vercel.app/' },
 ];

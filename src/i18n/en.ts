@@ -86,6 +86,9 @@ export const en = {
       'neon-odyssey': {
         highlights: ['Scrolling runs the first night from 16:00 to 03:00, and the sky changes with the hour', '3D district map whose zones link to the timetable', 'Merch in 3D: four finishes and an exploded view'],
       },
+      sauveterre: {
+        highlights: ['Scrolling takes a watch apart layer by layer, from the sapphire to the caseback', 'Wind it by the crown, level its rate on a timegrapher and hear it tick', 'Choose the metal, engrave the caseback and try the size on your wrist'],
+      },
       'shio-en-klei': {
         highlights: ['Scrolling takes you from the street through the door, past the counter and to your table', 'The menu book turns its pages, and the dish you pick appears on the plate beside it', 'Seat booking, takeaway orders and a wooden box with your name on the band'],
       },

@@ -17,6 +17,24 @@
     "featured": true
   },
   {
+    "id": "sauveterre",
+    "title": "Sauveterre",
+    "description": "A demo boutique for a fictional watch house: five mechanical watches that come apart layer by layer in 3D, and the whole page takes on the colours of the one you pick.",
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Three.js",
+      "React Three Fiber",
+      "GSAP",
+      "Sculta"
+    ],
+    "liveUrl": "https://sauveterre.vercel.app/glacier",
+    "repoUrl": null,
+    "image": "/images/projects/sauveterre.webp",
+    "featured": true
+  },
+  {
     "id": "shio-en-klei",
     "title": "Shio & Klei",
     "description": "A demo site for a fictional sushi bar in Zeeland: six dishes you turn in 3D, a walk from the street to the counter, and a menu book that opens on the table.",

@@ -13,9 +13,13 @@ const items = {
     ],
     checked: '17 tests, one of which walks through 3,888 combinations. Checked in a browser on desktop and phone.',
   },
+  sauveterre: {
+    parts: ['Five models: a tourbillon, an automatic, a rectangular hand-wound, a moon phase and a chronograph', 'Watches built in millimetres in Sculta, with calculated gear teeth and axis distances', 'The ticking is synthesized in the browser, with no sound files', 'Without 3D a still picture stands in, and choosing and reserving keep working'],
+    checked: 'All five watches were opened in a browser at laptop and phone size with no console errors or sideways scroll, and a test reservation sent nothing. Demo: the house is fictional and nothing is charged.',
+  },
   'shio-en-klei': {
     parts: ['A 3D home page plus light pages for the menu, booking, takeaway, about and contact', 'Dutch and English, evening and daylight: the room has its own light for each', 'Allergens are listed with every dish on the menu', 'Works without 3D, and a calm mode turns motion down'],
-    checked: 'Booking and ordering were checked in the browser at laptop and phone size. Demo: the bar is fictional and nothing is sent.',
+    checked: 'Booking and ordering were checked in the browser at laptop size. The site opens on a computer only; a phone shows a short note instead. Demo: the bar is fictional and nothing is sent.',
   },
   violette: {
     parts: ['Home, collection with filters in the address bar, product page and bag', 'Gift wrapping, two free vials and a promo code', 'Rendered stills stand in without WebGL 2, and a calm mode turns motion down', 'No build step, fonts and libraries are served from the site itself'],

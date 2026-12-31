@@ -13,9 +13,13 @@ export const detailsNl: Details = {
       ],
       checked: '17 tests, waarvan één 3.888 combinaties doorloopt. Bekeken in een browser op computer en telefoon.',
     },
+    sauveterre: {
+      parts: ['Vijf modellen: een tourbillon, een automaat, een rechthoekig handopwindhorloge, een maanfase en een chronograaf', 'De horloges zijn in millimeters gebouwd in Sculta, met berekende tanden en asafstanden', 'Het tikken wordt in de browser opgewekt, zonder geluidsbestanden', 'Zonder 3D staat er een foto, en kiezen en reserveren blijven werken'],
+      checked: 'Alle vijf horloges zijn in de browser geopend op laptop- en telefoonformaat, zonder consolefouten of horizontaal scrollen, en een testreservering verstuurde niets. Demo: het huis is fictief en er wordt niets afgeschreven.',
+    },
     'shio-en-klei': {
       parts: ['Homepage in 3D en lichte pagina’s voor menu, reserveren, afhalen, over ons en contact', 'Nederlands en Engels, avond en daglicht: de zaal heeft voor elk eigen licht', 'Bij elk gerecht op de kaart staan de allergenen', 'Werkt ook zonder 3D, en een rustige modus beperkt de beweging'],
-      checked: 'Reserveren en bestellen zijn in de browser gecontroleerd op laptop- en telefoonformaat. Demo: de bar is fictief en er wordt niets verstuurd.',
+      checked: 'Reserveren en bestellen zijn in de browser gecontroleerd op laptopformaat. De site opent alleen op een computer; op een telefoon staat een korte melding. Demo: de bar is fictief en er wordt niets verstuurd.',
     },
     violette: {
       parts: ['Homepage, collectie met filters in de adresbalk, productpagina en winkelwagen', 'Cadeauverpakking, twee gratis proefjes en een kortingscode', 'Zonder WebGL 2 staan er beelden, en een rustige modus beperkt de beweging', 'Geen bouwstap, lettertypen en bibliotheken komen van de site zelf'],

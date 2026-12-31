@@ -85,6 +85,11 @@ export const profileEn = {
         solution: 'Plain HTML, CSS and JavaScript with Three.js for models made in Blender. The 3D parts load only when needed, and pictures stand in without WebGL or when data saving is on.',
         result: 'A published site with a lineup, timetable, map, shop and a demo ticket checkout.',
       },
+      sauveterre: {
+        problem: 'A mechanical watch is bought for what is inside it, and a product photo shows only the dial.',
+        solution: 'Each watch is modelled in Sculta and drawn with React Three Fiber. Scrolling separates the layers, each with a short note, and the page changes its theme with the model and metal.',
+        result: 'A published boutique for a fictional house, from the first turn of the crown to a demo reservation.',
+      },
       'shio-en-klei': {
         problem: 'A restaurant site often offers a few photos and a PDF menu, so a guest cannot picture the evening.',
         solution: 'The street, the room and the dishes are modelled in Blender, the room light is baked for evening and for daylight, and Three.js draws it all. Menu, booking, takeaway, hours and address stay one tap away.',

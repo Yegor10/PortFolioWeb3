@@ -107,6 +107,10 @@ export const nl: Locale = {
         ],
         liveUrl: 'https://yegor10.github.io/barbershop/',
       },
+      sauveterre: {
+        description: 'Demoboetiek van een fictief horlogehuis: vijf mechanische horloges die in 3D laag voor laag uit elkaar gaan, en de hele pagina neemt de kleuren over van het gekozen model.',
+        highlights: ['Scrollen haalt een horloge laag voor laag uit elkaar, van het saffierglas tot de achterkant', 'Wind het op met de kroon, stel de gang af op een timegrapher en hoor het tikken', 'Kies het metaal, graveer de achterkant en pas de maat op je pols'],
+      },
       'shio-en-klei': {
         description: 'Demosite voor een fictieve sushibar in Zeeland: zes gerechten die je in 3D draait, een wandeling van de straat naar de toog en een menuboek dat op tafel opengaat.',
         highlights: ['Scrollen brengt je van de straat door de deur, langs de toog en naar je tafel', 'Het menuboek slaat zijn pagina’s om en het gekozen gerecht verschijnt op het bord ernaast', 'Een kruk reserveren, afhalen bestellen en een houtkistje met je naam op de band'],

@@ -86,6 +86,11 @@ export const profileNl: Profile = {
         solution: 'Gewone HTML, CSS en JavaScript met Three.js voor modellen uit Blender. De 3D-onderdelen laden pas als ze nodig zijn; zonder WebGL of met databesparing staan er afbeeldingen.',
         result: 'Een gepubliceerde site met line-up, programma, kaart, winkel en een demo-ticketbetaling.',
       },
+      sauveterre: {
+        problem: 'Een mechanisch horloge koop je om wat erin zit, en een productfoto toont alleen de wijzerplaat.',
+        solution: 'Elk horloge is in Sculta gemodelleerd en wordt met React Three Fiber getekend. Scrollen schuift de lagen uit elkaar, elk met een korte uitleg, en het thema van de pagina verandert mee met model en metaal.',
+        result: 'Een gepubliceerde boetiek voor een fictief huis, van de eerste draai aan de kroon tot een demoreservering.',
+      },
       'shio-en-klei': {
         problem: 'Een restaurantsite toont vaak een paar foto’s en een pdf-menu, en dan kan een gast zich de avond niet voorstellen.',
         solution: 'Straat, zaal en gerechten zijn in Blender gemodelleerd, het licht in de zaal is gebakken voor avond en daglicht, en Three.js tekent het geheel. Menu, reserveren, afhalen, openingstijden en adres blijven één tik weg.',
